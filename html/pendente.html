@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" charset="UTF-8">
+    <title>Pendentes</title>
+
+    <style>
+        /* ===========================================================
+   RESET
+   =========================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+
+        /* ===========================================================
+   CABEÇALHO
+   =========================================================== */
+
+        header {
+
+            width: 100%;
+
+            background: #ffffff;
+
+            padding: 20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+
+            margin-bottom: 25px;
+
+        }
+
+        header img {
+
+            max-width: 100%;
+
+            height: auto;
+
+            cursor: pointer;
+
+        }
+
+        header h1 {
+
+            font-size: 32px;
+
+            color: #2c3e50;
+
+        }
+
+
+        /* ===========================================================
+   ÁREA DE PESQUISA
+   =========================================================== */
+
+        section {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            margin-bottom: 30px;
+
+        }
+
+        #searchInput {
+
+            width: 90%;
+
+            max-width: 600px;
+
+            padding: 14px;
+
+            border: 1px solid #CCC;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            transition: .2s;
+
+        }
+
+        #searchInput:focus {
+
+            border-color: #0d6efd;
+
+            box-shadow: 0 0 5px rgba(13, 110, 253, .2);
+
+        }
+
+
+        /* ===========================================================
+   GRID DOS CARDS
+   =========================================================== */
+
+        #cardsContainer {
+
+            width: 95%;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
+            gap: 25px;
+
+            padding-bottom: 40px;
+
+        }
+
+
+        /* ===========================================================
+   CARD
+   =========================================================== */
+
+        .os-card {
+
+            background: #FFF;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .10);
+
+            transition: .25s;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+        .os-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+
+        }
+
+
+        /* ===========================================================
+   IMAGEM
+   =========================================================== */
+
+        .os-card img {
+
+            width: 100%;
+
+            height: 230px;
+
+            object-fit: cover;
+
+            cursor: pointer;
+
+            background: #EEE;
+
+        }
+
+
+        /* ===========================================================
+   CONTEÚDO
+   =========================================================== */
+
+        .os-body {
+
+            padding: 18px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+        }
+
+        .os-body h2 {
+
+            color: #2c3e50;
+
+            font-size: 22px;
+
+        }
+
+        .os-body p {
+
+            font-size: 15px;
+
+            line-height: 22px;
+
+        }
+
+
+        /* ===========================================================
+   LABELS
+   =========================================================== */
+
+        label {
+
+            font-weight: bold;
+
+            margin-top: 12px;
+
+        }
+
+
+        /* ===========================================================
+   SELECT
+   =========================================================== */
+
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #CCC;
+
+            outline: none;
+
+            background: #FFF;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+        }
+
+        select:hover {
+
+            border-color: #0d6efd;
+
+        }
+
+        select:focus {
+
+            border-color: #0d6efd;
+
+            box-shadow: 0 0 5px rgba(13, 110, 253, .20);
+
+        }
+
+
+        /* ===========================================================
+   STATUS
+   =========================================================== */
+
+        .status {
+
+            font-weight: bold;
+
+            color: #FFF;
+
+            text-align: center;
+
+        }
+
+
+        /* PENDENTE */
+
+        .status.PENDENTE {
+
+            background: #ffc107;
+
+            color: #000;
+
+        }
+
+
+        /* EM PROGRESSO */
+
+        .status.EMPROGRESSO {
+
+            background: #0d6efd;
+
+        }
+
+
+        /* CONCLUÍDO */
+
+        .status.CONCLUIDO {
+
+            background: #198754;
+
+        }
+
+
+        /* ENTREGUE */
+
+        .status.ENTREGUE {
+
+            background: #20c997;
+
+        }
+
+
+        /* CANCELADO */
+
+        .status.CANCELADO {
+
+            background: #dc3545;
+
+        }
+
+
+        /* ===========================================================
+   ETAPA
+   =========================================================== */
+
+        .etapa {
+
+            background: #FFF;
+
+            color: #333;
+
+        }
+
+
+        /* ===========================================================
+   MODAL
+   =========================================================== */
+
+        dialog {
+
+            border: none;
+
+            padding: 0;
+
+            background: transparent;
+
+        }
+
+        dialog::backdrop {
+
+            background: rgba(0, 0, 0, .85);
+
+        }
+
+        #imgPreview {
+
+            max-width: 90vw;
+
+            max-height: 90vh;
+
+            border-radius: 10px;
+
+        }
+
+
+        /* ===========================================================
+   SCROLL
+   =========================================================== */
+
+        ::-webkit-scrollbar {
+
+            width: 8px;
+
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #bdbdbd;
+
+            border-radius: 10px;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: #8d8d8d;
+
+        }
+
+
+        /* ===========================================================
+   RESPONSIVO
+   =========================================================== */
+
+        /* ===========================
+   RESPONSIVO
+=========================== */
+
+/* ==========================================================
+   DARK MODE
+========================================================== */
+
+@media (prefers-color-scheme: dark) {
+
+    body{
+        background:#0f172a;
+        color:#e5e7eb;
+    }
+
+    header{
+        background:#111827;
+        box-shadow:0 4px 18px rgba(0,0,0,.45);
+    }
+
+    header h1{
+        color:#ffffff;
+    }
+
+    #searchInput{
+        background:#1f2937;
+        border:1px solid #374151;
+        color:#fff;
+    }
+
+    #searchInput::placeholder{
+        color:#9ca3af;
+    }
+
+    #searchInput:focus{
+        border-color:#3b82f6;
+        box-shadow:0 0 0 3px rgba(59,130,246,.25);
+    }
+
+    .os-card{
+        background:#1f2937;
+        color:#f3f4f6;
+        box-shadow:0 6px 20px rgba(0,0,0,.45);
+    }
+
+    .os-card:hover{
+        box-shadow:0 10px 30px rgba(0,0,0,.60);
+    }
+
+    .os-body h2{
+        color:#fff;
+    }
+
+    .os-body p{
+        color:#d1d5db;
+    }
+
+    label{
+        color:#f9fafb;
+    }
+
+    select{
+        background:#111827;
+        color:#fff;
+        border:1px solid #374151;
+    }
+
+    select:focus{
+        border-color:#3b82f6;
+        box-shadow:0 0 0 3px rgba(59,130,246,.25);
+    }
+
+    .etapa{
+        background:#111827;
+        color:#fff;
+    }
+
+    dialog::backdrop{
+        background:rgba(0,0,0,.92);
+    }
+
+    ::-webkit-scrollbar{
+        width:8px;
+    }
+
+    ::-webkit-scrollbar-track{
+        background:#111827;
+    }
+
+    ::-webkit-scrollbar-thumb{
+        background:#4b5563;
+    }
+
+    ::-webkit-scrollbar-thumb:hover{
+        background:#6b7280;
+    }
+
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    body{
+        font-size:15px;
+    }
+
+    header{
+        padding:18px 15px;
+    }
+
+    header h1{
+        font-size:28px;
+    }
+
+    #cardsContainer{
+        width:96%;
+        gap:18px;
+        grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    }
+
+}
+
+/* iPhone XR / celulares */
+@media (max-width:480px){
+
+    body{
+        background:#eef2f5;
+    }
+
+    header{
+        padding:14px;
+        margin-bottom:18px;
+        gap:10px;
+    }
+
+    header img{
+        max-width:100%;
+    }
+
+    header h1{
+        font-size:22px;
+        text-align:center;
+        line-height:1.3;
+    }
+
+    section{
+        margin-bottom:18px;
+        padding:0 10px;
+    }
+
+    #searchInput{
+        width:100%;
+        max-width:none;
+        font-size:16px;
+        padding:14px;
+        border-radius:12px;
+    }
+
+    #cardsContainer{
+        width:100%;
+        padding:0 10px 25px;
+        gap:16px;
+        grid-template-columns:1fr;
+    }
+
+    .os-card{
+        border-radius:18px;
+        overflow:hidden;
+    }
+
+    .os-card img{
+        height:300px;
+    }
+
+    .os-body{
+        padding:16px;
+        gap:10px;
+    }
+
+    .os-body h2{
+        font-size:22px;
+    }
+
+    .os-body p{
+        font-size:15px;
+        line-height:22px;
+        word-break:break-word;
+    }
+
+    label{
+        margin-top:8px;
+        font-size:14px;
+    }
+
+    select{
+        font-size:16px;
+        padding:14px;
+        border-radius:10px;
+        min-height:48px;
+    }
+
+    .status,
+    .etapa{
+        font-weight:600;
+    }
+
+    dialog{
+        padding:10px;
+    }
+
+    #imgPreview{
+        max-width:95vw;
+        max-height:85vh;
+        border-radius:14px;
+    }
+
+}
+
+/* iPhone SE e aparelhos menores */
+@media (max-width:375px){
+
+    header img{
+        width:100%;
+    }
+
+    header h1{
+        font-size:20px;
+    }
+
+    .os-card img{
+        height:190px;
+    }
+
+    .os-body{
+        padding:14px;
+    }
+
+    .os-body h2{
+        font-size:20px;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- =======================================================
+         CABEÇALHO
+         ======================================================= -->
+
+    <header>
+        <a href="../index.html">
+            <img src="../img/HEAD.png">
+        </a>
+
+    </header>
+
+
+    <!-- =======================================================
+         PESQUISA
+         ======================================================= -->
+
+    <section>
+
+        <!--
+            Campo utilizado para localizar uma OS.
+
+            Pesquisa por:
+            • Número da OS
+            • Cliente
+            • Responsável
+            • Material
+        -->
+
+        <input id="searchInput" type="text" placeholder="Pesquisar..." onkeyup="filtrarCards()">
+
+    </section>
+
+
+    <!-- =======================================================
+         PAINEL DE CARDS
+
+         Apenas OS:
+
+         • PENDENTE
+         • EM PROGRESSO
+
+         Ordenação:
+         Mais antiga → Mais nova
+         ======================================================= -->
+
+    <main id="cardsContainer">
+
+        <!--
+            Os cards serão criados dinamicamente
+            pelo JavaScript.
+        -->
+
+    </main>
+
+
+
+    <!-- =======================================================
+         TEMPLATE DO CARD
+
+         Cada OS será montada nesse formato.
+
+         A imagem é opcional.
+
+         O Status continua existindo.
+
+         A Etapa é independente.
+
+         Ao selecionar uma etapa:
+
+            1 Atualiza ETAPA
+            2 Atualiza STATUS para EM PROGRESSO
+            3 Atualiza tela
+
+         ======================================================= -->
+
+
+    <template id="cardTemplate">
+
+        <article class="os-card">
+
+            <img class="imagem">
+
+            <h2 class="os"></h2>
+
+            <p class="cliente"></p>
+
+            <p class="responsavel"></p>
+
+            <p class="material"></p>
+
+            <p class="data"></p>
+
+
+            <!-- ============================
+                 STATUS
+                 ============================ -->
+
+            <label>Status</label>
+
+            <select class="status">
+
+                <option>PENDENTE</option>
+
+                <option>EM PROGRESSO</option>
+
+                <option>CONCLUIDO</option>
+
+                <option>ENTREGUE</option>
+
+                <option>CANCELADO</option>
+
+            </select>
+
+
+
+            <!-- ============================
+                 ETAPA
+
+                 Sempre que mudar:
+
+                 mudaEtapa()
+
+                 Essa função também altera
+                 automaticamente o STATUS
+                 para EM PROGRESSO.
+                 ============================ -->
+
+            <label>Etapa</label>
+
+            <select class="etapa">
+
+                <option>DESIGNER</option>
+
+                <option>PAPELARIA</option>
+
+                <option>IMPRESSÃO</option>
+
+                <option>RECORTE</option>
+
+                <option>APLICAÇÃO</option>
+
+                <option>SERRALHERIA</option>
+
+                <option>LASER</option>
+
+                <option>ROUTER</option>
+
+                <option>PINTURA</option>
+
+                <option>MONTAGEM</option>
+
+                <option>ACABAMENTO</option>
+
+                <option>ENTREGA</option>
+
+                <option>INSTALAÇÃO</option>
+
+            </select>
+
+        </article>
+
+    </template>
+
+
+    <!-- =======================================================
+         MODAL DE IMAGEM
+
+         Utilizado para ampliar a foto da OS.
+         ======================================================= -->
+
+    <dialog id="modalImagem">
+
+        <img id="imgPreview">
+
+    </dialog>
+
+</body>
+<script>
+    /* ==========================================================
+   PAINEL DE PENDENTES
+   ----------------------------------------------------------
+   Este arquivo controla toda a página.
+
+   Fluxo:
+
+   1 - Carrega as OS da planilha
+   2 - Filtra apenas Pendente e Em Progresso
+   3 - Ordena por data (mais antiga primeiro)
+   4 - Cria os cards
+   5 - Pesquisa
+   6 - Atualiza Status
+   7 - Atualiza Etapa
+   8 - Atualiza automaticamente a cada 30 segundos
+
+========================================================== */
+
+
+/* ==========================================================
+   CONFIGURAÇÕES
+========================================================== */
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+
+const API_URL =
+`${SCRIPT_URL}?action=getListOS`;
+
+
+/* ==========================================================
+   ELEMENTOS DA TELA
+========================================================== */
+
+const cardsContainer =
+document.getElementById("cardsContainer");
+
+const searchInput =
+document.getElementById("searchInput");
+
+const modal =
+document.getElementById("modalImagem");
+
+const imgPreview =
+document.getElementById("imgPreview");
+
+
+/* ==========================================================
+   VARIÁVEIS GLOBAIS
+========================================================== */
+
+let listaOS = [];
+
+let listaFiltrada = [];
+
+
+/* ==========================================================
+   INICIALIZAÇÃO
+
+   Quando abrir a página:
+
+   • Carrega as OS
+   • Ativa pesquisa
+   • Atualiza automaticamente
+
+========================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    carregarOS();
+
+    searchInput.addEventListener("keyup", filtrarCards);
+
+});
+
+
+/* Atualização automática */
+
+setInterval(() => {
+
+    carregarOS();
+
+},30000);
+
+/* ==========================================================
+   FUNÇÃO: carregarOS()
+
+   RESPONSABILIDADE
+
+   1 - Buscar todas as OS no Apps Script
+   2 - Converter o objeto recebido em Array
+   3 - Manter apenas:
+        • PENDENTE
+        • EM PROGRESSO
+   4 - Ordenar pela data mais antiga
+   5 - Salvar na variável global
+   6 - Renderizar os cards
+
+========================================================== */
+
+async function carregarOS() {
+
+    try {
+
+        /* ===========================================
+           Busca dados da API
+        =========================================== */
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Erro ao buscar dados.");
+        }
+
+        const json = await response.json();
+
+
+        /* ===========================================
+           Converte objeto em Array
+
+           O Apps Script retorna um objeto.
+
+           Transformamos em Array para poder
+           usar filter(), sort(), map() etc.
+
+        =========================================== */
+
+        listaOS = Object.values(json);
+
+
+        /* ===========================================
+           Filtra somente pendentes
+
+           Exibe apenas:
+
+           • PENDENTE
+           • EM PROGRESSO
+
+        =========================================== */
+
+        listaFiltrada = listaOS.filter(os => {
+
+            const status = (os.status || "").toUpperCase();
+
+            return (
+
+                status === "PENDENTE"
+
+                ||
+
+                status === "EM PROGRESSO"
+
+            );
+
+        });
+
+
+        /* ===========================================
+           Ordenação
+
+           Mais antiga primeiro.
+
+        =========================================== */
+
+        listaFiltrada.sort((a, b) => {
+
+            const dataA = new Date(a.Date);
+
+            const dataB = new Date(b.Date);
+
+            return dataA - dataB;
+
+        });
+
+
+        /* ===========================================
+           Renderiza os cards
+
+        =========================================== */
+
+        renderizarCards(listaFiltrada);
+
+
+    }
+
+    catch (erro) {
+
+        console.error(erro);
+
+        alert("Erro ao carregar as Ordens de Serviço.");
+
+    }
+
+}
+/* ==========================================================
+   FUNÇÃO: renderizarCards(lista)
+
+   RESPONSABILIDADE
+
+   Recebe uma lista de OS e cria todos os cards
+   dinamicamente.
+
+   Cada card possui:
+
+   • Imagem
+   • Número da OS
+   • Cliente
+   • Responsável
+   • Material
+   • Data
+   • Status
+   • Etapa
+
+   Sempre que alterar:
+
+   Status -> mudarStatus()
+
+   Etapa -> mudarEtapa()
+
+========================================================== */
+
+function renderizarCards(lista) {
+
+    // Limpa os cards existentes
+
+    cardsContainer.innerHTML = "";
+
+
+    /* ===========================================
+       Caso não exista nenhuma OS
+    =========================================== */
+
+    if (lista.length === 0) {
+
+        cardsContainer.innerHTML = `
+
+            <div class="sem-registros">
+
+                <h2>Nenhuma OS pendente.</h2>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* ===========================================
+       Percorre todas as OS
+    =========================================== */
+
+    lista.forEach(item => {
+
+        /* =======================================
+           Converte imagem do Google Drive
+        ======================================= */
+
+        let imagem = "";
+
+        if (item["Imagem/Arquivo"]) {
+
+            imagem = converterLinkDrive(item["Imagem/Arquivo"]);
+
+        }
+
+
+        /* =======================================
+           Classe do Status
+
+           Remove espaços.
+
+           Exemplo:
+
+           EM PROGRESSO
+
+           vira
+
+           EMPROGRESSO
+
+        ======================================= */
+
+        const statusClass =
+            (item.status || "PENDENTE").replace(/\s/g, "");
+
+
+        /* =======================================
+           Cria Card
+        ======================================= */
+
+        const card = document.createElement("article");
+
+        card.className = "os-card";
+
+        card.innerHTML = `
+
+            ${imagem
+                ?
+                `<img
+                    src="${imagem}"
+                    onclick="verImagem('${imagem}')"
+                    loading="lazy">`
+                :
+                ""
+            }
+
+            <div class="os-body">
+
+                <h2>OS ${item.OS}</h2>
+
+                <p>
+
+                    <strong>Cliente:</strong>
+
+                    ${item.Cliente || "-"}
+
+                </p>
+
+                <p>
+
+                    <strong>Responsável:</strong>
+
+                    ${item.Name || "-"}
+
+                </p>
+
+                <p>
+
+                    <strong>Material:</strong>
+
+                    ${item.Material || "-"}
+
+                </p>
+
+                <p>
+
+                    <strong>Data:</strong>
+
+                    ${new Date(item.Date).toLocaleDateString("pt-BR")}
+
+                </p>
+
+
+                <!-- ============================
+                     STATUS
+                ============================= -->
+
+                <label>Status</label>
+
+                <select
+                    class="status ${statusClass}"
+                    onchange="mudarStatus(${item.OS},this.value)">
+
+                    <option
+                        value="PENDENTE"
+                        ${item.status==="PENDENTE"?"selected":""}>
+
+                        PENDENTE
+
+                    </option>
+
+                    <option
+                        value="EM PROGRESSO"
+                        ${item.status==="EM PROGRESSO"?"selected":""}>
+
+                        EM PROGRESSO
+
+                    </option>
+
+                    <option
+                        value="CONCLUIDO"
+                        ${item.status==="CONCLUIDO"?"selected":""}>
+
+                        CONCLUÍDO
+
+                    </option>
+
+                    <option
+                        value="ENTREGUE"
+                        ${item.status==="ENTREGUE"?"selected":""}>
+
+                        ENTREGUE
+
+                    </option>
+
+                    <option
+                        value="CANCELADO"
+                        ${item.status==="CANCELADO"?"selected":""}>
+
+                        CANCELADO
+
+                    </option>
+
+                </select>
+
+
+                <!-- ============================
+                     ETAPA
+                ============================= -->
+
+                <label>Etapa</label>
+
+                <select
+                    class="etapa"
+                    onchange="mudarEtapa(${item.OS},this.value)">
+
+                    <option value="">Selecione...</option>
+
+                    <option value="DESIGNER"
+                        ${item.Etapa==="DESIGNER"?"selected":""}>
+                        DESIGNER
+                    </option>
+
+                    <option value="PAPELARIA"
+                        ${item.Etapa==="PAPELARIA"?"selected":""}>
+                        PAPELARIA
+                    </option>
+
+                    <option value="IMPRESSÃO"
+                        ${item.Etapa==="IMPRESSÃO"?"selected":""}>
+                        IMPRESSÃO
+                    </option>
+
+                    <option value="RECORTE"
+                        ${item.Etapa==="RECORTE"?"selected":""}>
+                        RECORTE
+                    </option>
+
+                    <option value="APLICAÇÃO"
+                        ${item.Etapa==="APLICAÇÃO"?"selected":""}>
+                        APLICAÇÃO
+                    </option>
+
+                    <option value="SERRALHERIA"
+                        ${item.Etapa==="SERRALHERIA"?"selected":""}>
+                        SERRALHERIA
+                    </option>
+
+                    <option value="LASER"
+                        ${item.Etapa==="LASER"?"selected":""}>
+                        LASER
+                    </option>
+
+                    <option value="ROUTER"
+                        ${item.Etapa==="ROUTER"?"selected":""}>
+                        ROUTER
+                    </option>
+
+                    <option value="PINTURA"
+                        ${item.Etapa==="PINTURA"?"selected":""}>
+                        PINTURA
+                    </option>
+
+                    <option value="MONTAGEM"
+                        ${item.Etapa==="MONTAGEM"?"selected":""}>
+                        MONTAGEM
+                    </option>
+
+                    <option value="ACABAMENTO"
+                        ${item.Etapa==="ACABAMENTO"?"selected":""}>
+                        ACABAMENTO
+                    </option>
+
+                    <option value="ENTREGA"
+                        ${item.Etapa==="ENTREGA"?"selected":""}>
+                        ENTREGA
+                    </option>
+
+                    <option value="INSTALAÇÃO"
+                        ${item.Etapa==="INSTALAÇÃO"?"selected":""}>
+                        INSTALAÇÃO
+                    </option>
+
+                </select>
+
+            </div>
+
+        `;
+
+
+        /* =======================================
+           Adiciona card na tela
+        ======================================= */
+
+        cardsContainer.appendChild(card);
+
+    });
+
+}
+/* ==========================================================
+   FUNÇÃO: converterLinkDrive(url)
+
+   RESPONSABILIDADE
+
+   Recebe um link compartilhado do Google Drive
+   e converte para um link direto de visualização.
+
+   Exemplo:
+
+   Entrada:
+   https://drive.google.com/file/d/1ABCDEF123456/view?usp=sharing
+
+   Saída:
+   https://drive.google.com/thumbnail?id=1ABCDEF123456&sz=w1000
+
+   Caso não seja um link do Drive,
+   retorna a própria URL.
+
+========================================================== */
+
+function converterLinkDrive(url) {
+
+    // Verifica se existe uma URL
+
+    if (!url) {
+        return "";
+    }
+
+
+    // Remove espaços extras
+
+    url = url.trim();
+
+
+    /* ===========================================
+       Procura o ID do arquivo
+
+       Formato esperado:
+
+       /d/ID_DO_ARQUIVO/
+
+    =========================================== */
+
+    const match = url.match(/\/d\/([^\/]+)/);
+
+
+    // Caso não encontre o ID,
+    // retorna a URL original.
+
+    if (!match) {
+        return url;
+    }
+
+
+    /* ===========================================
+       ID encontrado
+    =========================================== */
+
+    const fileId = match[1];
+
+
+    /* ===========================================
+       Retorna imagem em alta resolução
+
+       sz=w1000
+
+       Pode alterar para:
+
+       w500
+       w800
+       w1600
+
+    =========================================== */
+
+    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+
+}
+
+/* ==========================================================
+   FUNÇÃO: verImagem(url)
+
+   RESPONSABILIDADE
+
+   Abre a imagem da OS em tela cheia utilizando
+   o elemento <dialog>.
+
+   Fluxo:
+
+   1 - Recebe a URL da imagem.
+   2 - Define a imagem do modal.
+   3 - Abre o dialog.
+
+   Caso a URL seja inválida, nada acontece.
+
+========================================================== */
+
+function verImagem(url) {
+
+    // Verifica se existe uma URL válida
+    if (!url || url.trim() === "") {
+        return;
+    }
+
+    // Define a imagem que será exibida
+    imgPreview.src = url;
+
+    // Texto alternativo
+    imgPreview.alt = "Imagem da Ordem de Serviço";
+
+    // Abre o modal
+    modal.showModal();
+
+}
+
+
+/* ==========================================================
+   FECHAR MODAL
+
+   Fecha ao clicar fora da imagem.
+
+========================================================== */
+
+modal.addEventListener("click", function (event) {
+
+    const rect = modal.getBoundingClientRect();
+
+    const clicouDentro =
+
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+    // Se clicou fora do conteúdo, fecha
+    if (!clicouDentro) {
+
+        modal.close();
+
+        imgPreview.src = "";
+
+    }
+
+});
+
+
+/* ==========================================================
+   FECHAR COM ESC
+
+   O próprio dialog fecha com ESC.
+
+   Apenas limpamos a imagem para economizar memória.
+
+========================================================== */
+
+modal.addEventListener("close", function () {
+
+    imgPreview.src = "";
+
+});
+
+/* ==========================================================
+   FUNÇÃO: mudarStatus(os, status)
+
+   RESPONSABILIDADE
+
+   Atualiza o STATUS da Ordem de Serviço.
+
+   Fluxo
+
+   1 - Usuário altera o select Status
+   2 - Envia para o Apps Script
+   3 - Aguarda confirmação
+   4 - Atualiza a lista de OS
+
+========================================================== */
+
+async function mudarStatus(os, status) {
+
+    try {
+
+        /* ===========================================
+           Monta URL da requisição
+        =========================================== */
+
+        const url =
+
+            `${SCRIPT_URL}?action=updateStatus` +
+
+            `&os=${encodeURIComponent(os)}` +
+
+            `&status=${encodeURIComponent(status)}`;
+
+
+        /* ===========================================
+           Envia atualização
+        =========================================== */
+
+        const response = await fetch(url);
+
+        const json = await response.json();
+
+
+        /* ===========================================
+           Verifica retorno
+        =========================================== */
+
+        if (!json.success) {
+
+            alert("Erro ao atualizar o Status.");
+
+            return;
+
+        }
+
+
+        /* ===========================================
+           Atualiza lista
+        =========================================== */
+
+        console.log(`OS ${os} → ${status}`);
+
+        carregarOS();
+
+    }
+
+    catch (erro) {
+
+        console.error(erro);
+
+        alert("Erro ao atualizar o Status.");
+
+    }
+
+}
+/* ==========================================================
+   FUNÇÃO: mudarEtapa(os, etapa)
+
+   RESPONSABILIDADE
+
+   Atualiza a etapa da Ordem de Serviço.
+
+   Sempre que uma etapa for selecionada:
+
+   ✔ Salva a nova ETAPA
+   ✔ Atualiza automaticamente o STATUS para
+     "EM PROGRESSO"
+   ✔ Recarrega os cards
+
+   Fluxo
+
+   Usuário
+        ↓
+   Seleciona uma etapa
+        ↓
+   Apps Script
+        ↓
+   ETAPA = etapa escolhida
+   STATUS = EM PROGRESSO
+        ↓
+   Recarrega a página
+
+========================================================== */
+
+async function mudarEtapa(os, etapa) {
+
+    /* ===========================================
+       Não faz nada caso nenhuma etapa seja
+       selecionada.
+    =========================================== */
+
+    if (!etapa) return;
+
+    try {
+
+        /* ===========================================
+           Monta a URL
+
+           Envia:
+
+           • action
+           • os
+           • etapa
+           • status
+
+           O Apps Script será responsável por
+           atualizar as duas colunas.
+        =========================================== */
+
+        const url =
+
+            `${SCRIPT_URL}?action=updateEtapa` +
+
+            `&os=${encodeURIComponent(os)}` +
+
+            `&etapa=${encodeURIComponent(etapa)}` +
+
+            `&status=${encodeURIComponent("EM PROGRESSO")}`;
+
+
+        /* ===========================================
+           Envia para o Apps Script
+        =========================================== */
+
+        const response = await fetch(url);
+
+        const json = await response.json();
+
+
+        /* ===========================================
+           Verifica retorno
+        =========================================== */
+
+        if (!json.success) {
+
+            alert("Erro ao atualizar a etapa.");
+
+            return;
+
+        }
+
+
+        /* ===========================================
+           Atualização concluída
+        =========================================== */
+
+        console.log(
+
+            `OS ${os} → ETAPA: ${etapa} | STATUS: EM PROGRESSO`
+
+        );
+
+
+        /* ===========================================
+           Recarrega os cards
+
+           Mantém a lista sincronizada com
+           a planilha.
+        =========================================== */
+
+        carregarOS();
+
+    }
+
+    catch (erro) {
+
+        console.error(erro);
+
+        alert("Erro ao atualizar a etapa.");
+
+    }
+
+}
+/* ==========================================================
+   FUNÇÃO: filtrarCards()
+
+   RESPONSABILIDADE
+
+   Filtra os cards conforme o usuário digita
+   no campo de pesquisa.
+
+   Pesquisa pelos campos:
+
+   • OS
+   • Cliente
+   • Responsável
+   • Material
+   • Status
+   • Etapa
+
+   A pesquisa NÃO consulta a API.
+
+   Ela utiliza apenas os dados já carregados
+   na variável listaFiltrada.
+
+========================================================== */
+
+function filtrarCards() {
+
+    /* ===========================================
+       Texto digitado
+    =========================================== */
+
+    const pesquisa = searchInput.value
+        .trim()
+        .toLowerCase();
+
+
+    /* ===========================================
+       Campo vazio
+
+       Mostra todas as OS.
+    =========================================== */
+
+    if (pesquisa === "") {
+
+        renderizarCards(listaFiltrada);
+
+        return;
+
+    }
+
+
+    /* ===========================================
+       Filtra a lista
+
+       Procura em vários campos.
+    =========================================== */
+
+    const resultado = listaFiltrada.filter(item => {
+
+        const os =
+            String(item.OS || "").toLowerCase();
+
+        const cliente =
+            String(item.Cliente || "").toLowerCase();
+
+        const responsavel =
+            String(item.Name || "").toLowerCase();
+
+        const material =
+            String(item.Material || "").toLowerCase();
+
+        const status =
+            String(item.status || "").toLowerCase();
+
+        const etapa =
+            String(item.Etapa || "").toLowerCase();
+
+
+        return (
+
+            os.includes(pesquisa)
+
+            ||
+
+            cliente.includes(pesquisa)
+
+            ||
+
+            responsavel.includes(pesquisa)
+
+            ||
+
+            material.includes(pesquisa)
+
+            ||
+
+            status.includes(pesquisa)
+
+            ||
+
+            etapa.includes(pesquisa)
+
+        );
+
+    });
+
+
+    /* ===========================================
+       Atualiza os cards
+
+       Apenas os registros encontrados
+       serão exibidos.
+    =========================================== */
+
+    renderizarCards(resultado);
+
+}
+
+</script>
+
+</html>

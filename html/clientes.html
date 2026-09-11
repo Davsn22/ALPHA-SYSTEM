@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        input[type="text"], input[type="tel"] {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button.delete {
+            background-color: #dc3545;
+        }
+        button.delete:hover {
+            background-color: #c82333;
+        }
+        button.edit {
+            background-color: #28a745;
+        }
+        button.edit:hover {
+            background-color: #218838;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .actions {
+            align-items: end;
+            gap: 8px;
+        }
+        .form-section {
+            display: none;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .form-section.active {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    gap: 15px;
+}
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: #333;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+            <a href="../index.html">
+            <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
+            </a>
+        
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="Pesquisar por nome...">
+            <button onclick="showForm()">+ Novo Cliente</button>
+        </div>
+
+        <div id="formSection" class="form-section" style=" grid-template-columns: repeat(3, 1fr); gap: 15px;"
+>
+            <h3 id="formTitle">Cadastro de Cliente</h3>
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" placeholder="Nome completo">
+            </div>
+            <div class="form-group">
+                <label for="contato">Contato:</label>
+                <input type="tel" id="contato" placeholder="(11) 9999-9999">
+            </div>
+            <div class="form-group">
+                <label for="observacoes">Observações:</label>
+                <textarea id="observacoes" placeholder="Perfil: Apressado, exigente ou simples" rows="3"></textarea>
+            </div>
+            <div class="select-group form-group">
+                <label for="categoria">Tipo de Cliente</label>
+                <select id="categoria">
+                    <option value="Terceirizado">Terceirizado</option>
+                    <option value="Final">Final</option>
+                </select>
+            </div>
+            <div class="controls">
+                <button onclick="saveCliente()">Salvar</button>
+                <button onclick="hideForm()" style="background-color: #6c757d;">Cancelar</button>
+            </div>
+        </div>
+
+        <table id="clientesTable">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Contato</th>    
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="clientesBody">
+            </tbody>
+        </table>
+        <div id="emptyMessage" class="empty-message">Nenhum cliente cadastrado</div>
+    </div>
+    </body>
+
+    <script>
+
+        const API_GET = 'https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getClientes';
+
+        async function carregarClientes() {
+  const res = await fetch(API_GET);
+  const json = await res.json();
+
+  if (!json.success) {
+    alert(json.message);
+    return;
+  }
+
+  clientes = json.clientes;
+  renderTable();
+}
+
+
+
+        carregarClientes();
+        
+
+        async function saveCliente() {
+        const API_POST = 'https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?';
+    
+        const cliente = {
+        action : "addCliente",
+        ID_Cliente: 'CL' + Date.now(),
+        Nome_Cliente: document.getElementById('nome').value,
+        Contato: document.getElementById('contato').value,
+        Tipo_Cliente: document.getElementById('categoria').value,
+        Obs: document.getElementById('observacoes').value,
+        Último_Pedido: ''
+    };
+
+
+    if (!cliente.Nome_Cliente || !cliente.Contato || !cliente.Tipo_Cliente) {
+        alert('Nome, Contato e Tipo de Cliente são obrigatórios');
+        return;
+    }
+
+    await fetch(API_POST, {
+        method: 'POST',
+        body: JSON.stringify(cliente)
+    });
+
+    hideForm();
+    carregarClientes();
+}
+
+
+
+
+        let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+        let editingIndex = -1;
+
+        function renderTable(filtered = clientes) {
+            const tbody = document.getElementById('clientesBody');
+            const emptyMsg = document.getElementById('emptyMessage');
+            
+            tbody.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            filtered.forEach((cliente, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${cliente.nome}</td>
+                    <td>${cliente.contato}</td>
+                    <td>${cliente.tipo}</td>
+                    <td class="actions">
+                        <button class="edit" onclick="editCliente(${clientes.indexOf(cliente)})"> ✒</button>
+                        <button class="delete" onclick="deleteCliente(${clientes.indexOf(cliente)})">🗑</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function showForm() {
+            editingIndex = -1;
+            document.getElementById('formTitle').textContent = 'Cadastro de Cliente';
+            document.getElementById('nome').value = '';
+            document.getElementById('contato').value = '';
+            document.getElementById('formSection').classList.add('active');
+        }
+
+        function hideForm() {
+            document.getElementById('formSection').classList.remove('active');
+        }
+
+        function editCliente(index) {
+            editingIndex = index;
+            const cliente = clientes[index];
+            document.getElementById('formTitle').textContent = 'Editar Cliente';
+            document.getElementById('Nome_Cliente').value = cliente.Nome_Cliente;
+            document.getElementById('contato').value = cliente.Contato;
+            document.getElementById('formSection').classList.add('active');
+        }
+
+        function deleteCliente(index) {
+            if (confirm('Deseja deletar este cliente?')) {
+                clientes.splice(index, 1);
+                localStorage.setItem('clientes', JSON.stringify(clientes));
+                renderTable();
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const filtered = clientes.filter(c => c.nome.toLowerCase().includes(search));
+            renderTable(filtered);
+        });
+
+        renderTable();
+    </script>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Orçamentos</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.row input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+.row number{
+  width: 100px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+select.material {
+  width: 100%;
+  padding: 10px 38px 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #d0d5ff;
+  background-color: #f7f8ff;
+  color: #333;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: all 0.25s ease;
+}
+
+select.material:hover {
+  border-color: #667eea;
+}
+
+select.material:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,.25);
+}
+
+
+.row input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: #667eea;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    border: 1px solid #eee;
+    padding: 10px;
+}
+
+td input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+td input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#itens {
+  width: 100%;
+  table-layout: fixed; /* ESSENCIAL */
+}
+
+/* 1️⃣ Descritivo (MAIOR) */
+#itens th:nth-child(1),
+#itens td:nth-child(1) {
+  width: 38%;
+}
+
+/* 2️⃣ Tamanho */
+#itens th:nth-child(2),
+#itens td:nth-child(2) {
+  width: 18%;
+}
+
+/* 3️⃣ Quantidade (MENOR) */
+#itens th:nth-child(3),
+#itens td:nth-child(3) {
+  width: 8%;
+  text-align: center;
+}
+
+/* 4️⃣ Valor Unit */
+#itens th:nth-child(4),
+#itens td:nth-child(4) {
+  width: 12%;
+}
+
+/* 5️⃣ Total */
+#itens th:nth-child(5),
+#itens td:nth-child(5) {
+  width: 12%;
+}
+
+/* 6️⃣ Ação (botão remover) */
+#itens th:nth-child(6),
+#itens td:nth-child(6) {
+  width: 4%;
+  text-align: center;
+}
+
+
+button {
+    padding: 10px 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+button:nth-of-type(1) {
+    background: #667eea;
+    color: white;
+}
+
+button:nth-of-type(1):hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:nth-of-type(2) {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+}
+
+button:nth-of-type(2):hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+td button {
+    background: #dc3545;
+    color: white;
+    padding: 6px 10px;
+    font-size: 12px;
+    width: auto;
+}
+
+#valorFinal {
+  font-size: 20px;
+  font-weight: bold;
+  color: #28a745;
+  border: 2px solid #28a745;
+  background: #f3fff6;
+}
+
+td button:hover {
+    background: #c82333;
+}
+
+#totalORçamento, #desconto, #Orçamento, #validade, #status {
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+b {
+    color: #333;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+<div id="reciboFundo" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:999;
+">
+
+  <div style="
+    background:#fff;
+    width:600px;
+    padding:20px;
+    border-radius:8px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    font-family:Arial;
+  ">
+
+  
+
+    <p>
+      Recebi do(a) Sr.(a) <strong id="rClient"></strong><br><br>
+      A importância de <strong>R$ <span id="total"></span></strong><br><br>
+      Referente a(o): <strong id="rDescritivo"></strong>
+    </p>
+
+    <br><br>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        Santa Inês-MA <span id="rData"></span>
+      </div>
+
+      <div style="text-align:center;">
+        _____________________________<br>
+        Assinatura / Carimbo
+      </div>
+    </div>
+
+    <br>
+    <button onclick="window.print()">Imprimir</button>
+    <button onclick="fecharRecibo()">Fechar</button>
+
+  </div>
+</div>
+<script>
+let materiaisCache = [];
+
+async function carregarMateriais() {
+  const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getTodosMateriais";
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+
+  if (!data.success || !Array.isArray(data.materiais)) {
+    console.error("Materiais não retornados");
+    return;
+  }
+// Agrupar por categoria
+  const categorias = {};
+
+  data.materiais.forEach(item => {
+    if (!categorias[item.categoria]) {
+      categorias[item.categoria] = [];
+    }
+    categorias[item.categoria].push(item);
+  });
+  
+  materiaisCache = data.materiais;
+
+  
+
+  function preencherTodosSelects() {
+  document.querySelectorAll("select.material").forEach(select => {
+    // evita preencher duas vezes
+    if (select.dataset.carregado) return;
+
+    select.innerHTML = `<option value="">Produtos/Serviços</option>`;
+
+    Object.keys(categorias).forEach(cat => {
+      const optgroup = document.createElement("optgroup");
+      optgroup.label = cat;
+
+      categorias[cat].forEach(mat => {
+        const opt = document.createElement("option");
+        opt.value = mat.nome;
+        opt.textContent = mat.nome;
+        opt.dataset.valor = mat.valorFinal;
+        opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+        optgroup.appendChild(opt);
+      });
+
+      select.appendChild(optgroup);
+    });
+
+    select.dataset.carregado = "1"; // 👈 marca como preenchido
+  });
+}
+  preencherTodosSelects();
+}
+    const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.href = "login.html";
+  }
+  carregarMateriais();
+  
+function atualizarDataHora() {
+  const el = document.getElementById('dataHora');
+  if (!el) return; // evita erro
+
+  const agora = new Date();
+  const opcoes = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  };
+
+  el.innerText = agora.toLocaleString('pt-BR', opcoes);
+}
+
+atualizarDataHora();
+setInterval(atualizarDataHora, 1000);
+
+ let numeroOrçamento = "";
+
+async function obterUltimoNumeroOrçamento() {
+    try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getLastOS");
+        const j = await res.json();
+        
+        if (j.success) {
+            numeroOrçamento = j.numero || "N/A";
+            const OrçamentoDisplay = document.getElementById("OrçamentoDisplay");
+            if (OrçamentoDisplay) {
+                OrçamentoDisplay.innerText = "Orçamento #" + numeroOrçamento;
+            }
+        }
+    } catch (e) {
+        console.error("Erro ao obter número do Orçamento:", e);
+    }
+}
+
+</script>
+    
+<div class="container">
+    <a href="../index.html">
+        <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+<h2>Gerar Orçamento</h2> 
+<div id="dataHora" style="text-align: center; margin-bottom: 20px; font-size: 18px;">
+</div>
+<div class="row">
+  <input type="text" id="client" placeholder="Cliente" required>
+  <input type="text" id="contact" placeholder="Contato"required>
+</div>
+<table>
+<thead>
+<tr>
+<th style="width: 45%;
+  text-align: center;">DESCRITIVO</th>
+<th style="width: 15%;
+  text-align: center;">TAMANHO</th>
+  
+<th style="width: 7%;
+  text-align: center;">QUANT.</th>
+<th style="width: 12%;
+  text-align: center;">VALOR UN</th>
+<th style="width: 12%;
+  text-align: center;">VALOR TOTAL</th>
+<th style="width: 5%;"> </th>
+</tr>
+</thead>
+<tbody id="itensTable">
+<tr class="item">
+<td>
+  <select class="material" onchange="aplicarValor(this)" style="display: flex; gap: 10px; align-items: center; justify-content: center;" >
+    <option value="">Produtos/Serviços</option>
+  </select>
+</td>
+<td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+  <label>Largura<input type="number" class="largura" value="100" style="width: 60px; margin-left: 5px;"></label>
+  <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
+</td>
+<td><input type="number" class="Quantidade" value="1"></td>
+<td><input type="number" class="valor"></td>
+<td><input  class="total" readonly></td>
+<td><button onclick="remover(this)">X</button></td>
+</tr>
+</tbody>
+</table>
+<button onclick="addItem()">+ Item</button>
+<br><br>
+<h3 style="justify-self: center;">Observações</h3>
+<div>
+    <textarea style="width:100%; display: flex; align-items: center;
+justify-content: center;
+border: 1px solid #ddd;
+border-radius: 6px;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+font-size: 14px;
+resize: vertical;
+min-height: 50px;
+transition: border-color 0.3s;" id="condicoes" placeholder="Ex: Prazo de produção: 5 dias úteis. Pagamento: 50% entrada."></textarea>
+
+</div>
+<br><br>
+<div style="margin: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: center; justify-items: center;">
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: column;">
+        Orçamento:
+        <input id="Orçamento" readonly style="padding: 10px; border: 2px solid #667eea; border-radius: 6px; background: #f7f8ff; font-weight: bold; text-align: center; width: 150px;">
+    </b>
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: column;">
+        Desconto (%):
+        <input id="desconto" type="number" value="0" style="padding: 10px; border: 2px solid #667eea; border-radius: 6px; background: #f7f8ff; text-align: center; width: 150px;">
+    </b>    
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: column;">
+        Valor Final:
+        <input id="valorFinal" readonly style="padding: 10px; border: 2px solid #28a745; border-radius: 6px; background: #f3fff6; font-weight: bold; text-align: center; width: 150px; color: #28a745; font-size: 16px;">
+    </b>
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: column;">
+        Status:
+        <select id="status" style="padding: 10px; border: 2px solid #667eea; border-radius: 6px; background: #f7f8ff; font-weight: bold; width: 150px; cursor: pointer;">
+            <option value="Pendente">🟡 Pendente</option>
+            <option value="Aprovado">🟢 Aprovado</option>
+            <option value="Recusado">🔴 Recusado</option>
+            <option value="Expirado">⚫ Expirado</option>
+        </select>
+    </b>
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center; flex-direction: column;">
+        Válido até:
+        <input type="date" id="validade" style="padding: 10px; border: 2px solid #667eea; border-radius: 6px; background: #f7f8ff; font-weight: bold; text-align: center; width: 150px;">
+    </b>
+</div>
+<button onclick="salvarEgerar()">Salvar Orçamento</button>
+<script>
+
+function addItem(){
+ const tr=document.createElement("tr")
+ tr.className="item"
+ tr.innerHTML=`
+<td>
+  <select class="material" onchange="aplicarValor(this)" style="display: flex; gap: 10px; align-items: center; justify-content: center;" >
+    <option value="">Produtos/Serviços</option>
+  </select>
+</td>
+<td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+  <label>Largura<input type="number" class="largura" value="100" style="width: 60px; margin-left: 5px;"></label>
+  <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
+</td>
+<td><input type="number" class="Quantidade" value="1"></td>
+<td><input type="number" class="valor"></td>
+<td><input class="total" readonly></td>
+<td><button onclick="remover(this)">X</button></td>`
+ document.getElementById("itensTable").appendChild(tr)
+ calcular()
+  // Preenche o novo select com os materiais disponíveis
+  const select = tr.querySelector("select.material");
+  if (select) {
+    select.innerHTML = `<option value="">Produtos/Serviços</option>`;
+
+    materiaisCache.forEach(mat => {
+      const opt = document.createElement("option");
+      opt.value = mat.nome;
+      opt.textContent = mat.nome;
+      opt.dataset.valor = mat.valorFinal;
+      opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+      select.appendChild(opt);
+    });
+
+    select.dataset.carregado = "1"; // 👈 marca como preenchido
+  }
+}
+
+function remover(btn){
+ btn.closest("tr").remove()
+ calcular()
+}
+async function salvarEgerar() {
+  const client = document.getElementById("client").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+
+  if (!client || !contact) {
+    alert("Cliente e contato são obrigatórios.");
+    return; // ❌ não salva e não gera PDF
+  }
+
+  await salvarOrcamento(); // só chega aqui se passou na validação
+  gerarPDF();
+}
+
+  const inputValidade = document.getElementById("validade");
+
+  const hoje = new Date();
+  hoje.setDate(hoje.getDate() + 3);
+
+  const yyyy = hoje.getFullYear();
+  const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dd = String(hoje.getDate()).padStart(2, "0");
+
+  inputValidade.value = `${yyyy}-${mm}-${dd}`;
+
+
+function aplicarValor(selectElem) {
+  const modoPreco = document.getElementById("modoPreco").value;
+  const valorInput = selectElem.closest("tr").querySelector(".valor");
+
+  const selectedOption = selectElem.options[selectElem.selectedIndex];
+  if (selectedOption && selectedOption.dataset) {
+    const valor = modoPreco === "final" ? selectedOption.dataset.valor : selectedOption.dataset.valorTerceiro;
+    valorInput.value = valor || "";
+  } else {
+    valorInput.value = "";
+  }
+
+  calcular();
+}
+function calcular() {
+  let soma = 0;
+
+  document.querySelectorAll(".item").forEach(r => {
+    const largura = +r.querySelector(".largura").value || 0;
+    const altura  = +r.querySelector(".altura").value || 0;
+    const qtd     = +r.querySelector(".Quantidade").value || 1;
+    const valor   = +r.querySelector(".valor").value || 0;
+
+    const area = (largura / 100) * (altura / 100);
+    const totalItem = area * qtd * valor;
+
+    r.querySelector(".total").value = totalItem.toFixed(2);
+    soma += totalItem;
+  });
+
+  document.getElementById("Orçamento").value = soma.toFixed(2);
+
+  // 🔹 DESCONTO
+  const desconto = Number(document.getElementById("desconto").value) || 0;
+  const valorFinal = soma - (soma * desconto / 100);
+
+  document.getElementById("valorFinal").value =
+    valorFinal.toFixed(2);
+}
+
+
+document.addEventListener("input",calcular)
+async function salvarOrcamento() {
+
+  const client = document.getElementById("client").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+
+  if (!client || !contact) {
+    alert("Cliente e contato são obrigatórios");
+    return;
+  }
+
+  let materiais = [];
+  document.querySelectorAll(".item").forEach(r => {
+    materiais.push({
+      quantidade: r.querySelector(".Quantidade")?.value || 0,
+      material: r.querySelector(".material")?.value || "",
+      largura: r.querySelector(".largura")?.value || 0,
+      altura: r.querySelector(".altura")?.value || 0
+    });
+  });
+
+  const fd = new FormData();
+  fd.append("action", "salvarOrcamento");
+  fd.append("name", localStorage.getItem("name") || "");
+  fd.append("client", client);
+  fd.append("contact", contact);
+  fd.append("validade", document.getElementById("validade").value);
+  fd.append("materiais", JSON.stringify(materiais));
+  fd.append("total", document.getElementById("valorFinal").value);
+  fd.append("status", document.getElementById("status").value);
+
+  API_URL = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+
+  const res = await fetch(API_URL, {
+    method: "POST",
+    body: fd
+  });
+
+  const json = await res.json();
+
+}
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+
+function gerarPDF(){
+
+  const { jsPDF } = window.jspdf
+  const pdf = new jsPDF()
+
+  pdf.addImage("/MODELO ORÇAMENTO.jpg", "JPEG", 0, 0, 215, 270)
+
+  pdf.setFontSize(11)
+  pdf.text(client.value,40,80)
+  pdf.text(contact.value,33,86)
+let y = 133
+document.querySelectorAll(".item").forEach(item => {
+  const desc = item.querySelector(".material")?.value || ""
+  const largura = item.querySelector(".largura")?.value || ""
+  const altura = item.querySelector(".altura")?.value || ""
+  
+
+  const texto = `${desc} ${largura}x${altura}`.trim()
+
+  if (texto) {
+    pdf.text(texto, 10, y)
+    y += 6
+  }
+  const quantidade = item.querySelector(".Quantidade")?.value || ""
+  const valor = item.querySelector(".valor")?.value || ""
+  
+  if (quantidade) {
+    pdf.text(quantidade, 185, y - 6)
+  }
+  if (valor) {
+    pdf.text(valor, 160, y - 6)
+  }
+})
+
+  pdf.text(Orçamento.value,162,172)
+  pdf.text(String(numeroOrçamento),25,67)
+  pdf.text(new Date().toLocaleDateString('pt-BR'),96,67)
+  pdf.text(new Date().toLocaleTimeString('pt-BR'),96,285)
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(16);
+  pdf.setTextColor(0, 102, 204);
+  pdf.text(localStorage.getItem("name") || "", 40, 256);
+
+      pdf.save("ORÇAMENTO:"+numeroOrçamento+"_"+client.value+".pdf")
+  }
+
+
+function aplicarValor(select) {
+  const tr = select.closest("tr");
+  if (!tr) return;
+
+  const opt = select.selectedOptions[0];
+  if (!opt) return;
+
+  // modo: "final" (cliente) ou "terceiro"
+  const modo = document.getElementById("modoPreco")?.value || "final";
+
+  let valor = 0;
+
+  if (modo === "terceiro") {
+    valor = Number(opt.dataset.valorTerceiro) || 0;
+  } else {
+    valor = Number(opt.dataset.valor) || 0;
+  }
+
+  const campoValor = tr.querySelector(".valor");
+  if (campoValor) {
+    campoValor.value = valor.toFixed(2);
+  }
+
+  calcular();
+}
+
+
+
+function abrirRecibo() {
+  document.getElementById("rClient").innerText =
+    document.getElementById("client").value;
+
+  document.getElementById("total").innerText =
+    document.getElementById("totalOS").value;
+
+  document.getElementById("rDescritivo").innerText =
+    document.getElementById("descritivo").value;
+
+  const hoje = new Date();
+  document.getElementById("rData").innerText =
+    hoje.toLocaleDateString("pt-BR");
+
+  document.getElementById("reciboFundo").style.display = "block";
+}
+
+function fecharRecibo() {
+  document.getElementById("reciboFundo").style.display = "none";
+}
+
+obterUltimoNumeroOrçamento();
+// chama ao carregar a página
+carregarMateriais();
+</script>
+</body>
+</html>

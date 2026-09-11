@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos | ALPHA Comunicação Visual</title>
+
+    <meta name="description" content="Produtos ALPHA Comunicação Visual">
+
+    <!-- MESMO CSS DO SITE -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/produtos-destaques.css">
+    <link rel="stylesheet" href="css/alpha-parceiros.css">
+
+    <!-- XLSX -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================================================
+     HEADER
+============================================================ -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="produtos.html" >
+                <img class="logo" src="ALPHA LOGO2.png" alt="ALPHA Comunicação Visual">
+            </a>
+
+
+            <div class="search">
+
+                <input type="text" id="searchInput" placeholder="O que você está procurando?">
+
+                <button onclick="filtrarProdutos()">
+                    🔍
+                </button>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="header-btn" onclick="abrirCarrinho()">
+                    🛒
+                    <span>Carrinho</span>
+                    <b id="cartCount">0</b>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ============================================================
+     BREADCRUMB
+============================================================ -->
+
+    <div class="container">
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <span>›</span>
+
+            <strong>
+                Produtos
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================================================
+     CONTEÚDO
+============================================================ -->
+
+    <div class="layout-produto">
+
+
+        <!-- LATERAL ESQUERDA -->
+
+        <aside id="modulo-destaques"></aside>
+
+
+
+        <!-- PRODUTOS -->
+
+        <main class="container">
+
+
+            <section class="related">
+
+
+                <div class="section-title">
+
+                    <h1>
+                        Todos os produtos
+                    </h1>
+
+                    <p id="contadorProdutos">
+                        Carregando produtos...
+                    </p>
+
+                </div>
+
+
+
+                <!-- FILTROS -->
+
+                <div class="product-filters" style="
+                    display:flex;
+                    gap:10px;
+                    margin:20px 0;
+                    flex-wrap:wrap;
+                ">
+
+                    <select id="categoriaFiltro" onchange="filtrarProdutos()" style="
+                        padding:10px;
+                        border:1px solid #ddd;
+                        border-radius:8px;
+                    ">
+
+                        <option value="">
+                            Todas as categorias
+                        </option>
+
+                    </select>
+
+
+                    <button onclick="limparFiltros()" style="
+                        padding:10px 16px;
+                        border:1px solid #ddd;
+                        border-radius:8px;
+                        background:#fff;
+                        cursor:pointer;
+                    ">
+                        Limpar filtros
+                    </button>
+
+                </div>
+
+
+
+                <!-- GRID -->
+
+                <div id="productsGrid" class="products-grid"></div>
+
+
+
+                <!-- CARREGANDO -->
+
+                <div id="loading" style="
+                    text-align:center;
+                    padding:50px;
+                ">
+                    Carregando produtos...
+                </div>
+
+
+
+                <!-- SEM RESULTADOS -->
+
+                <div id="semResultados" style="
+                    display:none;
+                    text-align:center;
+                    padding:50px;
+                ">
+
+                    <h2>
+                        Nenhum produto encontrado
+                    </h2>
+
+                    <p>
+                        Tente alterar sua pesquisa ou categoria.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+
+        <!-- LATERAL DIREITA -->
+
+        <aside id="modulo-parceiros"></aside>
+
+
+    </div>
+
+
+
+    <!-- ============================================================
+     MODAL CARRINHO
+============================================================ -->
+
+    <div id="cartModal" class="modal">
+
+        <div class="modal-content cart-modal">
+
+            <button class="close" onclick="fecharCarrinho()">
+                ×
+            </button>
+
+
+            <div id="cartStep">
+
+                <div class="checkout-title">
+
+                    <span>🛒</span>
+
+                    <div>
+
+                        <h2>
+                            Seu carrinho
+                        </h2>
+
+                        <p>
+                            Confira seu pedido antes de continuar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="cartItems">
+                    Carrinho vazio.
+                </div>
+
+
+                <div class="cart-total">
+
+                    <span>
+                        Total do pedido
+                    </span>
+
+                    <strong id="cartTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================================================
+     CARREGAR DESTAQUES
+============================================================ -->
+
+    <script>
+
+        fetch("produtos-destaques.html")
+
+            .then(response => response.text())
+
+            .then(html => {
+
+                const elemento =
+                    document.getElementById(
+                        "modulo-destaques"
+                    );
+
+                if (elemento) {
+
+                    elemento.innerHTML = html;
+
+                }
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Erro ao carregar destaques:",
+                    error
+                );
+
+            });
+
+    </script>
+
+
+
+    <!-- ============================================================
+     CARREGAR PARCEIROS
+============================================================ -->
+
+    <script>
+
+        fetch("alpha-parceiros.html")
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Erro ao carregar ALPHA Parceiros"
+                    );
+
+                }
+
+                return response.text();
+
+            })
+
+            .then(html => {
+
+                const elemento =
+                    document.getElementById(
+                        "modulo-parceiros"
+                    );
+
+                if (elemento) {
+
+                    elemento.innerHTML = html;
+
+                }
+
+            })
+
+            .catch(error => {
+
+                console.error(error);
+
+            });
+
+    </script>
+
+
+
+    <!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+
+    <script>
+
+
+        /* ============================================================
+           CONFIGURAÇÃO
+        ============================================================ */
+
+        const CONFIG = {
+
+            arquivoExcel: "produtos.xlsx"
+
+        };
+
+
+
+        /* ============================================================
+           VARIÁVEIS
+        ============================================================ */
+
+        let produtos = [];
+
+        let produtosFiltrados = [];
+
+        let carrinho =
+            JSON.parse(
+                localStorage.getItem(
+                    "alpha_carrinho"
+                )
+            ) || [];
+
+
+
+        /* ============================================================
+           INICIAR
+        ============================================================ */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                atualizarCarrinho();
+
+                carregarProdutos();
+
+            }
+        );
+
+
+
+        /* ============================================================
+           CARREGAR EXCEL
+        ============================================================ */
+
+        async function carregarProdutos() {
+
+            try {
+
+                const resposta =
+                    await fetch(
+                        CONFIG.arquivoExcel +
+                        "?v=" +
+                        Date.now()
+                    );
+
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+                        "Não foi possível carregar produtos.xlsx"
+                    );
+
+                }
+
+
+                const dados =
+                    await resposta.arrayBuffer();
+
+
+                const workbook =
+                    XLSX.read(
+                        dados,
+                        {
+                            type: "array"
+                        }
+                    );
+
+
+                const primeiraAba =
+                    workbook.SheetNames[0];
+
+
+                const planilha =
+                    workbook.Sheets[
+                    primeiraAba
+                    ];
+
+
+                produtos =
+                    XLSX.utils.sheet_to_json(
+                        planilha,
+                        {
+                            defval: ""
+                        }
+                    );
+
+
+                produtos =
+                    produtos.map(
+                        normalizarProduto
+                    );
+
+
+                /*
+                   SOMENTE PRODUTOS ATIVOS
+                */
+
+                console.log("PRODUTOS LIDOS DO EXCEL:", produtos);
+                console.log("TOTAL LIDO:", produtos.length);
+
+                produtosFiltrados = [...produtos];
+
+                criarCategorias();
+
+                renderizarProdutos(produtosFiltrados);
+
+
+                produtosFiltrados =
+                    [...produtos];
+
+
+                criarCategorias();
+
+                renderizarProdutos(
+                    produtosFiltrados
+                );
+
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro:",
+                    erro
+                );
+
+
+                document.getElementById(
+                    "loading"
+                ).innerHTML = `
+
+            <div>
+
+                <h2>
+                    Erro ao carregar produtos
+                </h2>
+
+                <p>
+                    Verifique se o arquivo
+                    <strong>produtos.xlsx</strong>
+                    está na mesma pasta deste HTML.
+                </p>
+
+            </div>
+
+        `;
+
+            }
+
+        }
+
+
+
+        /* ============================================================
+           NORMALIZAR PRODUTO
+        ============================================================ */
+
+        function normalizarProduto(produto) {
+
+            return {
+
+                id:
+                    produto.id,
+
+                nome:
+                    produto.nome,
+
+                descricao:
+                    produto.descricao,
+
+                preco:
+                    converterNumero(
+                        produto["preço"]
+                    ),
+
+                minimo:
+                    converterNumero(
+                        produto.minimo
+                    ),
+
+                unidade:
+                    produto.unidade,
+
+                imagem:
+                    String(
+                        produto.imagem || ""
+                    ).trim(),
+
+                categoria:
+                    produto.categoria,
+
+                slug:
+                    produto.slug,
+
+                sku:
+                    produto.sku,
+
+                material:
+                    produto.material,
+
+                largura:
+                    produto.largura,
+
+                altura:
+                    produto.altura,
+
+                profundidade:
+                    produto.profundidade,
+
+                acabamento:
+                    produto.acabamento,
+
+                impressao:
+                    produto.impressao,
+
+                cor:
+                    produto.cor,
+
+                prazo:
+                    produto.prazo,
+
+                personalizavel:
+                    produto.personalizavel,
+
+                estoque:
+                    converterNumero(
+                        produto.estoque
+                    ),
+
+                ativo:
+                    produto.ativo,
+
+                destaque:
+                    produto.destaque
+
+            };
+
+        }
+
+
+
+        /* ============================================================
+           CATEGORIAS
+        ============================================================ */
+
+        function criarCategorias() {
+
+            const select =
+                document.getElementById(
+                    "categoriaFiltro"
+                );
+
+
+            const categorias =
+                [
+                    ...new Set(
+                        produtos
+                            .map(
+                                produto =>
+                                    String(
+                                        produto.categoria || ""
+                                    ).trim()
+                            )
+                            .filter(
+                                categoria =>
+                                    categoria !== ""
+                            )
+                    )
+                ]
+                    .sort();
+
+
+            categorias.forEach(
+                categoria => {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        categoria;
+
+                    option.textContent =
+                        categoria;
+
+                    select.appendChild(
+                        option
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /* ============================================================
+           RENDERIZAR PRODUTOS
+        ============================================================ */
+
+        function renderizarProdutos(lista) {
+
+            const container =
+                document.getElementById(
+                    "productsGrid"
+                );
+
+
+            const loading =
+                document.getElementById(
+                    "loading"
+                );
+
+
+            const semResultados =
+                document.getElementById(
+                    "semResultados"
+                );
+
+
+            container.innerHTML = "";
+
+
+            loading.style.display =
+                "none";
+
+
+            if (!lista.length) {
+
+                semResultados.style.display =
+                    "block";
+
+                atualizarContador(
+                    0
+                );
+
+                return;
+
+            }
+
+
+            semResultados.style.display =
+                "none";
+
+
+            container.innerHTML =
+                lista
+                    .map(
+                        criarCardProduto
+                    )
+                    .join("");
+
+
+            atualizarContador(
+                lista.length
+            );
+
+        }
+
+
+
+        /* ============================================================
+           CARD
+        ============================================================ */
+
+        function criarCardProduto(produto) {
+
+            const imagem =
+                String(
+                    produto.imagem || ""
+                ).trim();
+
+
+            return `
+
+        <article
+            class="product-card"
+            onclick="irParaProduto(${produto.id})"
+        >
+
+
+            ${imagem
+
+                    ?
+
+                    `
+
+                    <div
+                        class="product-image-wrapper"
+                        style="
+                            height:220px;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            overflow:hidden;
+                            background:#f5f5f5;
+                        "
+                    >
+
+                        <img
+                            src="${escapeHTML(imagem)}"
+                            alt="${escapeHTML(produto.nome)}"
+                            loading="lazy"
+
+                            style="
+                                width:100%;
+                                height:100%;
+                                object-fit:contain;
+                            "
+
+                            onerror="
+                                this.style.display='none';
+                                this.parentElement
+                                    .querySelector('.image-error')
+                                    .style.display='flex';
+                            "
+                        >
+
+
+                        <div
+                            class="image-error"
+                            style="
+                                display:none;
+                                width:100%;
+                                height:100%;
+                                align-items:center;
+                                justify-content:center;
+                                flex-direction:column;
+                                background:#f5f5f5;
+                                font-weight:bold;
+                            "
+                        >
+
+                            <span>
+                                ALPHA
+                            </span>
+
+                            <small>
+                                Imagem indisponível
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                `
+
+                    :
+
+                    `
+
+                    <div
+                        style="
+                            height:220px;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            flex-direction:column;
+                            background:#f5f5f5;
+                            font-weight:bold;
+                        "
+                    >
+
+                        <span>
+                            ALPHA
+                        </span>
+
+                        <small>
+                            Imagem do produto
+                        </small>
+
+                    </div>
+
+                `
+                }
+
+
+            <div
+                class="product-card-info"
+            >
+
+                <h3>
+                    ${escapeHTML(
+                    produto.nome
+                )}
+                </h3>
+
+
+                <strong>
+                    ${formatarPreco(
+                    produto.preco
+                )}
+                </strong>
+
+
+            </div>
+
+
+        </article>
+
+    `;
+
+        }
+
+
+
+        /* ============================================================
+           FILTROS
+        ============================================================ */
+
+        function filtrarProdutos() {
+
+            const pesquisa =
+                document.getElementById(
+                    "searchInput"
+                )
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            const categoria =
+                document.getElementById(
+                    "categoriaFiltro"
+                )
+                    .value;
+
+
+            produtosFiltrados =
+                produtos.filter(
+                    produto => {
+
+                        const nome =
+                            String(
+                                produto.nome || ""
+                            )
+                                .toLowerCase();
+
+
+                        const sku =
+                            String(
+                                produto.sku || ""
+                            )
+                                .toLowerCase();
+
+
+                        const cat =
+                            String(
+                                produto.categoria || ""
+                            );
+
+
+                        const correspondePesquisa =
+
+                            !pesquisa
+
+                            ||
+
+                            nome.includes(
+                                pesquisa
+                            )
+
+                            ||
+
+                            sku.includes(
+                                pesquisa
+                            )
+
+                            ||
+
+                            cat.toLowerCase()
+                                .includes(
+                                    pesquisa
+                                );
+
+
+                        const correspondeCategoria =
+
+                            !categoria
+
+                            ||
+
+                            cat === categoria;
+
+
+                        return (
+                            correspondePesquisa
+                            &&
+                            correspondeCategoria
+                        );
+
+                    }
+                );
+
+
+            renderizarProdutos(
+                produtosFiltrados
+            );
+
+        }
+
+
+
+        /* ============================================================
+           ENTER NA BUSCA
+        ============================================================ */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                document
+                    .getElementById(
+                        "searchInput"
+                    )
+                    .addEventListener(
+                        "keyup",
+                        evento => {
+
+                            if (
+                                evento.key ===
+                                "Enter"
+                            ) {
+
+                                filtrarProdutos();
+
+                            }
+
+                        }
+                    );
+
+            }
+        );
+
+
+
+        /* ============================================================
+           LIMPAR FILTROS
+        ============================================================ */
+
+        function limparFiltros() {
+
+            document.getElementById(
+                "searchInput"
+            ).value = "";
+
+
+            document.getElementById(
+                "categoriaFiltro"
+            ).value = "";
+
+
+            produtosFiltrados =
+                [...produtos];
+
+
+            renderizarProdutos(
+                produtosFiltrados
+            );
+
+        }
+
+
+
+        /* ============================================================
+           ABRIR PRODUTO
+        ============================================================ */
+
+        function irParaProduto(id) {
+
+            window.location.href =
+                "produto.html?id=" +
+                encodeURIComponent(id);
+
+        }
+
+
+
+        /* ============================================================
+           CONTADOR
+        ============================================================ */
+
+        function atualizarContador(total) {
+
+            const contador =
+                document.getElementById(
+                    "contadorProdutos"
+                );
+
+
+            contador.textContent =
+                total === 1
+
+                    ? "1 produto encontrado"
+
+                    : `${total} produtos encontrados`;
+
+        }
+
+
+
+        /* ============================================================
+           CARRINHO
+        ============================================================ */
+
+        function atualizarCarrinho() {
+
+            const quantidade =
+                carrinho.reduce(
+                    (
+                        total,
+                        item
+                    ) =>
+                        total +
+                        (
+                            Number(
+                                item.quantidade
+                            ) || 0
+                        ),
+                    0
+                );
+
+
+            const contador =
+                document.getElementById(
+                    "cartCount"
+                );
+
+
+            if (contador) {
+
+                contador.textContent =
+                    quantidade;
+
+            }
+
+        }
+
+
+
+        function abrirCarrinho() {
+
+            const modal =
+                document.getElementById(
+                    "cartModal"
+                );
+
+
+            modal.classList.add(
+                "active"
+            );
+
+
+            renderizarCarrinho();
+
+        }
+
+
+
+        function fecharCarrinho() {
+
+            document
+                .getElementById(
+                    "cartModal"
+                )
+                .classList.remove(
+                    "active"
+                );
+
+        }
+
+
+
+        function renderizarCarrinho() {
+
+            const container =
+                document.getElementById(
+                    "cartItems"
+                );
+
+
+            if (!carrinho.length) {
+
+                container.innerHTML =
+                    "<p>Seu carrinho está vazio.</p>";
+
+                document.getElementById(
+                    "cartTotal"
+                ).textContent =
+                    "R$ 0,00";
+
+                return;
+
+            }
+
+
+            let total = 0;
+
+
+            container.innerHTML =
+                carrinho
+                    .map(
+                        item => {
+
+                            const subtotal =
+                                Number(
+                                    item.preco
+                                )
+                                *
+                                Number(
+                                    item.quantidade
+                                );
+
+
+                            total +=
+                                subtotal;
+
+
+                            return `
+
+                        <div
+                            style="
+                                padding:15px 0;
+                                border-bottom:1px solid #eee;
+                            "
+                        >
+
+                            <strong>
+                                ${escapeHTML(
+                                item.nome
+                            )}
+                            </strong>
+
+                            <div>
+                                ${item.quantidade}
+                                ×
+                                ${formatarPreco(
+                                item.preco
+                            )}
+                            </div>
+
+                            <strong>
+                                ${formatarPreco(
+                                subtotal
+                            )}
+                            </strong>
+
+                        </div>
+
+                    `;
+
+                        }
+                    )
+                    .join("");
+
+
+            document.getElementById(
+                "cartTotal"
+            ).textContent =
+                formatarPreco(
+                    total
+                );
+
+        }
+
+
+
+        /* ============================================================
+           UTILITÁRIOS
+        ============================================================ */
+
+        function converterNumero(valor) {
+
+            if (
+                valor === null ||
+                valor === undefined ||
+                valor === ""
+            ) {
+
+                return 0;
+
+            }
+
+
+            if (
+                typeof valor === "number"
+            ) {
+
+                return valor;
+
+            }
+
+
+            let texto =
+                String(valor)
+                    .replace(
+                        "R$",
+                        ""
+                    )
+                    .replace(
+                        /\s/g,
+                        ""
+                    );
+
+
+            if (
+                texto.includes(",") &&
+                texto.includes(".")
+            ) {
+
+                texto =
+                    texto
+                        .replace(
+                            /\./g,
+                            ""
+                        )
+                        .replace(
+                            ",",
+                            "."
+                        );
+
+            } else {
+
+                texto =
+                    texto.replace(
+                        ",",
+                        "."
+                    );
+
+            }
+
+
+            const numero =
+                parseFloat(
+                    texto
+                );
+
+
+            return isNaN(numero)
+                ? 0
+                : numero;
+
+        }
+
+
+
+        function formatarPreco(valor) {
+
+            return new Intl.NumberFormat(
+                "pt-BR",
+                {
+                    style:
+                        "currency",
+
+                    currency:
+                        "BRL"
+                }
+            ).format(
+                Number(valor) || 0
+            );
+
+        }
+
+
+
+        function escapeHTML(valor) {
+
+            return String(
+                valor ?? ""
+            )
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

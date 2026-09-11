@@ -1,0 +1,29 @@
+# Dependências Node
+node_modules/
+
+# Ngrok
+ngrok.exe
+ngrok-v3-stable-windows-amd64/
+.ngrok.exe.old
+
+# Repositórios/clones locais
+ALPHA-GITHUB/
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+
+# Temporários
+*.tmp
+*.temp
+
+# Sistema Windows
+Thumbs.db
+Desktop.ini

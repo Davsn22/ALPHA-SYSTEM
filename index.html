@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .navbar {
+    background: #9d1616;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 70px;
+    padding: 10px 20px;
+    width: 100%;
+    z-index: 1000;
+    left: 0;
+    position: absolute;
+  }
+
+  .logo {
+    font-weight: bold;
+    margin-right: 30px;
+  }
+
+  .menu {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu li {
+    position: relative;
+  }
+
+  .menu a,
+  .menu span {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px;
+    display: block;
+  }
+
+  .menu a:hover,
+  .menu span:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+  }
+
+  /* Dropdown */
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: white;
+    color: black;
+    list-style: none;
+    padding: 5px 0;
+    min-width: 150px;
+    border-radius: 5px;
+  }
+
+  .submenu li a {
+    color: black;
+    padding: 8px 10px;
+  }
+
+  .submenu li a:hover {
+    background: #eee;
+  }
+
+  /* Mostrar dropdown */
+  .dropdown:hover .submenu {
+    display: block;
+  }
+
+  header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .container {
+    position: relative;
+
+    top: 50px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  .buttons-menu {
+    margin-bottom: 20px;
+
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 6fr));
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .card2 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    grid-column: span 2;
+
+  }
+
+  .card3 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    grid-column: span 6;
+    height: 300px;
+    box-sizing: none;
+
+  }
+
+  .card4 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    grid-column: span 3;
+
+  }
+
+  .card h3 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+
+  .card-value {
+    font-size: 28px;
+    color: #007bff;
+    font-weight: bold;
+  }
+
+  @media (max-width:768px) {
+    .categoria-card {
+      transform: scale(.9)
+    }
+  }
+
+  button {
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #c82333;
+  }
+</style>
+<header>
+
+  <h1>ALPHA</h1>
+  <div style="position: absolute; right: 10px; top: 20px;">
+    <span>Usuário: <strong id="userEmail"></strong></span>
+    <button onclick="logout()" style="margin-left: 20px;">Sair</button>
+  </div>
+  <div>
+
+    <nav class="navbar">
+
+      <ul class="menu">
+
+        <li class="dropdown">
+          <span>📑 Comercial ▾</span>
+          <ul class="submenu">
+            <li><a href="html/clientes.html">🙎 Clientes</a></li>
+            <li><a href="html/catalogo.html">📓 Catálogo de Preços</a></li>
+            <li><a href="html/orcamento_novo.html">➕ Novo Orçamento</a></li>
+            <li><a href="html/orcamentos_lista.html">📋 Lista de Orçamentos</a></li>
+            <li><a href="html/os_nova.html">➕ Nova O.S</O> 🛠️</a></li>
+            <li><a href="html/os_lista.html">📋 Lista de Ordens 🛠️</a></li>
+
+          </ul>
+        </li>
+
+
+        <li class="dropdown">
+          <span>🎨 Designer ▾</span>
+          <ul class="submenu">
+            <li><a href="/html/pendente.html">Artes Pendentes</a></li>
+            <li><a href="/html/server.html">🖨️ Impressão</a></li>
+            <li><a href="/html/check.html">✔️ Checagem</a></li>
+            <li><a href="/html/Mockup.html">🖼️ Mockup</a></li>
+            <li><a href="/html/Gabaritos.html">📐 Gabaritos</a></li>
+            <li><a href="/html/Color.html">🎨 Cores</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <span>🛠️ Produção ▾</span>
+          <ul class="submenu">
+            <li><a href="/html/os_lista.html">📋 Lista de Ordens 🛠️</a></li>
+            <li><a href="/html/producao.html">⚙️ Painel de Produção</a></li>
+            <li><a href="/html/satubinha.html" style="color: #007bff; font: bold;">Satubinha-MA</a></li>
+            <li><a href="/html/estoque.html">📦 Estoque</a></li>
+        </li>
+      </ul>
+
+      <li class="dropdown">
+        <span>📊 Administração ▾</span>
+        <ul class="submenu">
+          <li><a href="/html/financeiro.html">💰 Financeiro</a></li>
+          <li><a href="/html/relatorios.html">📊 Relatórios</a></li>
+          <li><a href="/html/usuarios.html">👤 Usuários</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <span>Loja ▾</span>
+        <ul class="submenu">
+          <li><a href="/html/Produto/produtos.html">Loja</a></li>
+          <li><a href="/html/Produto/Pedidos.html">Pedidos</a></li>
+        </ul>
+      </li>
+    </nav>
+
+  </div>
+</header>
+
+<body>
+  <div class="container">
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>Ordens de Serviço</h3>
+        <div class="card-value" id="totalOS">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Entregue</h3>
+        <div class="card-value" id="entregue">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Concluídas</h3>
+        <div class="card-value" id="concluidas">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Em Produção</h3>
+        <div class="card-value" id="emProducao">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Artes Pendentes</h3>
+        <div class="card-value" id="pendentes">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Cancelados</h3>
+        <div class="card-value" id="cancelados">0</div>
+      </div>
+
+
+
+      <div class="card2">
+        <h3>Pendencias por Setor</h3>
+        <canvas id="produtividadeChart"></canvas>
+      </div>
+
+      <div class="card2">
+        <h3>Vendas por Produto</h3>
+        <canvas id="vendasChart"></canvas>
+      </div>
+
+      <div class="card2">
+        <h3>Faturamento do Mês</h3>
+        <canvas id="projecaoChart"></canvas>
+      </div>
+
+      <div class="card3">
+        <h3>Estoque</h3>
+        <canvas id="estoqueChart"></canvas>
+      </div>
+
+      <div class="card4">
+        <h3>Vendas por Usuário</h3>
+        <canvas id="UserChart"></canvas>
+      </div>
+
+      <div class="card4">
+        <h3>Ordens de Serviço por Cliente</h3>
+        <canvas id="clienteChart"></canvas>
+      </div>
+
+
+
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script>
+        const ctxProdutividade = document.getElementById('produtividadeChart').getContext('2d');
+        const ctxVendas = document.getElementById('vendasChart').getContext('2d');
+        const ctxProjecao = document.getElementById('projecaoChart').getContext('2d');
+        const ctxUser = document.getElementById('UserChart').getContext('2d');
+        const ctxCliente = document.getElementById('clienteChart').getContext('2d');
+        const ctxEstoque = document.getElementById('estoqueChart').getContext('2d');
+
+
+        const produtividadeChart = new Chart(
+          document.getElementById('produtividadeChart'),
+          {
+            type: 'bar',
+            data: {
+              labels: [],
+              datasets: [{
+                label: 'OS por Etapa',
+                data: [],
+                backgroundColor: [
+                  '#3b82f6',
+                  '#22c55e',
+                  '#f59e0b',
+                  '#ef4444',
+                  '#8b5cf6',
+                  '#06b6d4',
+                  '#ec4899',
+                  '#84cc16',
+                  '#f97316',
+                  '#64748b'
+                ]
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: { display: false }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: { precision: 0 }
+                }
+              }
+            }
+          }
+        );
+
+        const vendasChart = new Chart(
+          document.getElementById('vendasChart'),
+          {
+            type: 'bar',
+            data: {
+              labels: [],
+              datasets: [{
+                data: [],
+                backgroundColor: [
+                  '#22c55e',
+                  '#3b82f6',
+                  '#eab308',
+                  '#ef4444',
+                  '#94a3b8'
+                ]
+              }]
+            },
+            options: {
+              responsive: true
+            }
+          }
+        );
+
+        const projecaoChart = new Chart(
+          document.getElementById('projecaoChart'),
+          {
+            type: 'line',
+            data: {
+              labels: [],
+              datasets: [{
+                label: 'Faturamento',
+                data: [],
+                fill: false,
+                tension: .3
+              }]
+            },
+            options: {
+              responsive: true
+            }
+          }
+        );
+
+        const UserChart = new Chart(
+          document.getElementById('UserChart'),
+          {
+            type: 'bar',
+            data: {
+              labels: [],
+              datasets: [{
+                data: [],
+                backgroundColor: [
+                  '#22c55e',
+                  '#3b82f6',
+                  '#eab308',
+                  '#ef4444',
+                  '#94a3b8'
+                ]
+              }]
+            },
+            options: {
+              responsive: true
+            }
+          }
+        );
+
+        const clienteChart = new Chart(
+          document.getElementById('clienteChart'),
+          {
+            type: 'bar',
+            data: {
+              labels: [],
+              datasets: [{
+                label: 'Quantidade de OS',
+                data: [],
+                backgroundColor: '#3b82f6'
+              }]
+            },
+            options: {
+              responsive: true,
+              indexAxis: 'y'
+            }
+          }
+        );
+
+        const estoqueChart = new Chart(
+          document.getElementById('estoqueChart'),
+          {
+            type: 'bar',
+            data: {
+              labels: [],
+              datasets: [{
+                label: 'Estoque',
+                data: [],
+                backgroundColor: '#22c55e'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  display: false
+                }
+              },
+              layout: {
+                padding: 0
+              },
+              scales: {
+                x: {
+                  display: false      // Remove completamente o eixo X
+                },
+                y: {
+                  beginAtZero: true,
+                  grace: 0
+                }
+              }
+            }
+          }
+        );
+      </script>
+    </div>
+</body>
+<script>
+  const token = localStorage.getItem("token");
+  if (!token) window.location.href = "/html/login.html";
+
+  document.getElementById("userEmail").innerText =
+    localStorage.getItem("name") || "Desconhecido";
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = "/html/login.html";
+  }
+
+
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getListOS";
+
+  function inicioSemana(date) {
+    const d = new Date(date);
+    const dia = d.getDay() || 7; // domingo = 7
+    d.setDate(d.getDate() - dia + 1);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function fimSemana(date) {
+    const d = inicioSemana(date);
+    d.setDate(d.getDate() + 6);
+    d.setHours(23, 59, 59, 999);
+    return d;
+  }
+
+  async function carregarDashboard() {
+    const [resOS, resEstoque] = await Promise.all([
+      fetch(API_URL),
+      fetch("https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getEstoque")
+    ]);
+
+    const json = await resOS.json();
+    const estoque = await resEstoque.json();
+
+    const lista = Object.values(json);
+
+
+    const materiais = {};
+    const clientes = {};
+
+
+    lista.forEach(item => {
+      clientes[item.Cliente] =
+        (clientes[item.Cliente] || 0) + 1;
+
+      if (!item.Material) return;
+
+      const linhas = item.Material.split("\n");
+
+      linhas.forEach(linha => {
+
+        const texto = linha.trim();
+
+        if (!texto) return;
+
+        // Remove a quantidade inicial (ex.: "3x ")
+        const nome = texto.replace(/^\d+\s*x\s*/i, "")
+          .replace(/\s*\(.*?\)/, "")
+          .trim();
+
+        materiais[nome] = (materiais[nome] || 0) + 1;
+
+      });
+    });
+
+
+    const rankingClientes = Object.entries(clientes)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10);
+
+    clienteChart.data.labels =
+      rankingClientes.map(x => x[0]);
+
+    clienteChart.data.datasets[0].data =
+      rankingClientes.map(x => x[1]);
+
+    clienteChart.update();
+
+    const menorEstoque = estoque
+      .sort((a, b) => a.estoque - b.estoque)
+
+
+    estoqueChart.data.labels =
+      menorEstoque.map(x => x.material);
+
+    estoqueChart.data.datasets[0].data =
+      menorEstoque.map(x => x.estoque);
+
+    estoqueChart.update();
+    //==============================
+    // ETAPAS
+    //==============================
+
+    const etapas = {};
+
+    const status = {};
+
+    const faturamento = {};
+
+    const colaboradores = {};
+
+    lista.forEach(item => {
+
+      if (!item.ETAPA || item.ETAPA.trim() === "") {
+
+        console.log(
+          "OS sem etapa:",
+          item.OS,
+          item.Cliente,
+          item.status
+        );
+
+      }
+
+
+      // ETAPAS
+      if (item.status != "ENTREGUE" && item.status != "CANCELADO" && item.status != "CONCLUIDO") {
+
+        const etapa = (item.ETAPA || "ENTREGA").trim();
+
+        etapas[etapa] = (etapas[etapa] || 0) + 1;
+      }
+
+      // STATUS
+
+      status[item.status] = (status[item.status] || 0) + 1;
+
+      // FATURAMENTO
+
+      const dia = new Date(item.Date).toLocaleDateString('pt-BR');
+
+      faturamento[dia] = (faturamento[dia] || 0) + Number(item["R$"] || 0);
+
+      // COLABORADORES
+
+      colaboradores[item.Name] = (colaboradores[item.Name] || 0) + 1;
+
+    });
+
+    const ranking = Object.entries(materiais)
+      .sort((a, b) => b[1] - a[1]);
+
+
+    //==============================
+    // Atualiza gráfico ETAPA
+    //==============================
+
+    produtividadeChart.data.labels = Object.keys(etapas);
+    produtividadeChart.data.datasets[0].data = Object.values(etapas);
+    produtividadeChart.update();
+
+
+    //==============================
+    // Atualiza STATUS
+    //==============================
+
+    vendasChart.data.labels = ranking.map(item => item[0]);
+    vendasChart.data.datasets[0].data = ranking.map(item => item[1]);
+    vendasChart.update();
+
+
+    //==============================
+    // Atualiza FATURAMENTO
+    //==============================
+
+    projecaoChart.data.labels = Object.keys(faturamento);
+    projecaoChart.data.datasets[0].data = Object.values(faturamento);
+    projecaoChart.update();
+
+
+    //==============================
+    // Atualiza COLABORADORES
+    //==============================
+
+    UserChart.data.labels = Object.keys(colaboradores);
+    UserChart.data.datasets[0].data = Object.values(colaboradores);
+    UserChart.update();
+
+
+    const hoje = new Date();
+    const inicio = inicioSemana(hoje);
+    const fim = fimSemana(hoje);
+
+    const semanaAtual = lista.filter(item => {
+      if (!item.Date) return false;
+      const dataOS = new Date(item.Date);
+      return dataOS >= inicio && dataOS <= fim;
+    });
+
+    let entregue = 0;
+    let concluidas = 0;
+    let emProducao = 0;
+    let pendentes = 0;
+    let cancelados = 0;
+
+    semanaAtual.forEach(item => {
+      const status = (item.status || "").toLowerCase();
+
+      if (status.includes("conclu")) concluidas++;
+      else if (status.includes("entregue")) entregue++;
+      else if (status.includes("progre")) emProducao++;
+      else if (status.includes("pendente")) pendentes++;
+      else if (status.includes("cancelado")) cancelados++;
+    });
+
+    // 🔥 SUBSTITUI NO HTML
+    document.getElementById("totalOS").innerText = semanaAtual.length;
+    document.getElementById("entregue").innerText = entregue;
+    document.getElementById("concluidas").innerText = concluidas;
+    document.getElementById("emProducao").innerText = emProducao;
+    document.getElementById("pendentes").innerText = pendentes;
+    document.getElementById("cancelados").innerText = cancelados;
+  }
+
+  carregarDashboard();
+  setInterval(() => location.reload(), 600000);
+
+
+
+</script>
+
+</html>
