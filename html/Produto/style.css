@@ -2406,6 +2406,9 @@ body.dark-mode .aplicacao-card h2{
     
     color: #fff;
 }
+body.dark-mode .categorias-bar{
+    background: #1e1e1e;
+}
 
 /* ============================================================
    ACESSIBILIDADE / FOCO
