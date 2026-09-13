@@ -1,0 +1,240 @@
+<div class="banner-web">
+
+    <div class="banner-track">
+
+
+        <a
+            href="produtos.html?categoria=Gráfica"
+            class="banner-slide active"
+        >
+
+            <img
+                src="img/banners/banner-01.webp"
+                alt="Produtos gráficos ALPHA"
+            >
+
+            <div class="banner-overlay">
+
+                <span>
+                    ALPHA GRÁFICA
+                </span>
+
+                <h2>
+                    Impressos para sua empresa
+                </h2>
+
+                <p>
+                    Cartões, tags, blocos,
+                    folders e muito mais.
+                </p>
+
+                <strong>
+                    Comprar agora →
+                </strong>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="produtos.html?categoria=Adesivos"
+            class="banner-slide"
+        >
+
+            <img
+                src="img/banners/banner-02.webp"
+                alt="Adesivos personalizados"
+            >
+
+            <div class="banner-overlay">
+
+                <span>
+                    ADESIVOS
+                </span>
+
+                <h2>
+                    Sua marca em todos os lugares
+                </h2>
+
+                <p>
+                    Adesivos personalizados
+                    para empresas e eventos.
+                </p>
+
+                <strong>
+                    Ver adesivos →
+                </strong>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="produtos.html?categoria=Comunicação Visual"
+            class="banner-slide"
+        >
+
+            <img
+                src="img/banners/banner-03.webp"
+                alt="Comunicação visual ALPHA"
+            >
+
+            <div class="banner-overlay">
+
+                <span>
+                    COMUNICAÇÃO VISUAL
+                </span>
+
+                <h2>
+                    Transforme seu espaço
+                </h2>
+
+                <p>
+                    Placas, fachadas, vitrines
+                    e sinalização.
+                </p>
+
+                <strong>
+                    Conhecer produtos →
+                </strong>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+
+    <button
+        class="banner-arrow banner-prev"
+        type="button"
+    >
+        ‹
+    </button>
+
+    <button
+        class="banner-arrow banner-next"
+        type="button"
+    >
+        ›
+    </button>
+
+
+    <div class="banner-dots">
+
+        <button
+            class="banner-dot active"
+            type="button"
+        ></button>
+
+        <button
+            class="banner-dot"
+            type="button"
+        ></button>
+
+        <button
+            class="banner-dot"
+            type="button"
+        ></button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+(function () {
+
+    const slides =
+        document.querySelectorAll(".banner-slide");
+
+    const dots =
+        document.querySelectorAll(".banner-dot");
+
+    const next =
+        document.querySelector(".banner-next");
+
+    const prev =
+        document.querySelector(".banner-prev");
+
+    if (!slides.length) return;
+
+    let atual = 0;
+
+    function mostrar(index) {
+
+        slides.forEach((slide, i) => {
+
+            slide.classList.toggle(
+                "active",
+                i === index
+            );
+
+        });
+
+        dots.forEach((dot, i) => {
+
+            dot.classList.toggle(
+                "active",
+                i === index
+            );
+
+        });
+
+        atual = index;
+
+    }
+
+
+    function proximo() {
+
+        mostrar(
+            (atual + 1) % slides.length
+        );
+
+    }
+
+
+    function anterior() {
+
+        mostrar(
+            (atual - 1 + slides.length)
+            % slides.length
+        );
+
+    }
+
+
+    next?.addEventListener(
+        "click",
+        proximo
+    );
+
+    prev?.addEventListener(
+        "click",
+        anterior
+    );
+
+
+    dots.forEach((dot, i) => {
+
+        dot.addEventListener(
+            "click",
+            () => mostrar(i)
+        );
+
+    });
+
+
+    setInterval(
+        proximo,
+        5000
+    );
+
+})();
+
+</script>

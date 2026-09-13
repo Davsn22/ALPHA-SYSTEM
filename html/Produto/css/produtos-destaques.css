@@ -1,31 +1,60 @@
 /* ============================================================
-   ALPHA — PRODUTOS DESTAQUES
+   ALPHA COMUNICAÇÃO VISUAL
+   PRODUTOS DESTAQUES — MÓDULO LATERAL
+   ============================================================ */
+
+
+/* ============================================================
+   RESET DO MÓDULO
+   Evita que padding/borda aumentem a largura da coluna
+   ============================================================ */
+
+.destaques-sidebar,
+.destaques-sidebar *,
+.destaques-sidebar *::before,
+.destaques-sidebar *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   CONTAINER PRINCIPAL
    ============================================================ */
 
 .destaques-sidebar {
 
-    width: 300px;
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 16px;
 
     background: #ffffff;
 
-    border: 1px solid #eeeeee;
+    border: 1px solid #e5e5e5;
 
     border-radius: 14px;
 
-    padding: 20px;
+    box-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.06);
 
     position: sticky;
 
     top: 100px;
 
-    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    overflow: hidden;
 
 }
 
 
-/* CABEÇALHO */
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
 
 .destaques-header {
+
+    width: 100%;
 
     display: flex;
 
@@ -33,113 +62,186 @@
 
     justify-content: space-between;
 
-    margin-bottom: 18px;
+    gap: 10px;
+
+    margin-bottom: 15px;
 
 }
+
+
+/* BLOCO DO TÍTULO */
+
+.destaques-header > div {
+
+    min-width: 0;
+
+}
+
+
+/* ETIQUETA */
 
 .destaques-label {
 
     display: inline-block;
 
+    margin-bottom: 5px;
+
+    padding: 4px 7px;
+
     background: #ED1C24;
 
     color: #ffffff;
 
-    font-size: 9px;
-
-    font-weight: bold;
-
-    letter-spacing: 1.5px;
-
-    padding: 4px 7px;
-
     border-radius: 4px;
 
-    margin-bottom: 5px;
+    font-size: 9px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 1.2px;
 
 }
+
+
+/* TÍTULO */
 
 .destaques-header h2 {
 
-    font-size: 18px;
+    margin: 0;
+
+    padding: 0;
 
     color: #111111;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
 
 }
 
 
-/* FECHAR */
+/* ============================================================
+   BOTÃO FECHAR
+   ============================================================ */
 
 .destaques-close {
 
     display: none;
 
+    width: 32px;
+
+    height: 32px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 0;
+
     background: transparent;
 
-    font-size: 25px;
+    color: #777777;
 
-    color: #777;
+    font-size: 24px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    align-items: center;
+
+    justify-content: center;
 
 }
 
 
-/* LISTA */
+/* ============================================================
+   LISTA DE PRODUTOS
+   ============================================================ */
 
 .destaques-list {
+
+    width: 100%;
 
     display: flex;
 
     flex-direction: column;
 
-    gap: 12px;
+    gap: 10px;
 
 }
 
 
-/* PRODUTO */
+/* ============================================================
+   ITEM DO PRODUTO
+   ============================================================ */
 
 .destaque-item {
 
+    width: 100%;
+
+    min-width: 0;
+
     display: flex;
 
-    gap: 12px;
+    align-items: center;
 
-    padding: 10px;
+    gap: 10px;
 
-    border: 1px solid #eeeeee;
+    padding: 9px;
+
+    border: 1px solid #e9e9e9;
 
     border-radius: 10px;
 
-    text-decoration: none;
+    background: #ffffff;
 
     color: inherit;
 
-    transition: .2s;
+    text-decoration: none;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease,
+        background 0.2s ease;
 
 }
+
 
 .destaque-item:hover {
 
     border-color: #ED1C24;
 
-    transform: translateX(3px);
+    background: #fffafa;
+
+    transform: translateX(2px);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.06);
 
 }
 
 
-/* IMAGEM */
+/* ============================================================
+   IMAGEM DO PRODUTO
+   ============================================================ */
 
 .destaque-img {
 
-    width: 75px;
+    width: 68px;
 
-    height: 75px;
+    height: 68px;
 
-    flex-shrink: 0;
+    min-width: 68px;
 
-    background: #f6f6f6;
-
-    border-radius: 7px;
+    flex: 0 0 68px;
 
     display: flex;
 
@@ -149,9 +251,18 @@
 
     overflow: hidden;
 
+    border-radius: 8px;
+
+    background: #f6f6f6;
+
 }
 
+
+/* IMAGEM */
+
 .destaque-img img {
+
+    display: block;
 
     width: 100%;
 
@@ -162,11 +273,15 @@
 }
 
 
-/* INFORMAÇÕES */
+/* ============================================================
+   INFORMAÇÕES DO PRODUTO
+   ============================================================ */
 
 .destaque-info {
 
     min-width: 0;
+
+    flex: 1;
 
     display: flex;
 
@@ -174,75 +289,188 @@
 
     justify-content: center;
 
+    overflow: hidden;
+
 }
+
+
+/* NOME */
 
 .destaque-info h3 {
 
+    width: 100%;
+
+    margin: 0 0 3px;
+
+    padding: 0;
+
+    color: #222222;
+
     font-size: 13px;
 
-    margin-bottom: 4px;
+    font-weight: 700;
 
-    color: #222;
+    line-height: 1.25;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 
 }
+
+
+/* DESCRIÇÃO */
 
 .destaque-desc {
 
+    width: 100%;
+
+    margin: 0 0 4px;
+
+    padding: 0;
+
+    color: #888888;
+
     font-size: 10px;
 
-    color: #888;
+    line-height: 1.3;
 
-    margin-bottom: 5px;
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 
 }
+
+
+/* PREÇO */
 
 .destaque-info strong {
 
-    font-size: 15px;
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
 
     color: #ED1C24;
 
-}
+    font-size: 14px;
 
+    font-weight: 800;
 
-/* VER TODOS */
-
-.ver-todos-destaques {
-
-    display: block;
-
-    margin-top: 15px;
-
-    padding: 12px;
-
-    background: #111111;
-
-    color: #ffffff;
-
-    text-align: center;
-
-    border-radius: 7px;
-
-    font-size: 12px;
-
-    font-weight: bold;
-
-    text-decoration: none;
-
-    transition: .2s;
-
-}
-
-.ver-todos-destaques:hover {
-
-    background: #ED1C24;
+    line-height: 1.2;
 
 }
 
 
 /* ============================================================
-   MOBILE
+   BOTÃO — VER TODOS
    ============================================================ */
+
+.ver-todos-destaques {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 42px;
+
+    margin-top: 13px;
+
+    padding: 10px 12px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: #111111;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.ver-todos-destaques:hover {
+
+    background: #ED1C24;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   TABLETS
+   ------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+    .destaques-sidebar {
+
+        padding: 14px;
+
+    }
+
+
+    .destaque-img {
+
+        width: 62px;
+
+        height: 62px;
+
+        min-width: 62px;
+
+        flex-basis: 62px;
+
+    }
+
+
+    .destaque-info h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    .destaque-info strong {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   MOBILE
+   ------------------------------------------------------------ */
 
 @media (max-width: 900px) {
 
@@ -250,24 +478,139 @@
 
         width: 100%;
 
+        max-width: none;
+
         position: relative;
 
         top: auto;
+
+        padding: 15px;
+
+    }
+
+
+    .destaques-list {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+
+    .destaque-item {
+
+        min-width: 0;
 
     }
 
 }
 
 
-/* MOBILE PEQUENO */
+/* ------------------------------------------------------------
+   CELULAR
+   ------------------------------------------------------------ */
 
 @media (max-width: 600px) {
 
     .destaques-sidebar {
 
-        border-radius: 10px;
+        padding: 13px;
 
-        padding: 15px;
+        border-radius: 11px;
+
+    }
+
+
+    .destaques-header {
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .destaques-header h2 {
+
+        font-size: 16px;
+
+    }
+
+
+    .destaques-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .destaque-img {
+
+        width: 65px;
+
+        height: 65px;
+
+        min-width: 65px;
+
+        flex-basis: 65px;
+
+    }
+
+
+    .destaque-item {
+
+        padding: 8px;
+
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   CELULARES MUITO PEQUENOS
+   ------------------------------------------------------------ */
+
+@media (max-width: 380px) {
+
+    .destaques-sidebar {
+
+        padding: 10px;
+
+    }
+
+
+    .destaque-img {
+
+        width: 58px;
+
+        height: 58px;
+
+        min-width: 58px;
+
+        flex-basis: 58px;
+
+    }
+
+
+    .destaque-info h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    .destaque-desc {
+
+        font-size: 9px;
+
+    }
+
+
+    .destaque-info strong {
+
+        font-size: 13px;
 
     }
 

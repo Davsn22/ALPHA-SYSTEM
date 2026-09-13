@@ -1,0 +1,214 @@
+<section class="videos-lateral">
+
+    <div class="videos-header">
+
+        <div>
+
+            <span>
+                ALPHA
+            </span>
+
+            <h2>
+                Veja na prática
+            </h2>
+
+        </div>
+
+        <small>
+            vídeos
+        </small>
+
+    </div>
+
+
+    <div class="videos-scroll">
+
+
+        <article class="video-card">
+
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            >
+
+                <source
+                    src="videos/video-01.mp4"
+                    type="video/mp4"
+                >
+
+            </video>
+
+            <div class="video-info">
+
+                <strong>
+                    Comunicação Visual
+                </strong>
+
+                <span>
+                    Veja nossas aplicações
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="video-card">
+
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            >
+
+                <source
+                    src="videos/video-02.mp4"
+                    type="video/mp4"
+                >
+
+            </video>
+
+            <div class="video-info">
+
+                <strong>
+                    Adesivos
+                </strong>
+
+                <span>
+                    Personalização e acabamento
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="video-card">
+
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            >
+
+                <source
+                    src="videos/video-03.mp4"
+                    type="video/mp4"
+                >
+
+            </video>
+
+            <div class="video-info">
+
+                <strong>
+                    Produtos ALPHA
+                </strong>
+
+                <span>
+                    Produção e detalhes
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="video-card">
+
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            >
+
+                <source
+                    src="videos/video-04.mp4"
+                    type="video/mp4"
+                >
+
+            </video>
+
+            <div class="video-info">
+
+                <strong>
+                    Festas e Eventos
+                </strong>
+
+                <span>
+                    Ideias para seus eventos
+                </span>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+<script>
+
+(function () {
+
+    const container =
+        document.querySelector(".videos-scroll");
+
+    if (!container) return;
+
+
+    let velocidade = 1;
+
+    let pausado = false;
+
+
+    container.addEventListener(
+        "mouseenter",
+        () => pausado = true
+    );
+
+
+    container.addEventListener(
+        "mouseleave",
+        () => pausado = false
+    );
+
+
+    function rolarVideos() {
+
+        if (!pausado) {
+
+            container.scrollTop += velocidade;
+
+            if (
+                container.scrollTop +
+                container.clientHeight >=
+                container.scrollHeight
+            ) {
+
+                container.scrollTop = 0;
+
+            }
+
+        }
+
+        requestAnimationFrame(
+            rolarVideos
+        );
+
+    }
+
+
+    rolarVideos();
+
+})();
+
+</script>
