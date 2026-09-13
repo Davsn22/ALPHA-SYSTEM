@@ -3640,22 +3640,61 @@ function alternarTema() {
 }
 
 
-// Carrega o tema salvo
+// ============================================================
+// CARREGA O TEMA SALVO
+// ============================================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const tema = localStorage.getItem("tema");
     const botao = document.getElementById("themeToggle");
 
     if (tema === "escuro") {
+
         document.body.classList.add("dark-mode");
 
         if (botao) {
-            botao.textContent = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"80\" height=\"80\"><path d=\"M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42\" stroke=\"#ff0000\" fill=\"none\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle stroke=\"#ff0000\" fill=\"none\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" cx=\"12\" cy=\"12\" r=\"5\"/></svg>";
+
+            botao.innerHTML = `
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="28"
+                    height="28"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 1v2
+                           M12 21v2
+                           M4.22 4.22l1.42 1.42
+                           M18.36 18.36l1.42 1.42
+                           M1 12h2
+                           M21 12h2
+                           M4.22 19.78l1.42-1.42
+                           M18.36 5.64l1.42-1.42"
+                        stroke="#ff0000"
+                        fill="none"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="5"
+                        stroke="#ff0000"
+                        fill="none"
+                        stroke-width="1.5"
+                    />
+                </svg>
+            `;
+
         }
+
     }
 
 });
-
 /* ============================================================
    PIX COPIA E COLA
 ============================================================ */
