@@ -731,58 +731,107 @@ async function sendPrint() {
     );
 }
 
-        function monitorarProgresso(id, nomeArquivo, impressora) {
+function monitorarProgresso(id, nomeArquivo, impressora) {
 
-            const interval = setInterval(async () => {
+    // Mostra imediatamente no histórico
+    atualizarTabelaHistorico({
+        time: new Date().toLocaleString('pt-BR'),
+        file: nomeArquivo,
+        printer: impressora,
+        copies: "0/...",
+        pages: "...",
+        status: "Enviado"
+    });
 
-                const response = await fetch(`${GAS_URL}?action=obterProgresso&id=${id}`);
-                const data = await response.json();
+    const interval = setInterval(async () => {
 
-                if (!data.success || !data.id) return;
+        try {
 
-                const progresso = data;
+            const response = await fetch(
+                `${GAS_URL}?action=obterProgresso&id=${encodeURIComponent(id)}`
+            );
 
-                atualizarTabelaHistorico({
-                    time: new Date().toLocaleString(),
-                    file: nomeArquivo,
-                    printer: impressora,
-                    copies: progresso.impressas + "/" + progresso.total,
-                    pages: progresso.folhas,
-                    status: progresso.status
-                });
+            if (!response.ok) {
+                console.error(
+                    "Erro HTTP ao consultar progresso:",
+                    response.status
+                );
+                return;
+            }
 
-                if (progresso.status === "Concluído") {
-                    clearInterval(interval);
-                }
+            const data = await response.json();
 
-            }, 3000);
+            console.log("Progresso recebido:", data);
+
+            if (!data.success || !data.id) {
+                return;
+            }
+
+            atualizarTabelaHistorico({
+                time: new Date().toLocaleString('pt-BR'),
+                file: nomeArquivo,
+                printer: impressora,
+                copies: `${data.impressas || 0}/${data.total || 0}`,
+                pages: data.folhas || 0,
+                status: data.status || "Imprimindo"
+            });
+
+            if (
+                data.status === "Concluído" ||
+                data.status === "Erro" ||
+                data.status === "Cancelado"
+            ) {
+                clearInterval(interval);
+            }
+
+        } catch (err) {
+
+            console.error(
+                "Erro ao consultar progresso da impressão:",
+                err
+            );
+
         }
 
-        function atualizarTabelaHistorico(item) {
+    }, 3000);
+}
 
-            const tbody = document.getElementById('historyBody');
+function atualizarTabelaHistorico(item) {
 
-            const corStatus =
-                item.status === "Concluído" ? "green" :
-                    item.status === "Imprimindo" ? "orange" :
-                        "gray";
+    const tbody = document.getElementById('historyBody');
 
-            const row = `
-        <tr>
-            <td>${item.time}</td>
-            <td>${item.file}</td>
-            <td>${item.printer}</td>
-            <td>${item.copies}</td>
-            <td>${item.pages}</td>
-            <td>-</td>
-            <td><span style="color:${corStatus}; font-weight:bold;">
+    // Remove a mensagem "Nenhuma impressão realizada"
+    const mensagemVazia = tbody.querySelector('td[colspan="7"]');
+
+    if (mensagemVazia) {
+        tbody.innerHTML = '';
+    }
+
+    const corStatus =
+        item.status === "Concluído" ? "green" :
+        item.status === "Imprimindo" ? "orange" :
+        item.status === "Enviado" ? "blue" :
+        item.status === "Erro" ? "red" :
+        "gray";
+
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+        <td>${item.time}</td>
+        <td>${item.file}</td>
+        <td>${item.printer}</td>
+        <td>${item.copies}</td>
+        <td>${item.pages}</td>
+        <td>-</td>
+        <td>
+            <span style="color:${corStatus}; font-weight:bold;">
                 ${item.status}
-            </span></td>
-        </tr>
+            </span>
+        </td>
     `;
 
-            tbody.innerHTML = row + tbody.innerHTML;
-        }
+    tbody.prepend(row);
+}
 
         async function enviarParaImpressao() {
 
