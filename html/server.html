@@ -434,7 +434,7 @@
 
             try {
 
-                const response = await fetch("https://10.0.0.230:3000/printers");
+                const response = await fetch("https://10.0.1.230:3000/printers");
                 const printers = await response.json();
 
                 const allowedPrinters = ['GX01', 'GX02', 'WF01', 'WF02'];
@@ -679,7 +679,7 @@
                     formData.append("copies", copies);
                     formData.append("id", idImpressao);
 
-                    await fetch("https://10.0.0.230:3000/print-smart", {
+                    await fetch("https://10.0.1.230:3000/print-smart", {
                         method: "POST",
                         body: formData
                     });

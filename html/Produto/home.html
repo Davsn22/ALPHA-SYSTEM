@@ -44,30 +44,36 @@
                 </div>
 
             </div>
-            
 
-        <div class="search">
-            <input type="text" id="searchInput" placeholder="O que você está procurando?">
-            <button onclick="buscarProduto()">🔍</button>
-        </div>
 
-        <div class="header-actions">
+            <div class="search">
+                <input type="text" id="searchInput" placeholder="O que você está procurando?">
+                <button onclick="buscarProduto()">🔍</button>
+            </div>
 
-            <button class="theme-toggle" id="themeToggle" onclick="alternarTema()"
-                aria-label="Alternar modo claro e escuro">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="80" height="80">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="red" fill="none"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </button>
+             <div class="header-actions">
 
-            <button class="header-btn" onclick="abrirCarrinho()">
-                🛒
-                <span>Carrinho</span>
-                <b id="cartCount">0</b>
-            </button>
+                <button class="theme-toggle" id="themeToggle" onclick="alternarTema()"
+                    aria-label="Alternar modo claro e escuro">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="80" height="80">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="red" fill="none"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
 
-        </div>
+                <button class="header-btn" onclick="abrirCarrinho()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="#ff0000" fill="none"
+                            stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                        <line stroke="#ff0000" fill="none" stroke-width="1" stroke-linecap="round"
+                            stroke-linejoin="round" x1="3" y1="6" x2="21" y2="6" />
+                        <path stroke="#ff0000" fill="none" stroke-width="1" stroke-linecap="round"
+                            stroke-linejoin="round" d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <b id="cartCount">0</b>
+                </button>
+
+            </div>
 
         </div>
 
@@ -81,10 +87,6 @@
     <nav class="categorias-bar">
 
         <div class="categorias-container">
-
-            <a href="produtos.html">
-                Todos
-            </a>
 
             <a href="produtos.html?categoria=Gráfica">
                 Gráfica
@@ -178,8 +180,8 @@
 
 
             <!-- =================================================
-     APLICAÇÕES
-================================================== -->
+             APLICAÇÕES
+            ================================================== -->
 
             <section class="aplicacoes-grid">
 
@@ -436,6 +438,643 @@
         </div>
 
     </footer>
+    
+        <!-- MODAL CARRINHO -->
+    <div id="cartModal" class="modal">
+
+        <div class="modal-content cart-modal">
+
+            <button class="close" onclick="fecharCarrinho()">×</button>
+
+            <!-- INDICADOR DE ETAPAS -->
+            <div class="checkout-steps">
+
+                <div class="checkout-step active" data-step="1">
+                    <span>1</span>
+                    <small>Carrinho</small>
+                </div>
+
+                <div class="checkout-line"></div>
+
+                <div class="checkout-step" data-step="2">
+                    <span>2</span>
+                    <small>Entrega</small>
+                </div>
+
+                <div class="checkout-line"></div>
+
+                <div class="checkout-step" data-step="3">
+                    <span>3</span>
+                    <small>Pagamento</small>
+                </div>
+
+                <div class="checkout-line"></div>
+
+                <div class="checkout-step" data-step="4">
+                    <span>4</span>
+                    <small>Confirmação</small>
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ETAPA 1 — CARRINHO -->
+            <!-- ================================================= -->
+
+            <div id="checkoutStep1" class="checkout-page">
+
+                <div class="checkout-title">
+
+                    <span>🛒</span>
+
+                    <div>
+                        <h2>Seu carrinho</h2>
+                        <p>Confira seus produtos e arquivos.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUTOS -->
+                <div id="cartItems">
+                    Carrinho vazio.
+                </div>
+
+
+                <!-- ARQUIVOS ANEXADOS -->
+                <div class="attached-files-section">
+
+                    <h3>📎 Arquivos anexados</h3>
+
+                    <p class="section-description">
+                        Confira os arquivos que serão utilizados no seu pedido.
+                    </p>
+
+                    <div id="attachedFilesPreview" class="attached-files-preview">
+
+                        <!-- JS irá inserir os arquivos aqui -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL -->
+                <div class="cart-total">
+
+                    <span>Total do pedido</span>
+
+                    <strong id="cartTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <button class="btn-next" onclick="irParaEtapa(2)">
+                    Continuar →
+                </button>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ETAPA 2 — ENTREGA -->
+            <!-- ================================================= -->
+
+            <div id="checkoutStep2" class="checkout-page" style="display:none;">
+
+                <div class="checkout-title">
+
+                    <span>🚚</span>
+
+                    <div>
+                        <h2>Como você deseja receber?</h2>
+                        <p>Escolha retirada ou entrega.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- MODALIDADE -->
+                <div class="delivery-options">
+
+                    <label class="delivery-option">
+
+                        <input type="radio" name="deliveryMethod" value="retirada"
+                            onchange="alterarModalidadeEntrega()">
+
+                        <div>
+                            <strong>🏪 Retirada</strong>
+                            <small>
+                                Retire seu pedido na ALPHA.
+                            </small>
+                        </div>
+
+                    </label>
+
+
+                    <label class="delivery-option">
+
+                        <input type="radio" name="deliveryMethod" value="entrega" onchange="alterarModalidadeEntrega()">
+
+                        <div>
+                            <strong>🚚 Entrega</strong>
+                            <small>
+                                Receba seu pedido no endereço informado.
+                            </small>
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- ÁREA DE ENTREGA -->
+                <div id="deliveryArea" style="display:none;">
+
+                    <h3>Modalidade de entrega</h3>
+
+
+                    <div class="delivery-options">
+
+                        <label class="delivery-option">
+
+                            <input type="radio" name="shippingMethod" value="uber" onchange="calcularEntrega()">
+
+                            <div>
+                                <strong>🏍️ Uber Moto</strong>
+                                <small>
+                                    Entrega rápida.
+                                </small>
+                            </div>
+
+                        </label>
+
+
+                        <label class="delivery-option">
+
+                            <input type="radio" name="shippingMethod" value="correios" onchange="calcularEntrega()">
+
+                            <div>
+                                <strong>📦 Correios</strong>
+                                <small>
+                                    Envio para o endereço informado.
+                                </small>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- ENDEREÇO -->
+                    <div class="address-form">
+
+                        <h3>📍 Endereço de entrega</h3>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label>CEP</label>
+                                <input type="text" id="addressCep" placeholder="00000-000" oninput="buscarCEP(this)"
+                                    maxlength="9">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Estado</label>
+                                <input type="text" id="addressState" placeholder="UF" maxlength="2">
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Endereço</label>
+
+                            <input type="text" id="addressStreet" placeholder="Rua / Avenida">
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>Número</label>
+
+                                <input type="text" id="addressNumber" placeholder="Número">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Complemento</label>
+
+                                <input type="text" id="addressComplement" placeholder="Opcional">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>Bairro</label>
+
+                                <input type="text" id="addressNeighborhood">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Cidade</label>
+
+                                <input type="text" id="addressCity">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL ENTREGA -->
+                <div class="delivery-total">
+
+                    <span>Valor da entrega</span>
+
+                    <strong id="deliveryPrice">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-buttons">
+
+                    <button class="btn-back" onclick="irParaEtapa(1)">
+                        ← Voltar
+                    </button>
+
+                    <button class="btn-next" onclick="validarEntrega()">
+                        Continuar →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ETAPA 3 — PAGAMENTO -->
+            <!-- ================================================= -->
+
+            <div id="checkoutStep3" class="checkout-page" style="display:none;">
+
+                <div class="checkout-title">
+
+                    <span>💳</span>
+
+                    <div>
+                        <h2>Forma de pagamento</h2>
+                        <p>Escolha como deseja pagar.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="payment-options">
+
+
+                    <!-- PIX -->
+                    <label class="payment-option">
+
+                        <input type="radio" name="paymentMethod" value="pix" onchange="alterarPagamento()">
+
+                        <div>
+
+                            <strong>💠 PIX</strong>
+
+                            <small>
+                                Pague 50% do pedido como entrada.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- DÉBITO -->
+                    <label class="payment-option">
+
+                        <input type="radio" name="paymentMethod" value="debit" onchange="alterarPagamento()">
+
+                        <div>
+
+                            <strong>💳 Cartão de débito</strong>
+
+                            <small>
+                                Pagamento integral.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- CRÉDITO -->
+                    <label class="payment-option">
+
+                        <input type="radio" name="paymentMethod" value="credit" onchange="alterarPagamento()">
+
+                        <div>
+
+                            <strong>💳 Cartão de crédito</strong>
+
+                            <small>
+                                Parcele em até 3x.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- PARCELAMENTO -->
+                <div id="creditInstallments" style="display:none;">
+
+                    <label for="installments">
+                        Número de parcelas
+                    </label>
+
+                    <select id="installments">
+
+                        <option value="1">
+                            1x — À vista
+                        </option>
+
+                        <option value="2">
+                            2x
+                        </option>
+
+                        <option value="3">
+                            3x
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- RESUMO -->
+                <div class="payment-summary">
+
+                    <div>
+
+                        <span>Total do pedido</span>
+
+                        <strong id="paymentTotal">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+
+                    <div id="pixEntryRow" style="display:none;">
+
+                        <span>Entrada PIX — 50%</span>
+
+                        <strong id="paymentPixAmount">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-buttons">
+
+                    <button class="btn-back" onclick="irParaEtapa(2)">
+                        ← Voltar
+                    </button>
+
+                    <button class="btn-next" onclick="validarPagamentoForma()">
+                        Continuar →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ETAPA 4 — CONFIRMAÇÃO -->
+            <!-- ================================================= -->
+
+            <div id="checkoutStep4" class="checkout-page" style="display:none;">
+
+                <div class="checkout-title">
+
+                    <span>✅</span>
+
+                    <div>
+                        <h2>Confirmar pedido</h2>
+                        <p>Confira todas as informações antes de enviar.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- RESUMO FINAL -->
+                <div class="final-summary">
+
+
+                    <div class="summary-section">
+
+                        <h3>🛒 Pedido</h3>
+
+                        <div id="finalProducts"></div>
+
+                    </div>
+
+
+                    <div class="summary-section">
+
+                        <h3>🚚 Entrega</h3>
+
+                        <div id="finalDelivery">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-section" id="finalAddressSection" style="display:none;">
+
+                        <h3>📍 Endereço</h3>
+
+                        <div id="finalAddress">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-section">
+
+                        <h3>💳 Pagamento</h3>
+
+                        <div id="finalPayment">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="final-total">
+
+                        <span>Total</span>
+
+                        <strong id="finalTotal">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PIX -->
+                <div id="finalPixArea" style="display:none;">
+
+                    <div class="pix-box">
+
+                        <h3>
+                            💠 Pagamento PIX
+                        </h3>
+
+                        <p>
+                            Pague 50% do valor do pedido.
+                        </p>
+
+
+                        <div id="pixQRCode" class="pix-qrcode"></div>
+
+
+                        <div class="pix-copy">
+
+                            <label>
+                                PIX Copia e Cola
+                            </label>
+
+                            <div class="copy-row">
+
+                                <input type="text" id="pixPayload" readonly>
+
+                                <button onclick="copiarPix()">
+                                    Copiar
+                                </button>
+
+                            </div>
+
+                            <small id="copyMessage"></small>
+
+                        </div>
+
+
+                        <div class="pix-key">
+
+                            <span>
+                                Chave PIX
+                            </span>
+
+                            <strong>
+                                20.642.265/0001-09
+                            </strong>
+
+                        </div>
+
+
+                        <!-- COMPROVANTE -->
+                        <div class="proof-area">
+
+                            <h3>
+                                📎 Enviar comprovante
+                            </h3>
+
+                            <p>
+                                Após realizar o pagamento,
+                                envie o comprovante.
+                            </p>
+
+
+                            <label class="proof-upload">
+
+                                <span id="proofLabel">
+                                    📎 Selecionar comprovante
+                                </span>
+
+                                <input type="file" id="paymentProof" accept=".jpg,.jpeg,.png,.webp,.pdf"
+                                    onchange="comprovanteSelecionado()">
+
+                            </label>
+
+
+                            <div id="proofSelected" class="proof-selected"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMAÇÃO -->
+                <div class="payment-confirm">
+
+                    <label>
+
+                        <input type="checkbox" id="paymentConfirmed" onchange="validarPagamento()">
+
+                        <span>
+                            Confirmo que as informações do pedido
+                            estão corretas.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button id="sendOrderButton" class="btn-confirm-payment" onclick="confirmarPagamento()" disabled>
+                    📲 Confirmar e enviar pedido
+                </button>
+
+
+                <button class="btn-back" onclick="irParaEtapa(3)">
+                    ← Voltar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     <!-- =========================================================
@@ -501,7 +1140,7 @@
     </script>
 
 
-    <script src="app.js"></script>
+    <script src="/html/Produto/app.js"></script>
 
 </body>
 

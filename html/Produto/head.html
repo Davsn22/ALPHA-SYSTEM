@@ -1,0 +1,3856 @@
+<!-- ============================================================
+     ALPHA — HEADER COMPLETO
+     Header + Categorias + Tema + Carrinho + Checkout
+     
+     Para usar:
+     
+     <div id="modulo-header"></div>
+     
+     E carregar:
+     
+     carregarModulo("modulo-header", "modulos/header.html");
+============================================================ -->
+
+
+<style>
+
+/* ============================================================
+   ALPHA — HEADER
+============================================================ */
+
+.header {
+    width: 100%;
+    background: var(--cor-header, #ffffff);
+    border-bottom: 1px solid var(--cor-borda, #eeeeee);
+    position: relative;
+    z-index: 1000;
+}
+
+.header-container {
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    padding: 12px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* ============================================================
+   LOGO
+============================================================ */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.logo-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-texto {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--alpha-preto, #111111);
+}
+
+.logo-subtexto {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #777777;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   PESQUISA
+============================================================ */
+
+.search {
+    flex: 1;
+    max-width: 650px;
+
+    display: flex;
+    align-items: center;
+
+    background: var(--cor-input, #f4f5f6);
+    border: 1px solid var(--cor-borda, #dddddd);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.search input {
+    width: 100%;
+    height: 44px;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    padding: 0 15px;
+
+    font-size: 14px;
+    color: var(--texto-principal, #222222);
+}
+
+.search input::placeholder {
+    color: #999999;
+}
+
+.search button {
+    width: 50px;
+    height: 44px;
+
+    border: 0;
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+    transition: 0.2s;
+}
+
+.search button:hover {
+    background: rgba(237, 28, 36, 0.08);
+}
+
+
+/* ============================================================
+   AÇÕES DO HEADER
+============================================================ */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   BOTÃO TEMA
+============================================================ */
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    background: transparent;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    background: rgba(237, 28, 36, 0.08);
+}
+
+.theme-toggle svg {
+    width: 27px;
+    height: 27px;
+
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(-20deg);
+}
+
+
+/* ============================================================
+   BOTÃO CARRINHO
+============================================================ */
+
+.header-btn {
+    position: relative;
+
+    width: 48px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    background: transparent;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+.header-btn:hover {
+    background: rgba(237, 28, 36, 0.08);
+}
+
+.header-btn svg {
+    width: 29px;
+    height: 29px;
+}
+
+.header-btn b {
+    position: absolute;
+
+    top: 1px;
+    right: 0;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ed1c24;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   CATEGORIAS
+============================================================ */
+
+.categorias-bar {
+    width: 100%;
+
+    background: var(--cor-categorias, #ffffff);
+    border-top: 1px solid var(--cor-borda, #eeeeee);
+    border-bottom: 1px solid var(--cor-borda, #eeeeee);
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.categorias-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.categorias-container {
+    width: min(1400px, 100%);
+    margin: 0 auto;
+
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+}
+
+.categorias-container a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 16px;
+
+    color: var(--texto-principal, #333333);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    border-radius: 8px;
+
+    transition: 0.2s;
+}
+
+.categorias-container a:hover {
+    color: #ed1c24;
+    background: rgba(237, 28, 36, 0.07);
+}
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.alpha-cart-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.alpha-cart-modal.active {
+    display: flex;
+}
+
+
+/* ============================================================
+   CONTEÚDO DO MODAL
+============================================================ */
+
+.alpha-cart-content {
+    position: relative;
+
+    width: min(700px, 100%);
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    background: var(--cor-modal, #ffffff);
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ============================================================
+   FECHAR
+============================================================ */
+
+.alpha-cart-close {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+
+    background: transparent;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    color: #777777;
+
+    border-radius: 8px;
+}
+
+.alpha-cart-close:hover {
+    background: rgba(237, 28, 36, 0.08);
+    color: #ed1c24;
+}
+
+
+/* ============================================================
+   ETAPAS
+============================================================ */
+
+.alpha-checkout-steps {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.alpha-checkout-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 60px;
+
+    color: #999999;
+}
+
+.alpha-checkout-step span {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eeeeee;
+
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.alpha-checkout-step small {
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.alpha-checkout-step.active {
+    color: #ed1c24;
+}
+
+.alpha-checkout-step.active span {
+    background: #ed1c24;
+    color: #ffffff;
+}
+
+.alpha-checkout-line {
+    flex: 1;
+
+    height: 2px;
+
+    background: #eeeeee;
+}
+
+
+/* ============================================================
+   TÍTULO
+============================================================ */
+
+.alpha-checkout-title {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.alpha-checkout-title > span {
+    font-size: 30px;
+}
+
+.alpha-checkout-title h2 {
+    margin: 0;
+
+    font-size: 21px;
+
+    color: var(--texto-principal, #222222);
+}
+
+.alpha-checkout-title p {
+    margin: 4px 0 0;
+
+    font-size: 13px;
+
+    color: #888888;
+}
+
+
+/* ============================================================
+   PÁGINAS CHECKOUT
+============================================================ */
+
+.alpha-checkout-page {
+    display: none;
+}
+
+.alpha-checkout-page.active {
+    display: block;
+}
+
+
+/* ============================================================
+   PRODUTOS
+============================================================ */
+
+#alphaCartItems {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.alpha-empty-cart {
+    padding: 30px 10px;
+
+    text-align: center;
+
+    color: #888888;
+}
+
+
+/* ============================================================
+   TOTAL
+============================================================ */
+
+.alpha-cart-total,
+.alpha-delivery-total,
+.alpha-payment-summary,
+.alpha-final-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 20px;
+    padding: 15px 0;
+
+    border-top: 1px solid #eeeeee;
+}
+
+.alpha-cart-total strong,
+.alpha-delivery-total strong,
+.alpha-payment-summary strong,
+.alpha-final-total strong {
+    font-size: 20px;
+    color: #ed1c24;
+}
+
+
+/* ============================================================
+   BOTÕES
+============================================================ */
+
+.alpha-checkout-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.alpha-btn-next,
+.alpha-btn-back,
+.alpha-btn-confirm {
+    min-height: 46px;
+
+    padding: 0 20px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.alpha-btn-next {
+    flex: 1;
+
+    background: #ed1c24;
+    color: #ffffff;
+}
+
+.alpha-btn-next:hover {
+    background: #c91017;
+}
+
+.alpha-btn-back {
+    background: #eeeeee;
+    color: #333333;
+}
+
+.alpha-btn-back:hover {
+    background: #dddddd;
+}
+
+.alpha-btn-confirm {
+    width: 100%;
+
+    margin-top: 15px;
+
+    background: #ed1c24;
+    color: #ffffff;
+}
+
+.alpha-btn-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   OPÇÕES
+============================================================ */
+
+.alpha-delivery-options,
+.alpha-payment-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.alpha-delivery-option,
+.alpha-payment-option {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.alpha-delivery-option:hover,
+.alpha-payment-option:hover {
+    border-color: #ed1c24;
+}
+
+.alpha-delivery-option input,
+.alpha-payment-option input {
+    margin-top: 4px;
+}
+
+.alpha-delivery-option strong,
+.alpha-payment-option strong {
+    display: block;
+
+    color: var(--texto-principal, #222222);
+}
+
+.alpha-delivery-option small,
+.alpha-payment-option small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #888888;
+}
+
+
+/* ============================================================
+   FORMULÁRIO
+============================================================ */
+
+.alpha-address-form {
+    margin-top: 20px;
+}
+
+.alpha-address-form h3 {
+    margin-bottom: 15px;
+}
+
+.alpha-form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.alpha-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-bottom: 12px;
+}
+
+.alpha-form-group label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alpha-form-group input,
+.alpha-form-group select {
+    width: 100%;
+
+    min-height: 42px;
+
+    padding: 0 12px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: var(--cor-input, #ffffff);
+
+    color: var(--texto-principal, #222222);
+}
+
+.alpha-form-group input:focus,
+.alpha-form-group select:focus {
+    border-color: #ed1c24;
+}
+
+
+/* ============================================================
+   PARCELAMENTO
+============================================================ */
+
+#alphaCreditInstallments {
+    margin-top: 15px;
+}
+
+#alphaCreditInstallments select {
+    width: 100%;
+
+    min-height: 42px;
+
+    padding: 0 10px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+}
+
+
+/* ============================================================
+   RESUMO FINAL
+============================================================ */
+
+.alpha-summary-section {
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.alpha-summary-section h3 {
+    margin: 0 0 8px;
+
+    font-size: 15px;
+}
+
+.alpha-summary-section div {
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   PIX
+============================================================ */
+
+.alpha-pix-box {
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: rgba(237, 28, 36, 0.05);
+
+    border: 1px solid rgba(237, 28, 36, 0.15);
+
+    border-radius: 12px;
+}
+
+.alpha-pix-box h3 {
+    margin-top: 0;
+}
+
+.alpha-pix-qrcode {
+    display: flex;
+    justify-content: center;
+
+    margin: 15px 0;
+}
+
+.alpha-pix-copy {
+    margin-top: 15px;
+}
+
+.alpha-copy-row {
+    display: flex;
+
+    gap: 8px;
+}
+
+.alpha-copy-row input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 40px;
+
+    padding: 0 10px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+}
+
+.alpha-copy-row button {
+    padding: 0 15px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: #ed1c24;
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   COMPROVANTE
+============================================================ */
+
+.alpha-proof-area {
+    margin-top: 20px;
+}
+
+.alpha-proof-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+
+    padding: 10px;
+
+    border: 2px dashed #dddddd;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    text-align: center;
+}
+
+.alpha-proof-upload:hover {
+    border-color: #ed1c24;
+}
+
+.alpha-proof-upload input {
+    display: none;
+}
+
+#alphaProofSelected {
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    color: #555555;
+}
+
+
+/* ============================================================
+   CONFIRMAÇÃO
+============================================================ */
+
+.alpha-payment-confirm {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #f7f7f7;
+
+    border-radius: 10px;
+}
+
+.alpha-payment-confirm label {
+    display: flex;
+
+    gap: 10px;
+
+    align-items: flex-start;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   DARK MODE
+============================================================ */
+
+body.dark-mode .header {
+    --cor-header: #151515;
+    --cor-categorias: #151515;
+    --cor-borda: #2c2c2c;
+    --cor-input: #202020;
+    --texto-principal: #ffffff;
+}
+
+body.dark-mode .logo-texto {
+    color: #ffffff;
+}
+
+body.dark-mode .logo-subtexto {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search {
+    border-color: #333333;
+}
+
+body.dark-mode .search input {
+    color: #ffffff;
+}
+
+body.dark-mode .categorias-container a {
+    color: #dddddd;
+}
+
+body.dark-mode .alpha-cart-content {
+    background: #181818;
+    color: #ffffff;
+}
+
+body.dark-mode .alpha-checkout-title h2,
+body.dark-mode .alpha-delivery-option strong,
+body.dark-mode .alpha-payment-option strong {
+    color: #ffffff;
+}
+
+body.dark-mode .alpha-delivery-option,
+body.dark-mode .alpha-payment-option {
+    border-color: #333333;
+}
+
+body.dark-mode .alpha-form-group input,
+body.dark-mode .alpha-form-group select {
+    background: #202020;
+    border-color: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .alpha-payment-confirm {
+    background: #222222;
+}
+
+
+/* ============================================================
+   RESPONSIVO
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        order: 3;
+
+        flex-basis: 100%;
+
+        max-width: none;
+    }
+
+    .categorias-container {
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .header-container {
+        padding: 10px 12px;
+
+        gap: 10px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo-texto {
+        font-size: 20px;
+    }
+
+    .logo-subtexto {
+        font-size: 9px;
+    }
+
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-btn {
+        width: 42px;
+        height: 38px;
+    }
+
+    .search input,
+    .search button {
+        height: 42px;
+    }
+
+    .categorias-container {
+        padding: 0 10px;
+        justify-content: flex-start;
+    }
+
+    .categorias-container a {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .alpha-cart-modal {
+        padding: 8px;
+    }
+
+    .alpha-cart-content {
+        max-height: 96vh;
+
+        padding: 18px 14px;
+
+        border-radius: 14px;
+    }
+
+    .alpha-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .alpha-checkout-steps {
+        margin-bottom: 20px;
+    }
+
+    .alpha-checkout-step {
+        min-width: 45px;
+    }
+
+    .alpha-checkout-step small {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ============================================================
+   REDUÇÃO DE MOVIMENTO
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+
+<header class="header">
+
+    <div class="header-container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <a href="home.html" class="logo-link">
+
+                <img
+                    class="logo"
+                    src="ALPHA LOGO2.png"
+                    alt="ALPHA Comunicação Visual"
+                >
+
+            </a>
+
+            <div class="logo-info">
+
+                <h3 class="logo-texto">
+                    ALPHA
+                </h3>
+
+                <span class="logo-subtexto">
+                    Comunicação Visual & Gráfica
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUSCA -->
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="alphaSearchInput"
+                placeholder="O que você está procurando?"
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="alphaSearchButton"
+                aria-label="Buscar"
+            >
+                🔍
+            </button>
+
+        </div>
+
+
+        <!-- AÇÕES -->
+
+        <div class="header-actions">
+
+
+            <!-- TEMA -->
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Alternar modo claro e escuro"
+            >
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3
+                           7 7 0 0 0 21 12.79z"
+                        stroke="#ed1c24"
+                        fill="none"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </button>
+
+
+            <!-- CARRINHO -->
+
+            <button
+                type="button"
+                class="header-btn"
+                id="alphaCartButton"
+                aria-label="Abrir carrinho"
+            >
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                        stroke="#ed1c24"
+                        fill="none"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                    <line
+                        stroke="#ed1c24"
+                        fill="none"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                        x1="3"
+                        y1="6"
+                        x2="21"
+                        y2="6"
+                    />
+
+                    <path
+                        stroke="#ed1c24"
+                        fill="none"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                        d="M16 10a4 4 0 0 1-8 0"
+                    />
+
+                </svg>
+
+                <b id="cartCount">0</b>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ============================================================
+     CATEGORIAS
+============================================================ -->
+
+<nav class="categorias-bar">
+
+    <div class="categorias-container">
+
+        <a href="produtos.html?categoria=Gráfica">
+            Gráfica
+        </a>
+
+        <a href="produtos.html?categoria=Papelaria">
+            Papelaria
+        </a>
+
+        <a href="produtos.html?categoria=Adesivos">
+            Adesivos
+        </a>
+
+        <a href="produtos.html?categoria=Comunicação Visual">
+            Comunicação Visual
+        </a>
+
+        <a href="produtos.html?categoria=Acrílico">
+            Acrílico
+        </a>
+
+        <a href="produtos.html?categoria=Placas">
+            Placas
+        </a>
+
+        <a href="produtos.html?categoria=Festas e Eventos">
+            Festas e Eventos
+        </a>
+
+        <a href="produtos.html?categoria=Brindes">
+            Brindes
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ============================================================
+     MODAL DO CARRINHO
+============================================================ -->
+
+<div
+    id="alphaCartModal"
+    class="alpha-cart-modal"
+    aria-hidden="true"
+>
+
+    <div class="alpha-cart-content">
+
+
+        <button
+            type="button"
+            class="alpha-cart-close"
+            id="alphaCartClose"
+            aria-label="Fechar carrinho"
+        >
+            ×
+        </button>
+
+
+        <!-- ETAPAS -->
+
+        <div class="alpha-checkout-steps">
+
+            <div
+                class="alpha-checkout-step active"
+                data-step="1"
+            >
+                <span>1</span>
+                <small>Carrinho</small>
+            </div>
+
+            <div class="alpha-checkout-line"></div>
+
+            <div
+                class="alpha-checkout-step"
+                data-step="2"
+            >
+                <span>2</span>
+                <small>Entrega</small>
+            </div>
+
+            <div class="alpha-checkout-line"></div>
+
+            <div
+                class="alpha-checkout-step"
+                data-step="3"
+            >
+                <span>3</span>
+                <small>Pagamento</small>
+            </div>
+
+            <div class="alpha-checkout-line"></div>
+
+            <div
+                class="alpha-checkout-step"
+                data-step="4"
+            >
+                <span>4</span>
+                <small>Confirmação</small>
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================
+             ETAPA 1
+        ===================================================== -->
+
+        <div
+            id="alphaCheckoutStep1"
+            class="alpha-checkout-page active"
+        >
+
+            <div class="alpha-checkout-title">
+
+                <span>🛒</span>
+
+                <div>
+
+                    <h2>
+                        Seu carrinho
+                    </h2>
+
+                    <p>
+                        Confira seus produtos e arquivos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="alphaCartItems">
+                Carrinho vazio.
+            </div>
+
+
+            <div class="alpha-cart-total">
+
+                <span>
+                    Total do pedido
+                </span>
+
+                <strong id="alphaCartTotal">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="alpha-btn-next"
+                id="alphaNextStep1"
+            >
+                Continuar →
+            </button>
+
+        </div>
+
+
+        <!-- ====================================================
+             ETAPA 2
+        ===================================================== -->
+
+        <div
+            id="alphaCheckoutStep2"
+            class="alpha-checkout-page"
+        >
+
+            <div class="alpha-checkout-title">
+
+                <span>🚚</span>
+
+                <div>
+
+                    <h2>
+                        Como você deseja receber?
+                    </h2>
+
+                    <p>
+                        Escolha retirada ou entrega.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="alpha-delivery-options">
+
+                <label class="alpha-delivery-option">
+
+                    <input
+                        type="radio"
+                        name="alphaDeliveryMethod"
+                        value="retirada"
+                    >
+
+                    <div>
+
+                        <strong>
+                            🏪 Retirada
+                        </strong>
+
+                        <small>
+                            Retire seu pedido na ALPHA.
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+                <label class="alpha-delivery-option">
+
+                    <input
+                        type="radio"
+                        name="alphaDeliveryMethod"
+                        value="entrega"
+                    >
+
+                    <div>
+
+                        <strong>
+                            🚚 Entrega
+                        </strong>
+
+                        <small>
+                            Receba seu pedido no endereço informado.
+                        </small>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- ÁREA ENTREGA -->
+
+            <div
+                id="alphaDeliveryArea"
+                style="display:none;"
+            >
+
+                <h3>
+                    Modalidade de entrega
+                </h3>
+
+
+                <div class="alpha-delivery-options">
+
+                    <label class="alpha-delivery-option">
+
+                        <input
+                            type="radio"
+                            name="alphaShippingMethod"
+                            value="uber"
+                        >
+
+                        <div>
+
+                            <strong>
+                                🏍️ Uber Moto
+                            </strong>
+
+                            <small>
+                                Entrega rápida.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="alpha-delivery-option">
+
+                        <input
+                            type="radio"
+                            name="alphaShippingMethod"
+                            value="correios"
+                        >
+
+                        <div>
+
+                            <strong>
+                                📦 Correios
+                            </strong>
+
+                            <small>
+                                Envio para o endereço informado.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- ENDEREÇO -->
+
+                <div class="alpha-address-form">
+
+                    <h3>
+                        📍 Endereço de entrega
+                    </h3>
+
+
+                    <div class="alpha-form-row">
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                CEP
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressCep"
+                                placeholder="00000-000"
+                                maxlength="9"
+                            >
+
+                        </div>
+
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                Estado
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressState"
+                                placeholder="UF"
+                                maxlength="2"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alpha-form-group">
+
+                        <label>
+                            Endereço
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alphaAddressStreet"
+                            placeholder="Rua / Avenida"
+                        >
+
+                    </div>
+
+
+                    <div class="alpha-form-row">
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                Número
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressNumber"
+                                placeholder="Número"
+                            >
+
+                        </div>
+
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                Complemento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressComplement"
+                                placeholder="Opcional"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alpha-form-row">
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                Bairro
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressNeighborhood"
+                            >
+
+                        </div>
+
+
+                        <div class="alpha-form-group">
+
+                            <label>
+                                Cidade
+                            </label>
+
+                            <input
+                                type="text"
+                                id="alphaAddressCity"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="alpha-delivery-total">
+
+                <span>
+                    Valor da entrega
+                </span>
+
+                <strong id="alphaDeliveryPrice">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div class="alpha-checkout-buttons">
+
+                <button
+                    type="button"
+                    class="alpha-btn-back"
+                    data-back-step="1"
+                >
+                    ← Voltar
+                </button>
+
+                <button
+                    type="button"
+                    class="alpha-btn-next"
+                    id="alphaNextStep2"
+                >
+                    Continuar →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================
+             ETAPA 3
+        ===================================================== -->
+
+        <div
+            id="alphaCheckoutStep3"
+            class="alpha-checkout-page"
+        >
+
+            <div class="alpha-checkout-title">
+
+                <span>💳</span>
+
+                <div>
+
+                    <h2>
+                        Forma de pagamento
+                    </h2>
+
+                    <p>
+                        Escolha como deseja pagar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="alpha-payment-options">
+
+                <label class="alpha-payment-option">
+
+                    <input
+                        type="radio"
+                        name="alphaPaymentMethod"
+                        value="pix"
+                    >
+
+                    <div>
+
+                        <strong>
+                            💠 PIX
+                        </strong>
+
+                        <small>
+                            Pague 50% do pedido como entrada.
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+                <label class="alpha-payment-option">
+
+                    <input
+                        type="radio"
+                        name="alphaPaymentMethod"
+                        value="debit"
+                    >
+
+                    <div>
+
+                        <strong>
+                            💳 Cartão de débito
+                        </strong>
+
+                        <small>
+                            Pagamento integral.
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+                <label class="alpha-payment-option">
+
+                    <input
+                        type="radio"
+                        name="alphaPaymentMethod"
+                        value="credit"
+                    >
+
+                    <div>
+
+                        <strong>
+                            💳 Cartão de crédito
+                        </strong>
+
+                        <small>
+                            Parcele em até 3x.
+                        </small>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <div
+                id="alphaCreditInstallments"
+                style="display:none;"
+            >
+
+                <label>
+                    Número de parcelas
+                </label>
+
+                <select id="alphaInstallments">
+
+                    <option value="1">
+                        1x — À vista
+                    </option>
+
+                    <option value="2">
+                        2x
+                    </option>
+
+                    <option value="3">
+                        3x
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="alpha-payment-summary">
+
+                <span>
+                    Total do pedido
+                </span>
+
+                <strong id="alphaPaymentTotal">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div
+                id="alphaPixEntryRow"
+                style="display:none;"
+                class="alpha-payment-summary"
+            >
+
+                <span>
+                    Entrada PIX — 50%
+                </span>
+
+                <strong id="alphaPaymentPixAmount">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div class="alpha-checkout-buttons">
+
+                <button
+                    type="button"
+                    class="alpha-btn-back"
+                    data-back-step="2"
+                >
+                    ← Voltar
+                </button>
+
+                <button
+                    type="button"
+                    class="alpha-btn-next"
+                    id="alphaNextStep3"
+                >
+                    Continuar →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================
+             ETAPA 4
+        ===================================================== -->
+
+        <div
+            id="alphaCheckoutStep4"
+            class="alpha-checkout-page"
+        >
+
+            <div class="alpha-checkout-title">
+
+                <span>✅</span>
+
+                <div>
+
+                    <h2>
+                        Confirmar pedido
+                    </h2>
+
+                    <p>
+                        Confira todas as informações antes de enviar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="alpha-summary-section">
+
+                <h3>
+                    🛒 Pedido
+                </h3>
+
+                <div id="alphaFinalProducts">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="alpha-summary-section">
+
+                <h3>
+                    🚚 Entrega
+                </h3>
+
+                <div id="alphaFinalDelivery">
+                    -
+                </div>
+
+            </div>
+
+
+            <div
+                class="alpha-summary-section"
+                id="alphaFinalAddressSection"
+                style="display:none;"
+            >
+
+                <h3>
+                    📍 Endereço
+                </h3>
+
+                <div id="alphaFinalAddress">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="alpha-summary-section">
+
+                <h3>
+                    💳 Pagamento
+                </h3>
+
+                <div id="alphaFinalPayment">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="alpha-final-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="alphaFinalTotal">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <!-- PIX -->
+
+            <div
+                id="alphaFinalPixArea"
+                style="display:none;"
+                class="alpha-pix-box"
+            >
+
+                <h3>
+                    💠 Pagamento PIX
+                </h3>
+
+                <p>
+                    Pague 50% do valor do pedido.
+                </p>
+
+
+                <div
+                    id="alphaPixQRCode"
+                    class="alpha-pix-qrcode"
+                ></div>
+
+
+                <div class="alpha-pix-copy">
+
+                    <label>
+                        PIX Copia e Cola
+                    </label>
+
+
+                    <div class="alpha-copy-row">
+
+                        <input
+                            type="text"
+                            id="alphaPixPayload"
+                            readonly
+                        >
+
+                        <button
+                            type="button"
+                            id="alphaCopyPix"
+                        >
+                            Copiar
+                        </button>
+
+                    </div>
+
+                    <small id="alphaCopyMessage"></small>
+
+                </div>
+
+
+                <div style="margin-top:15px;">
+
+                    <span>
+                        Chave PIX
+                    </span>
+
+                    <strong>
+                        20.642.265/0001-09
+                    </strong>
+
+                </div>
+
+
+                <!-- COMPROVANTE -->
+
+                <div class="alpha-proof-area">
+
+                    <h3>
+                        📎 Enviar comprovante
+                    </h3>
+
+                    <p>
+                        Após realizar o pagamento, envie o comprovante.
+                    </p>
+
+
+                    <label class="alpha-proof-upload">
+
+                        <span id="alphaProofLabel">
+                            📎 Selecionar comprovante
+                        </span>
+
+                        <input
+                            type="file"
+                            id="alphaPaymentProof"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                        >
+
+                    </label>
+
+
+                    <div id="alphaProofSelected"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRMAÇÃO -->
+
+            <div class="alpha-payment-confirm">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="alphaPaymentConfirmed"
+                    >
+
+                    <span>
+                        Confirmo que as informações do pedido estão corretas.
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="alphaSendOrderButton"
+                class="alpha-btn-confirm"
+                disabled
+            >
+                📲 Confirmar e enviar pedido
+            </button>
+
+
+            <button
+                type="button"
+                class="alpha-btn-back"
+                data-back-step="3"
+                style="margin-top:10px;"
+            >
+                ← Voltar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   ALPHA — HEADER JAVASCRIPT
+============================================================ */
+
+(function () {
+
+    "use strict";
+
+
+    /* ========================================================
+       CONFIGURAÇÃO
+    ======================================================== */
+
+    const ALPHA_CONFIG = {
+
+        carrinhoStorage: "alpha_carrinho",
+
+        temaStorage: "alpha_tema",
+
+        pixEntrada: 0.50,
+
+        pixChave: "20.642.265/0001-09"
+
+    };
+
+
+    /* ========================================================
+       ESTADO
+    ======================================================== */
+
+    let alphaCarrinho = [];
+
+    let alphaEtapaAtual = 1;
+
+
+    /* ========================================================
+       CARREGAR CARRINHO
+    ======================================================== */
+
+    function carregarCarrinho() {
+
+        try {
+
+            alphaCarrinho =
+                JSON.parse(
+                    localStorage.getItem(
+                        ALPHA_CONFIG.carrinhoStorage
+                    )
+                ) || [];
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao carregar carrinho:",
+                erro
+            );
+
+            alphaCarrinho = [];
+
+        }
+
+    }
+
+
+    /* ========================================================
+       SALVAR CARRINHO
+    ======================================================== */
+
+    function salvarCarrinho() {
+
+        localStorage.setItem(
+            ALPHA_CONFIG.carrinhoStorage,
+            JSON.stringify(alphaCarrinho)
+        );
+
+    }
+
+
+    /* ========================================================
+       CONTADOR
+    ======================================================== */
+
+    function atualizarContadorCarrinho() {
+
+        const contador =
+            document.getElementById("cartCount");
+
+        if (!contador) {
+            return;
+        }
+
+        const quantidade =
+            alphaCarrinho.reduce(
+                function (total, item) {
+
+                    return total +
+                        (Number(item.quantidade) || 0);
+
+                },
+                0
+            );
+
+        contador.textContent = quantidade;
+
+    }
+
+
+    /* ========================================================
+       FORMATAR PREÇO
+    ======================================================== */
+
+    function formatarPreco(valor) {
+
+        const numero = Number(valor) || 0;
+
+        return numero.toLocaleString(
+            "pt-BR",
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+        );
+
+    }
+
+
+    /* ========================================================
+       ESCAPAR HTML
+    ======================================================== */
+
+    function escaparHTML(valor) {
+
+        return String(valor ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* ========================================================
+       RENDERIZAR CARRINHO
+    ======================================================== */
+
+    function renderizarCarrinho() {
+
+        const container =
+            document.getElementById(
+                "alphaCartItems"
+            );
+
+        const totalElemento =
+            document.getElementById(
+                "alphaCartTotal"
+            );
+
+        if (!container) {
+            return;
+        }
+
+        if (!alphaCarrinho.length) {
+
+            container.innerHTML = `
+                <div class="alpha-empty-cart">
+                    🛒 Seu carrinho está vazio.
+                </div>
+            `;
+
+            if (totalElemento) {
+                totalElemento.textContent =
+                    formatarPreco(0);
+            }
+
+            return;
+
+        }
+
+
+        let total = 0;
+
+
+        container.innerHTML =
+            alphaCarrinho.map(
+                function (item, index) {
+
+                    const quantidade =
+                        Number(item.quantidade) || 0;
+
+                    const preco =
+                        Number(item.preco) || 0;
+
+                    const subtotal =
+                        preco * quantidade;
+
+                    total += subtotal;
+
+
+                    return `
+                        <div
+                            style="
+                                padding:15px 0;
+                                border-bottom:1px solid #eeeeee;
+                            "
+                        >
+
+                            <strong>
+                                ${escaparHTML(item.nome)}
+                            </strong>
+
+                            <div style="margin-top:5px;">
+                                ${quantidade}
+                                ×
+                                ${formatarPreco(preco)}
+                            </div>
+
+                            <div style="
+                                margin-top:5px;
+                                font-weight:700;
+                            ">
+                                ${formatarPreco(subtotal)}
+                            </div>
+
+                        </div>
+                    `;
+
+                }
+            ).join("");
+
+
+        if (totalElemento) {
+
+            totalElemento.textContent =
+                formatarPreco(total);
+
+        }
+
+    }
+
+
+    /* ========================================================
+       TOTAL DO CARRINHO
+    ======================================================== */
+
+    function obterTotalCarrinho() {
+
+        return alphaCarrinho.reduce(
+            function (total, item) {
+
+                return total +
+                    (
+                        Number(item.preco) || 0
+                    ) *
+                    (
+                        Number(item.quantidade) || 0
+                    );
+
+            },
+            0
+        );
+
+    }
+
+
+    /* ========================================================
+       ABRIR CARRINHO
+    ======================================================== */
+
+    function abrirCarrinhoAlpha() {
+
+        const modal =
+            document.getElementById(
+                "alphaCartModal"
+            );
+
+        if (!modal) {
+            return;
+        }
+
+        carregarCarrinho();
+
+        atualizarContadorCarrinho();
+
+        irParaEtapaAlpha(1);
+
+        renderizarCarrinho();
+
+        modal.classList.add("active");
+
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    /* ========================================================
+       FECHAR CARRINHO
+    ======================================================== */
+
+    function fecharCarrinhoAlpha() {
+
+        const modal =
+            document.getElementById(
+                "alphaCartModal"
+            );
+
+        if (!modal) {
+            return;
+        }
+
+        modal.classList.remove("active");
+
+        modal.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    /* ========================================================
+       ETAPAS
+    ======================================================== */
+
+    function irParaEtapaAlpha(etapa) {
+
+        alphaEtapaAtual = etapa;
+
+
+        document
+            .querySelectorAll(
+                ".alpha-checkout-page"
+            )
+            .forEach(
+                function (pagina) {
+
+                    pagina.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+
+        const pagina =
+            document.getElementById(
+                "alphaCheckoutStep" + etapa
+            );
+
+        if (pagina) {
+
+            pagina.classList.add("active");
+
+        }
+
+
+        document
+            .querySelectorAll(
+                ".alpha-checkout-step"
+            )
+            .forEach(
+                function (step) {
+
+                    const numero =
+                        Number(
+                            step.dataset.step
+                        );
+
+                    step.classList.toggle(
+                        "active",
+                        numero <= etapa
+                    );
+
+                }
+            );
+
+
+        if (etapa === 1) {
+
+            renderizarCarrinho();
+
+        }
+
+        if (etapa === 3) {
+
+            atualizarResumoPagamento();
+
+        }
+
+        if (etapa === 4) {
+
+            atualizarResumoFinal();
+
+        }
+
+    }
+
+
+    /* ========================================================
+       ENTREGA
+    ======================================================== */
+
+    function atualizarModalidadeEntrega() {
+
+        const modalidade =
+            document.querySelector(
+                'input[name="alphaDeliveryMethod"]:checked'
+            );
+
+        const area =
+            document.getElementById(
+                "alphaDeliveryArea"
+            );
+
+        if (!area) {
+            return;
+        }
+
+        if (
+            modalidade &&
+            modalidade.value === "entrega"
+        ) {
+
+            area.style.display = "block";
+
+        } else {
+
+            area.style.display = "none";
+
+            document
+                .querySelectorAll(
+                    'input[name="alphaShippingMethod"]'
+                )
+                .forEach(
+                    function (radio) {
+
+                        radio.checked = false;
+
+                    }
+                );
+
+        }
+
+    }
+
+
+    /* ========================================================
+       CEP
+    ======================================================== */
+
+    async function buscarCEPAlpha() {
+
+        const campo =
+            document.getElementById(
+                "alphaAddressCep"
+            );
+
+        if (!campo) {
+            return;
+        }
+
+        const cep =
+            campo.value.replace(
+                /\D/g,
+                ""
+            );
+
+        if (cep.length !== 8) {
+            return;
+        }
+
+
+        try {
+
+            const resposta =
+                await fetch(
+                    `https://viacep.com.br/ws/${cep}/json/`
+                );
+
+            const dados =
+                await resposta.json();
+
+
+            if (dados.erro) {
+                return;
+            }
+
+
+            document.getElementById(
+                "alphaAddressState"
+            ).value =
+                dados.uf || "";
+
+
+            document.getElementById(
+                "alphaAddressStreet"
+            ).value =
+                dados.logradouro || "";
+
+
+            document.getElementById(
+                "alphaAddressNeighborhood"
+            ).value =
+                dados.bairro || "";
+
+
+            document.getElementById(
+                "alphaAddressCity"
+            ).value =
+                dados.localidade || "";
+
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao consultar CEP:",
+                erro
+            );
+
+        }
+
+    }
+
+
+    /* ========================================================
+       CALCULAR ENTREGA
+       
+       Aqui deixamos inicialmente R$ 0,00.
+       Depois podemos integrar Uber/Correios.
+    ======================================================== */
+
+    function calcularEntregaAlpha() {
+
+        const modalidade =
+            document.querySelector(
+                'input[name="alphaDeliveryMethod"]:checked'
+            );
+
+        const preco =
+            document.getElementById(
+                "alphaDeliveryPrice"
+            );
+
+        if (!preco) {
+            return;
+        }
+
+        if (
+            !modalidade ||
+            modalidade.value === "retirada"
+        ) {
+
+            preco.textContent =
+                formatarPreco(0);
+
+            return;
+
+        }
+
+
+        const envio =
+            document.querySelector(
+                'input[name="alphaShippingMethod"]:checked'
+            );
+
+
+        if (!envio) {
+
+            preco.textContent =
+                formatarPreco(0);
+
+            return;
+
+        }
+
+
+        /*
+         * O valor real da entrega será
+         * integrado posteriormente.
+         */
+
+        preco.textContent =
+            formatarPreco(0);
+
+    }
+
+
+    /* ========================================================
+       PAGAMENTO
+    ======================================================== */
+
+    function alterarPagamentoAlpha() {
+
+        const pagamento =
+            document.querySelector(
+                'input[name="alphaPaymentMethod"]:checked'
+            );
+
+        const parcelamento =
+            document.getElementById(
+                "alphaCreditInstallments"
+            );
+
+        const pixLinha =
+            document.getElementById(
+                "alphaPixEntryRow"
+            );
+
+
+        if (parcelamento) {
+
+            parcelamento.style.display =
+                pagamento &&
+                pagamento.value === "credit"
+                    ? "block"
+                    : "none";
+
+        }
+
+
+        if (pixLinha) {
+
+            pixLinha.style.display =
+                pagamento &&
+                pagamento.value === "pix"
+                    ? "flex"
+                    : "none";
+
+        }
+
+
+        atualizarResumoPagamento();
+
+    }
+
+
+    /* ========================================================
+       RESUMO PAGAMENTO
+    ======================================================== */
+
+    function atualizarResumoPagamento() {
+
+        const total =
+            obterTotalCarrinho();
+
+
+        const totalElemento =
+            document.getElementById(
+                "alphaPaymentTotal"
+            );
+
+        if (totalElemento) {
+
+            totalElemento.textContent =
+                formatarPreco(total);
+
+        }
+
+
+        const pix =
+            document.querySelector(
+                'input[name="alphaPaymentMethod"]:checked'
+            );
+
+
+        const pixValor =
+            document.getElementById(
+                "alphaPaymentPixAmount"
+            );
+
+
+        if (
+            pix &&
+            pix.value === "pix" &&
+            pixValor
+        ) {
+
+            pixValor.textContent =
+                formatarPreco(
+                    total *
+                    ALPHA_CONFIG.pixEntrada
+                );
+
+        }
+
+    }
+
+
+    /* ========================================================
+       VALIDAR ENTREGA
+    ======================================================== */
+
+    function validarEntregaAlpha() {
+
+        const modalidade =
+            document.querySelector(
+                'input[name="alphaDeliveryMethod"]:checked'
+            );
+
+
+        if (!modalidade) {
+
+            alert(
+                "Escolha como deseja receber o pedido."
+            );
+
+            return false;
+
+        }
+
+
+        if (
+            modalidade.value === "entrega"
+        ) {
+
+            const envio =
+                document.querySelector(
+                    'input[name="alphaShippingMethod"]:checked'
+                );
+
+
+            if (!envio) {
+
+                alert(
+                    "Escolha a modalidade de entrega."
+                );
+
+                return false;
+
+            }
+
+
+            const cep =
+                document.getElementById(
+                    "alphaAddressCep"
+                ).value.trim();
+
+
+            const numero =
+                document.getElementById(
+                    "alphaAddressNumber"
+                ).value.trim();
+
+
+            if (
+                cep.length < 8 ||
+                !numero
+            ) {
+
+                alert(
+                    "Preencha o CEP e o número do endereço."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        return true;
+
+    }
+
+
+    /* ========================================================
+       VALIDAR PAGAMENTO
+    ======================================================== */
+
+    function validarPagamentoAlpha() {
+
+        const pagamento =
+            document.querySelector(
+                'input[name="alphaPaymentMethod"]:checked'
+            );
+
+
+        if (!pagamento) {
+
+            alert(
+                "Escolha uma forma de pagamento."
+            );
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    /* ========================================================
+       RESUMO FINAL
+    ======================================================== */
+
+    function atualizarResumoFinal() {
+
+        const total =
+            obterTotalCarrinho();
+
+
+        const produtos =
+            document.getElementById(
+                "alphaFinalProducts"
+            );
+
+
+        if (produtos) {
+
+            if (!alphaCarrinho.length) {
+
+                produtos.innerHTML =
+                    "Carrinho vazio.";
+
+            } else {
+
+                produtos.innerHTML =
+                    alphaCarrinho.map(
+                        function (item) {
+
+                            const quantidade =
+                                Number(
+                                    item.quantidade
+                                ) || 0;
+
+                            const preco =
+                                Number(
+                                    item.preco
+                                ) || 0;
+
+
+                            return `
+                                <div>
+                                    ${escaparHTML(item.nome)}
+                                    —
+                                    ${quantidade} ×
+                                    ${formatarPreco(preco)}
+                                </div>
+                            `;
+
+                        }
+                    ).join("");
+
+            }
+
+        }
+
+
+        const modalidade =
+            document.querySelector(
+                'input[name="alphaDeliveryMethod"]:checked'
+            );
+
+
+        const finalDelivery =
+            document.getElementById(
+                "alphaFinalDelivery"
+            );
+
+
+        if (finalDelivery) {
+
+            if (
+                modalidade &&
+                modalidade.value === "retirada"
+            ) {
+
+                finalDelivery.textContent =
+                    "Retirada na ALPHA";
+
+            } else {
+
+                const envio =
+                    document.querySelector(
+                        'input[name="alphaShippingMethod"]:checked'
+                    );
+
+
+                finalDelivery.textContent =
+                    envio
+                        ? (
+                            envio.value === "uber"
+                                ? "Uber Moto"
+                                : "Correios"
+                        )
+                        : "-";
+
+            }
+
+        }
+
+
+        const enderecoSecao =
+            document.getElementById(
+                "alphaFinalAddressSection"
+            );
+
+
+        if (
+            modalidade &&
+            modalidade.value === "entrega"
+        ) {
+
+            if (enderecoSecao) {
+                enderecoSecao.style.display =
+                    "block";
+            }
+
+
+            const endereco =
+                document.getElementById(
+                    "alphaFinalAddress"
+                );
+
+
+            if (endereco) {
+
+                const rua =
+                    document.getElementById(
+                        "alphaAddressStreet"
+                    ).value;
+
+                const numero =
+                    document.getElementById(
+                        "alphaAddressNumber"
+                    ).value;
+
+                const bairro =
+                    document.getElementById(
+                        "alphaAddressNeighborhood"
+                    ).value;
+
+                const cidade =
+                    document.getElementById(
+                        "alphaAddressCity"
+                    ).value;
+
+                const estado =
+                    document.getElementById(
+                        "alphaAddressState"
+                    ).value;
+
+
+                endereco.innerHTML =
+                    `${escaparHTML(rua)}, ${escaparHTML(numero)}<br>
+                     ${escaparHTML(bairro)}<br>
+                     ${escaparHTML(cidade)} - ${escaparHTML(estado)}`;
+
+            }
+
+        } else {
+
+            if (enderecoSecao) {
+
+                enderecoSecao.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        const pagamento =
+            document.querySelector(
+                'input[name="alphaPaymentMethod"]:checked'
+            );
+
+
+        const finalPagamento =
+            document.getElementById(
+                "alphaFinalPayment"
+            );
+
+
+        if (finalPagamento) {
+
+            if (!pagamento) {
+
+                finalPagamento.textContent =
+                    "-";
+
+            } else if (
+                pagamento.value === "pix"
+            ) {
+
+                finalPagamento.textContent =
+                    "PIX — 50% de entrada";
+
+            } else if (
+                pagamento.value === "debit"
+            ) {
+
+                finalPagamento.textContent =
+                    "Cartão de débito";
+
+            } else {
+
+                const parcelas =
+                    document.getElementById(
+                        "alphaInstallments"
+                    ).value;
+
+
+                finalPagamento.textContent =
+                    `Cartão de crédito — ${parcelas}x`;
+
+            }
+
+        }
+
+
+        const totalFinal =
+            document.getElementById(
+                "alphaFinalTotal"
+            );
+
+
+        if (totalFinal) {
+
+            totalFinal.textContent =
+                formatarPreco(total);
+
+        }
+
+
+        const pixArea =
+            document.getElementById(
+                "alphaFinalPixArea"
+            );
+
+
+        if (pixArea) {
+
+            pixArea.style.display =
+                pagamento &&
+                pagamento.value === "pix"
+                    ? "block"
+                    : "none";
+
+        }
+
+    }
+
+
+    /* ========================================================
+       TEMA
+    ======================================================== */
+
+    function carregarTema() {
+
+        const tema =
+            localStorage.getItem(
+                ALPHA_CONFIG.temaStorage
+            );
+
+
+        if (tema === "dark") {
+
+            document.body.classList.add(
+                "dark-mode"
+            );
+
+        } else {
+
+            document.body.classList.remove(
+                "dark-mode"
+            );
+
+        }
+
+    }
+
+
+    function alternarTemaAlpha() {
+
+        document.body.classList.toggle(
+            "dark-mode"
+        );
+
+
+        const escuro =
+            document.body.classList.contains(
+                "dark-mode"
+            );
+
+
+        localStorage.setItem(
+            ALPHA_CONFIG.temaStorage,
+            escuro
+                ? "dark"
+                : "light"
+        );
+
+    }
+
+
+    /* ========================================================
+       PESQUISA
+    ======================================================== */
+
+    function executarBuscaAlpha() {
+
+        const input =
+            document.getElementById(
+                "alphaSearchInput"
+            );
+
+
+        if (!input) {
+            return;
+        }
+
+
+        const termo =
+            input.value.trim();
+
+
+        if (!termo) {
+            return;
+        }
+
+
+        window.location.href =
+            `produtos.html?busca=${encodeURIComponent(termo)}`;
+
+    }
+
+
+    /* ========================================================
+       PIX
+    ======================================================== */
+
+    function copiarPixAlpha() {
+
+        const campo =
+            document.getElementById(
+                "alphaPixPayload"
+            );
+
+        const mensagem =
+            document.getElementById(
+                "alphaCopyMessage"
+            );
+
+
+        if (!campo) {
+            return;
+        }
+
+
+        navigator.clipboard
+            .writeText(campo.value)
+            .then(
+                function () {
+
+                    if (mensagem) {
+
+                        mensagem.textContent =
+                            "PIX copiado!";
+
+                    }
+
+                }
+            )
+            .catch(
+                function () {
+
+                    campo.select();
+
+                    document.execCommand(
+                        "copy"
+                    );
+
+                }
+            );
+
+    }
+
+
+    /* ========================================================
+       COMPROVANTE
+    ======================================================== */
+
+    function atualizarComprovanteAlpha() {
+
+        const arquivo =
+            document.getElementById(
+                "alphaPaymentProof"
+            );
+
+
+        const label =
+            document.getElementById(
+                "alphaProofLabel"
+            );
+
+
+        const selecionado =
+            document.getElementById(
+                "alphaProofSelected"
+            );
+
+
+        if (
+            !arquivo ||
+            !arquivo.files.length
+        ) {
+
+            return;
+
+        }
+
+
+        const nome =
+            arquivo.files[0].name;
+
+
+        if (label) {
+
+            label.textContent =
+                "📎 Comprovante selecionado";
+
+        }
+
+
+        if (selecionado) {
+
+            selecionado.textContent =
+                nome;
+
+        }
+
+    }
+
+
+    /* ========================================================
+       INICIALIZAR
+    ======================================================== */
+
+    function inicializarAlphaHeader() {
+
+        carregarCarrinho();
+
+        carregarTema();
+
+        atualizarContadorCarrinho();
+
+
+        /* TEMA */
+
+        const tema =
+            document.getElementById(
+                "themeToggle"
+            );
+
+
+        if (tema) {
+
+            tema.addEventListener(
+                "click",
+                alternarTemaAlpha
+            );
+
+        }
+
+
+        /* CARRINHO */
+
+        const botaoCarrinho =
+            document.getElementById(
+                "alphaCartButton"
+            );
+
+
+        if (botaoCarrinho) {
+
+            botaoCarrinho.addEventListener(
+                "click",
+                abrirCarrinhoAlpha
+            );
+
+        }
+
+
+        const fechar =
+            document.getElementById(
+                "alphaCartClose"
+            );
+
+
+        if (fechar) {
+
+            fechar.addEventListener(
+                "click",
+                fecharCarrinhoAlpha
+            );
+
+        }
+
+
+        /* FECHAR CLICANDO FORA */
+
+        const modal =
+            document.getElementById(
+                "alphaCartModal"
+            );
+
+
+        if (modal) {
+
+            modal.addEventListener(
+                "click",
+                function (event) {
+
+                    if (
+                        event.target === modal
+                    ) {
+
+                        fecharCarrinhoAlpha();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* BUSCA */
+
+        const busca =
+            document.getElementById(
+                "alphaSearchButton"
+            );
+
+
+        if (busca) {
+
+            busca.addEventListener(
+                "click",
+                executarBuscaAlpha
+            );
+
+        }
+
+
+        const inputBusca =
+            document.getElementById(
+                "alphaSearchInput"
+            );
+
+
+        if (inputBusca) {
+
+            inputBusca.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        executarBuscaAlpha();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* ENTREGA */
+
+        document
+            .querySelectorAll(
+                'input[name="alphaDeliveryMethod"]'
+            )
+            .forEach(
+                function (radio) {
+
+                    radio.addEventListener(
+                        "change",
+                        function () {
+
+                            atualizarModalidadeEntrega();
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                'input[name="alphaShippingMethod"]'
+            )
+            .forEach(
+                function (radio) {
+
+                    radio.addEventListener(
+                        "change",
+                        calcularEntregaAlpha
+                    );
+
+                }
+            );
+
+
+        /* CEP */
+
+        const cep =
+            document.getElementById(
+                "alphaAddressCep"
+            );
+
+
+        if (cep) {
+
+            cep.addEventListener(
+                "input",
+                function () {
+
+                    let valor =
+                        this.value.replace(
+                            /\D/g,
+                            ""
+                        );
+
+
+                    if (valor.length > 5) {
+
+                        valor =
+                            valor.slice(0, 5) +
+                            "-" +
+                            valor.slice(5, 8);
+
+                    }
+
+
+                    this.value = valor;
+
+                    buscarCEPAlpha();
+
+                }
+            );
+
+        }
+
+
+        /* PAGAMENTO */
+
+        document
+            .querySelectorAll(
+                'input[name="alphaPaymentMethod"]'
+            )
+            .forEach(
+                function (radio) {
+
+                    radio.addEventListener(
+                        "change",
+                        alterarPagamentoAlpha
+                    );
+
+                }
+            );
+
+
+        /* PRÓXIMAS ETAPAS */
+
+        const proximo1 =
+            document.getElementById(
+                "alphaNextStep1"
+            );
+
+
+        if (proximo1) {
+
+            proximo1.addEventListener(
+                "click",
+                function () {
+
+                    if (!alphaCarrinho.length) {
+
+                        alert(
+                            "Seu carrinho está vazio."
+                        );
+
+                        return;
+
+                    }
+
+                    irParaEtapaAlpha(2);
+
+                }
+            );
+
+        }
+
+
+        const proximo2 =
+            document.getElementById(
+                "alphaNextStep2"
+            );
+
+
+        if (proximo2) {
+
+            proximo2.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        validarEntregaAlpha()
+                    ) {
+
+                        irParaEtapaAlpha(3);
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        const proximo3 =
+            document.getElementById(
+                "alphaNextStep3"
+            );
+
+
+        if (proximo3) {
+
+            proximo3.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        validarPagamentoAlpha()
+                    ) {
+
+                        irParaEtapaAlpha(4);
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* VOLTAR */
+
+        document
+            .querySelectorAll(
+                "[data-back-step]"
+            )
+            .forEach(
+                function (botao) {
+
+                    botao.addEventListener(
+                        "click",
+                        function () {
+
+                            irParaEtapaAlpha(
+                                Number(
+                                    this.dataset.backStep
+                                )
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* COPIAR PIX */
+
+        const copiarPix =
+            document.getElementById(
+                "alphaCopyPix"
+            );
+
+
+        if (copiarPix) {
+
+            copiarPix.addEventListener(
+                "click",
+                copiarPixAlpha
+            );
+
+        }
+
+
+        /* COMPROVANTE */
+
+        const comprovante =
+            document.getElementById(
+                "alphaPaymentProof"
+            );
+
+
+        if (comprovante) {
+
+            comprovante.addEventListener(
+                "change",
+                atualizarComprovanteAlpha
+            );
+
+        }
+
+
+        /* CONFIRMAÇÃO */
+
+        const checkbox =
+            document.getElementById(
+                "alphaPaymentConfirmed"
+            );
+
+
+        const enviar =
+            document.getElementById(
+                "alphaSendOrderButton"
+            );
+
+
+        if (
+            checkbox &&
+            enviar
+        ) {
+
+            checkbox.addEventListener(
+                "change",
+                function () {
+
+                    enviar.disabled =
+                        !this.checked;
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* ========================================================
+       API GLOBAL
+       
+       Permite que o restante do ALPHA
+       continue adicionando produtos.
+    ======================================================== */
+
+    window.alphaHeader = {
+
+        abrirCarrinho:
+            abrirCarrinhoAlpha,
+
+        fecharCarrinho:
+            fecharCarrinhoAlpha,
+
+        atualizarCarrinho:
+            function () {
+
+                carregarCarrinho();
+
+                atualizarContadorCarrinho();
+
+                renderizarCarrinho();
+
+            },
+
+        obterCarrinho:
+            function () {
+
+                carregarCarrinho();
+
+                return alphaCarrinho;
+
+            },
+
+        salvarCarrinho:
+            salvarCarrinho,
+
+        formatarPreco:
+            formatarPreco
+
+    };
+
+
+    /* ========================================================
+       INICIAR
+    ======================================================== */
+
+    inicializarAlphaHeader();
+
+
+})();
+
+</script>

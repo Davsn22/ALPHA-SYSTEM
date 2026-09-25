@@ -783,6 +783,161 @@ let checkout = {
    ABRIR CARRINHO
 ============================================================ */
 
+function criarModalCarrinho() {
+
+    // Evita criar o carrinho duas vezes
+    if (document.getElementById("cartModal")) {
+        return;
+    }
+
+    const modal = document.createElement("div");
+
+    modal.id = "cartModal";
+    modal.className = "modal";
+
+    modal.innerHTML = `
+
+        <div class="modal-content cart-modal">
+
+            <button
+                class="close"
+                onclick="fecharCarrinho()"
+            >
+                ×
+            </button>
+
+
+            <div id="cartStep">
+
+                <div class="checkout-title">
+
+                    <span>🛒</span>
+
+                    <div>
+
+                        <h2>
+                            Seu carrinho
+                        </h2>
+
+                        <p>
+                            Confira seu pedido antes de continuar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="cartItems">
+                    Carrinho vazio.
+                </div>
+
+
+                <div class="cart-total">
+
+                    <span>
+                        Total do pedido
+                    </span>
+
+                    <strong id="cartTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(modal);
+
+}
+
+function renderizarCarrinho() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    if (!container) return;
+
+
+    if (!carrinho.length) {
+
+        container.innerHTML =
+            "<p>Seu carrinho está vazio.</p>";
+
+        const total =
+            document.getElementById("cartTotal");
+
+        if (total) {
+            total.textContent = "R$ 0,00";
+        }
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    container.innerHTML =
+        carrinho
+            .map(item => {
+
+                const subtotal =
+                    Number(item.preco) *
+                    Number(item.quantidade);
+
+
+                total += subtotal;
+
+
+                return `
+
+                    <div
+                        style="
+                            padding:15px 0;
+                            border-bottom:1px solid #eee;
+                        "
+                    >
+
+                        <strong>
+                            ${escapeHTML(item.nome)}
+                        </strong>
+
+                        <div>
+                            ${item.quantidade}
+                            ×
+                            ${formatarPreco(item.preco)}
+                        </div>
+
+                        <strong>
+                            ${formatarPreco(subtotal)}
+                        </strong>
+
+                    </div>
+
+                `;
+
+            })
+            .join("");
+
+
+    const totalElemento =
+        document.getElementById("cartTotal");
+
+    if (totalElemento) {
+
+        totalElemento.textContent =
+            formatarPreco(total);
+
+    }
+
+}
+
 function abrirCarrinho() {
 
     renderizarCarrinho();
