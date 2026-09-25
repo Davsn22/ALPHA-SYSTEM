@@ -713,154 +713,175 @@
                     // 3️⃣ MONITORA PROGRESSO
                     // ===============================
 
-                    monitorarProgresso(
-                        idImpressao,
-                        file.name,
-                        impressoraSelecionada
-                    );
+                    function monitorarProgresso(id, nomeArquivo, impressora) {
 
-                } catch (err) {
+                        // Cria UMA única linha para esta impressão
+                        atualizarTabelaHistorico({
+                            id: id,
+                            time: new Date().toLocaleString('pt-BR'),
+                            file: nomeArquivo,
+                            printer: impressora,
+                            copies: "0/...",
+                            pages: "...",
+                            status: "Enviado"
+                        });
 
-                    console.error("Erro ao enviar impressão:", err);
+                        const interval = setInterval(async () => {
 
-                    showMessage(
-                        'error',
-                        `Erro ao processar "${file.name}": ${err.message}`
-                    );
+                            try {
 
-                    continue;
-                }
-            }
+                                const response = await fetch(
+                                    `${GAS_URL}?action=obterProgresso&id=${encodeURIComponent(id)}`
+                                );
 
-            showMessage(
-                'success',
-                'Impressão enviada com controle ativo!'
-            );
-        }
+                                if (!response.ok) {
+                                    console.error(
+                                        "Erro HTTP ao consultar progresso:",
+                                        response.status
+                                    );
+                                    return;
+                                }
 
-        function monitorarProgresso(id, nomeArquivo, impressora) {
+                                const data = await response.json();
 
-            // Mostra imediatamente no histórico
-            atualizarTabelaHistorico({
-                time: new Date().toLocaleString('pt-BR'),
-                file: nomeArquivo,
-                printer: impressora,
-                copies: "0/...",
-                pages: "...",
-                status: "Enviado"
-            });
+                                console.log("Progresso recebido:", data);
 
-            const interval = setInterval(async () => {
+                                if (!data.success || !data.id) {
+                                    return;
+                                }
 
-                try {
+                                // ATUALIZA a linha existente
+                                atualizarTabelaHistorico({
+                                    id: id,
+                                    time: new Date().toLocaleString('pt-BR'),
+                                    file: nomeArquivo,
+                                    printer: impressora,
+                                    copies: `${data.impressas || 0}/${data.total || 0}`,
+                                    pages: data.folhas || 0,
+                                    status: data.status || "Imprimindo"
+                                });
 
-                    const response = await fetch(
-                        `${GAS_URL}?action=obterProgresso&id=${encodeURIComponent(id)}`
-                    );
+                                // Finaliza monitoramento
+                                if (
+                                    data.status === "Concluído" ||
+                                    data.status === "Erro" ||
+                                    data.status === "Cancelado"
+                                ) {
+                                    clearInterval(interval);
+                                }
 
-                    if (!response.ok) {
-                        console.error(
-                            "Erro HTTP ao consultar progresso:",
-                            response.status
+                            } catch (err) {
+
+                                console.error(
+                                    "Erro ao consultar progresso da impressão:",
+                                    err
+                                );
+
+                            }
+
+                        }, 3000);
+                    }
+
+
+                    // ===============================
+                    // ATUALIZA HISTÓRICO
+                    // ===============================
+
+                    function atualizarTabelaHistorico(item) {
+
+                        const tbody = document.getElementById('historyBody');
+
+                        // Remove mensagem de tabela vazia
+                        const mensagemVazia = tbody.querySelector('td[colspan="7"]');
+
+                        if (mensagemVazia) {
+                            tbody.innerHTML = '';
+                        }
+
+                        // Procura se essa impressão já existe
+                        let row = tbody.querySelector(
+                            `tr[data-impressao-id="${item.id}"]`
                         );
-                        return;
+
+                        const corStatus =
+                            item.status === "Concluído" ? "green" :
+                                item.status === "Imprimindo" ? "orange" :
+                                    item.status === "Enviado" ? "blue" :
+                                        item.status === "Erro" ? "red" :
+                                            item.status === "Cancelado" ? "red" :
+                                                "gray";
+
+                        // Se não existe, cria
+                        if (!row) {
+
+                            row = document.createElement('tr');
+
+                            row.dataset.impressaoId = item.id;
+
+                            row.innerHTML = `
+            <td class="historico-time"></td>
+            <td class="historico-file"></td>
+            <td class="historico-printer"></td>
+            <td class="historico-copies"></td>
+            <td class="historico-pages"></td>
+            <td>-</td>
+            <td class="historico-status"></td>
+        `;
+
+                            // Nova impressão entra no topo
+                            tbody.prepend(row);
+                        }
+
+                        // Atualiza os dados da linha
+                        row.querySelector('.historico-time').textContent =
+                            item.time;
+
+                        row.querySelector('.historico-file').textContent =
+                            item.file;
+
+                        row.querySelector('.historico-printer').textContent =
+                            item.printer;
+
+                        row.querySelector('.historico-copies').textContent =
+                            item.copies;
+
+                        row.querySelector('.historico-pages').textContent =
+                            item.pages;
+
+                        const statusElement =
+                            row.querySelector('.historico-status');
+
+                        statusElement.textContent =
+                            item.status;
+
+                        statusElement.style.color =
+                            corStatus;
+
+                        statusElement.style.fontWeight =
+                            'bold';
+                    }   
+
+                    async function enviarParaImpressao() {
+
+                        const response = await fetch("/printers-status");
+                        const disponiveis = await response.json();
+
+                        if (disponiveis.length === 0) {
+                            alert("Nenhuma impressora disponível no momento.");
+                            return;
+                        }
+
+                        const confirmar = confirm(
+                            `Impressoras disponíveis:\n${disponiveis.join("\n")}\n\nDeseja iniciar impressão?`
+                        );
+
+                        if (!confirmar) return;
+
+                        // chama backend
                     }
 
-                    const data = await response.json();
-
-                    console.log("Progresso recebido:", data);
-
-                    if (!data.success || !data.id) {
-                        return;
-                    }
-
-                    atualizarTabelaHistorico({
-                        time: new Date().toLocaleString('pt-BR'),
-                        file: nomeArquivo,
-                        printer: impressora,
-                        copies: `${data.impressas || 0}/${data.total || 0}`,
-                        pages: data.folhas || 0,
-                        status: data.status || "Imprimindo"
-                    });
-
-                    if (
-                        data.status === "Concluído" ||
-                        data.status === "Erro" ||
-                        data.status === "Cancelado"
-                    ) {
-                        clearInterval(interval);
-                    }
-
-                } catch (err) {
-
-                    console.error(
-                        "Erro ao consultar progresso da impressão:",
-                        err
-                    );
-
-                }
-
-            }, 3000);
-        }
-
-        function atualizarTabelaHistorico(item) {
-
-            const tbody = document.getElementById('historyBody');
-
-            // Remove a mensagem "Nenhuma impressão realizada"
-            const mensagemVazia = tbody.querySelector('td[colspan="7"]');
-
-            if (mensagemVazia) {
-                tbody.innerHTML = '';
-            }
-
-            const corStatus =
-                item.status === "Concluído" ? "green" :
-                    item.status === "Imprimindo" ? "orange" :
-                        item.status === "Enviado" ? "blue" :
-                            item.status === "Erro" ? "red" :
-                                "gray";
-
-            const row = document.createElement('tr');
-
-            row.innerHTML = `
-        <td>${item.time}</td>
-        <td>${item.file}</td>
-        <td>${item.printer}</td>
-        <td>${item.copies}</td>
-        <td>${item.pages}</td>
-        <td>-</td>
-        <td>
-            <span style="color:${corStatus}; font-weight:bold;">
-                ${item.status}
-            </span>
-        </td>
-    `;
-
-            tbody.prepend(row);
-        }
-
-        async function enviarParaImpressao() {
-
-            const response = await fetch("/printers-status");
-            const disponiveis = await response.json();
-
-            if (disponiveis.length === 0) {
-                alert("Nenhuma impressora disponível no momento.");
-                return;
-            }
-
-            const confirmar = confirm(
-                `Impressoras disponíveis:\n${disponiveis.join("\n")}\n\nDeseja iniciar impressão?`
-            );
-
-            if (!confirmar) return;
-
-            // chama backend
-        }
-
-        renderPrinters();
-        setInterval(renderPrinters, 20000);
+                    renderPrinters();
+                    setInterval(renderPrinters, 20000);
 
     </script>
 </body>
