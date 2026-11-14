@@ -454,16 +454,22 @@
             const optgroup = document.createElement("optgroup");
             optgroup.label = cat;
 
+
             categorias[cat].forEach(mat => {
               const opt = document.createElement("option");
+
               opt.value = mat.id;
               opt.dataset.nome = mat.nome;
               opt.textContent = mat.nome;
               opt.dataset.valor = mat.valorFinal;
               opt.dataset.valorTerceiro = mat.valorTerceiro;
 
+              // NOVO: armazena a medida do material
+              opt.dataset.tam = mat.TAM || "";
+
               optgroup.appendChild(opt);
             });
+
 
             select.appendChild(optgroup);
           });
@@ -950,6 +956,7 @@
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
     <script>
 
       let layoutImg = null;
@@ -1079,67 +1086,67 @@
           await gerarPagina2(pdf);
         }
 
-              function rotacionarImagem(imgOriginal) {
+        function rotacionarImagem(imgOriginal) {
 
-        return new Promise((resolve) => {
+          return new Promise((resolve) => {
 
-          const canvas = document.createElement("canvas");
-          const ctx = canvas.getContext("2d");
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
 
-          canvas.width = imgOriginal.height;
-          canvas.height = imgOriginal.width;
+            canvas.width = imgOriginal.height;
+            canvas.height = imgOriginal.width;
 
-          ctx.translate(canvas.width, 0);
-          ctx.rotate(Math.PI / 2);
+            ctx.translate(canvas.width, 0);
+            ctx.rotate(Math.PI / 2);
 
-          ctx.drawImage(imgOriginal, 0, 0);
+            ctx.drawImage(imgOriginal, 0, 0);
 
-          const novaImg = new Image();
+            const novaImg = new Image();
 
-          novaImg.onload = () => resolve(novaImg);
+            novaImg.onload = () => resolve(novaImg);
 
-          novaImg.src = canvas.toDataURL("image/png");
+            novaImg.src = canvas.toDataURL("image/png");
 
-        });
+          });
 
-      }
-      async function desenharImagem02(pdf) {
-
-        const areaX = 10;
-        const areaY = 15;
-        const areaW = 100;
-        const areaH = 220;
-
-        let img = layoutImg;
-
-        // gira em canvas nos dois casos se for horizontal ou se for quadrado
-        if (img.width >= img.height) {
-          img = await rotacionarImagem(img);
         }
+        async function desenharImagem02(pdf) {
 
-        const imgW = img.width;
-        const imgH = img.height;
+          const areaX = 10;
+          const areaY = 15;
+          const areaW = 100;
+          const areaH = 220;
 
-        const scale = Math.min(
-          areaW / imgW,
-          areaH / imgH
-        );
+          let img = layoutImg;
 
-        const drawW = imgW * scale;
-        const drawH = imgH * scale;
+          // gira em canvas nos dois casos se for horizontal ou se for quadrado
+          if (img.width >= img.height) {
+            img = await rotacionarImagem(img);
+          }
 
-        const x = areaX + (areaW - drawW) / 2;
-        const y = areaY + (areaH - drawH) / 2;
+          const imgW = img.width;
+          const imgH = img.height;
 
-        pdf.addImage(
-          img,
-          "PNG",
-          x,
-          y,
-          drawW,
-          drawH
-        );
-      }
+          const scale = Math.min(
+            areaW / imgW,
+            areaH / imgH
+          );
+
+          const drawW = imgW * scale;
+          const drawH = imgH * scale;
+
+          const x = areaX + (areaW - drawW) / 2;
+          const y = areaY + (areaH - drawH) / 2;
+
+          pdf.addImage(
+            img,
+            "PNG",
+            x,
+            y,
+            drawW,
+            drawH
+          );
+        }
 
         /* ======================
            FUNÇÃO INTERNA — PÁGINA 2
@@ -1188,15 +1195,48 @@
           await desenharImagem02(pdf);
 
           console.time("pdf.output");
+
           const blob = pdf.output("blob");
-          enviarParaImpressao(blob);
 
-
-          console.timeEnd("pdf.output");
+          // Salva o PDF original com as duas páginas
           pdf.save(`ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}.pdf`);
 
+          // Cria um PDF para impressão: página 1, página 1, página 2
+          const { jsPDF } = window.jspdf;
+          const pdfImpressao = new jsPDF({
+            compress: true
+          });
+
+          const paginas = pdf.internal.pages;
+
+          // Copia a página 1
+          pdfImpressao.addPage();
+          pdfImpressao.deletePage(1);
+
+          // Importante: para duplicar páginas com fidelidade,
+          // use a biblioteca pdf-lib para copiar as páginas.
+
+          await duplicarPagina1ParaImpressao(blob);
 
         }
+
+        async function duplicarPagina1ParaImpressao(pdfBlob) {
+          const bytes = await pdfBlob.arrayBuffer();
+          const original = await PDFLib.PDFDocument.load(bytes);
+          const novoPDF = await PDFLib.PDFDocument.create();
+
+          const paginas = await novoPDF.copyPages(original, [0, 0, 1]);
+
+          paginas.forEach(pagina => novoPDF.addPage(pagina));
+
+          const pdfFinal = await novoPDF.save();
+          const blobFinal = new Blob([pdfFinal], {
+            type: "application/pdf"
+          });
+
+          await enviarParaImpressao(blobFinal);
+        }
+
 
 
         async function enviarParaImpressao(pdfBlob) {

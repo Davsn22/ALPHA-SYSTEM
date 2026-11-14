@@ -155,9 +155,6 @@
             opacity: .7;
         }
 
-        #cameraInput {
-            display: none;
-        }
 
         .loading {
             text-align: center;
@@ -300,8 +297,6 @@
 
             </div>
 
-            <!-- CAMERA -->
-            <input type="file" id="cameraInput" accept="image/*" capture="environment">
 
             <!-- BOTÃO -->
             <button class="btn" id="btnPedido">
@@ -458,52 +453,23 @@
 
         document
             .getElementById("btnPedido")
-            .addEventListener("click", () => {
+            .addEventListener("click", async () => {
 
-                document
-                    .getElementById("cameraInput")
-                    .click();
-
-            });
-
-        // ==========================
-        // FOTO
-        // ==========================
-
-        document
-            .getElementById("cameraInput")
-            .addEventListener("change", async (e) => {
-
-                const file = e.target.files[0];
-
-                if (!file) return;
+                const btn = document.getElementById("btnPedido");
 
                 try {
-
-                    const btn =
-                        document.getElementById("btnPedido");
-
                     btn.disabled = true;
+                    btn.innerText = "FINALIZANDO...";
 
-                    btn.innerText =
-                        "FINALIZANDO...";
-
-                    // ==========================
-                    // ATUALIZA STATUS
-                    // ==========================
-
+                    // ATUALIZA STATUS DA OS
                     await fetch(
                         `${SCRIPT_URL}?action=updateStatus&os=${os}&status=CONCLUIDO`
                     );
 
-                    // ==========================
-                    // WHATSAPP
-                    // ==========================
-
-                    const materiais =
-                        String(dadosOS.materiais)
-                            .split(/\n+/)
-                            .filter(Boolean);
+                    // MONTA MENSAGEM DO WHATSAPP
+                    const materiais = String(dadosOS.materiais)
+                        .split(/\n+/)
+                        .filter(Boolean);
 
                     const mensagem = `
 📦 PEDIDO PRONTO
@@ -523,34 +489,28 @@ ${materiais.map(m => `• ${m}`).join("\n")}
                     const webUrl =
                         `https://api.whatsapp.com/send?phone=${NUMERO_WHATS}&text=${texto}`;
 
+                    // ABRE O WHATSAPP SEM TIRAR FOTO
                     window.location.href = appUrl;
 
                     setTimeout(() => {
                         window.location.href = webUrl;
-                    }, 1500);   
-                    // ==========================
-                    // UI
-                    // ==========================
+                    }, 1500);
 
-                    document.getElementById("statusOS")
-                        .innerText = "CONCLUIDO";
-
-                    document.getElementById("statusTexto")
-                        .innerText = "CONCLUIDO";
+                    // ATUALIZA A TELA
+                    document.getElementById("statusOS").innerText = "CONCLUIDO";
+                    document.getElementById("statusTexto").innerText = "CONCLUIDO";
 
                     showToast("Pedido concluído");
 
-                    btn.innerText =
-                        "✅ PEDIDO FINALIZADO";
+                    btn.innerText = "✅ PEDIDO FINALIZADO";
 
                 } catch (err) {
-
                     showToast("Erro ao finalizar");
-
                     console.log(err);
 
+                    btn.disabled = false;
+                    btn.innerText = "📦 PEDIDO PRONTO";
                 }
-
             });
 
     </script>

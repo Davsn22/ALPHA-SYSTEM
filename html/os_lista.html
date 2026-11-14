@@ -102,41 +102,127 @@
       transition: background 0.3s;
     }
 
+
+
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 15px;
     }
 
     .os-card {
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      min-width: 0;
       background: #fff;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
       overflow: hidden;
-      transition: .2s;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .os-card:hover {
       transform: translateY(-3px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
     }
 
-    .os-card img {
+    .os-card-image {
+      position: relative;
+      flex: 0 0 145px;
+      width: 145px;
+      min-height: 190px;
+      background: #e9ecef;
+      overflow: hidden;
+    }
+
+    .os-card-image img {
+      display: block;
       width: 100%;
-      height: 200px;
+      height: 100%;
+      min-height: 190px;
       object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .os-card-image img:hover {
+      transform: scale(1.04);
+    }
+
+    .os-numero {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      padding: 6px 10px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .os-body {
-      padding: 15px;
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
     }
 
     .os-body h3 {
-      margin-bottom: 10px;
+      margin: 0 0 5px;
+      font-size: 16px;
+      color: #2c3e50;
     }
 
     .os-body p {
-      margin: 5px 0;
+      margin: 3px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
+
+    .os-body .status {
+      margin-top: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .os-card-image {
+        flex-basis: 115px;
+        width: 115px;
+        min-height: 175px;
+      }
+
+      .os-card-image img {
+        min-height: 175px;
+      }
+
+      .os-body {
+        padding: 10px;
+      }
+
+      .os-body h3 {
+        font-size: 14px;
+      }
+
+      .os-body p {
+        font-size: 12px;
+      }
+    }
+
+
 
     .cards {
       display: grid;
@@ -169,6 +255,38 @@
 
     th:hover {
       background: #1f2d3d;
+    }
+
+
+    /* Cabeçalho do card: cliente e data */
+    .os-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .os-card-header h3 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .os-card-data {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #64748b;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Valor total da OS */
+    .os-card-valor {
+      margin-top: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #15803d;
     }
   </style>
 </head>
@@ -388,74 +506,79 @@
         document.getElementById("viewCards").style.display = "block";
       }
 
+
       function renderCards(lista) {
-
         const container = document.getElementById("cardsContainer");
-
         container.innerHTML = "";
 
         lista.forEach(item => {
+          const img = item["Imagem/Arquivo"]
+            ? converterLinkDrive(item["Imagem/Arquivo"])
+            : "";
 
-          let img = "";
-
-          if (item["Imagem/Arquivo"]) {
-            img = converterLinkDrive(item["Imagem/Arquivo"]);
-          }
-          const statusClass = (item.status || "PENDENTE").replace(/\s/g, "");
-
+          const status = (item.status || "PENDENTE").toUpperCase();
+          const statusClass = status.replace(/\s/g, "");
+          const numeroOS = item.OS ?? "-";
+          const dataOS = item.Date
+            ? new Date(item.Date).toLocaleDateString("pt-BR")
+            : "-";
 
           container.innerHTML += `
+      <div class="os-card">
 
-        <div class="os-card">
+        <div class="os-card-image">
+          ${img ? `
+            <img
+              src="${img}"
+              alt="Imagem da OS ${numeroOS}"
+              onclick="verImagem('${img}')"
+              onerror="this.style.display='none'"
+            >
+          ` : ""}
 
-            ${img ? `<img src="${img}" onclick="verImagem('${img}')">` : ""}
+          <div class="os-numero">
+            OS ${numeroOS}
+          </div>
+        </div>
 
-            <div class="os-body">
+        
+<div class="os-body">
 
-                <h3>OS ${item.OS}</h3>
+  <div class="os-card-header">
+    <h3>${item.Cliente || "Sem cliente"}</h3>
+    <span class="os-card-data">${dataOS}</span>
+  </div>
 
-                <p><b>Cliente:</b> ${item.Cliente}</p>
+  <p><b>Responsável:</b> ${item.Name || "-"}</p>
 
-                <p><b>Responsável:</b> ${item.Name}</p>
+  <p><b>Material:</b> ${item.Material || "-"}</p>
 
-                <p><b>Material:</b> ${item.Material}</p>
+  <div class="os-card-valor">
+    ${Number(item["R$"] ?? 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+          })}
+  </div>
 
-                <p><b>Data:</b> ${new Date(item.Date).toLocaleDateString("pt-BR")}</p>
-
-                <select
-    onchange="mudarStatus(${item.OS}, this.value); atualizarCorSelect(this)"
+  <select
+    onchange="mudarStatus(${JSON.stringify(numeroOS)}, this.value); atualizarCorSelect(this)"
     class="status ${statusClass}"
-    style="padding:5px;border-radius:5px;width:100%;">
+    style="padding:7px;border-radius:5px;width:100%;"
+  >
+    <option value="PENDENTE" ${status === "PENDENTE" ? "selected" : ""}>PENDENTE</option>
+    <option value="EM PROGRESSO" ${status === "EM PROGRESSO" ? "selected" : ""}>EM PROGRESSO</option>
+    <option value="CONCLUIDO" ${status === "CONCLUIDO" ? "selected" : ""}>CONCLUIDO</option>
+    <option value="ENTREGUE" ${status === "ENTREGUE" ? "selected" : ""}>ENTREGUE</option>
+    <option value="CANCELADO" ${status === "CANCELADO" ? "selected" : ""}>CANCELADO</option>
+  </select>
 
-    <option value="PENDENTE" ${item.status === "PENDENTE" ? "selected" : ""}>
-        PENDENTE
-    </option>
-
-    <option value="EM PROGRESSO" ${item.status === "EM PROGRESSO" ? "selected" : ""}>
-        EM PROGRESSO
-    </option>
-
-    <option value="CONCLUIDO" ${item.status === "CONCLUIDO" ? "selected" : ""}>
-        CONCLUIDO
-    </option>
-
-    <option value="ENTREGUE" ${item.status === "ENTREGUE" ? "selected" : ""}>
-        ENTREGUE
-    </option>
-
-    <option value="CANCELADO" ${item.status === "CANCELADO" ? "selected" : ""}>
-        CANCELADO
-    </option>
-
-</select>
-
-            </div>
+</div>
 
         </div>
 
-        `;
+      </div>
+    `;
         });
-
       }
 
 
@@ -560,25 +683,29 @@
         }
       }
 
+
       async function mudarStatus(os, status) {
         try {
-          const url = `https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=updateStatus&os=${os}&status=${encodeURIComponent(status)}`;
+          const url = API_URL
+            .replace("?action=getListOS", "")
+            .replace("&action=getListOS", "")
+            + `?action=updateStatus&os=${encodeURIComponent(os)}&status=${encodeURIComponent(status)}`;
 
           const res = await fetch(url);
           const json = await res.json();
 
+          console.log("Resposta da atualização:", json);
+
           if (!json.success) {
-            alert("Erro ao atualizar");
+            alert(json.message || json.msg || "Erro ao atualizar status.");
             return;
           }
 
-          // 🔥 atualização visual sem recarregar
-          console.log(`OS ${os} → ${status}`);
-          carregarOS();
+          await carregarOS();
 
         } catch (e) {
-          console.error(e);
-          alert("Erro na requisição");
+          console.error("Erro ao atualizar status:", e);
+          alert("Erro ao atualizar o status. Verifique o console.");
         }
       }
 
