@@ -44,7 +44,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 15px;
       margin-bottom: 15px;
     }
@@ -283,11 +283,10 @@
         margin-bottom: 20px;
       }
 
+      
+
       /* 🔹 ROW vira coluna */
-      .row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
+      
 
       .row-3 {
         flex-direction: column;
@@ -300,11 +299,16 @@
         height: 48px;
       }
 
-      /* 🔹 Inputs maiores no mobile */
-      .row input,
-      select.material {
-        font-size: 16px;
-        padding: 12px;
+      .row3 .row {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        align-items: center;
+      }
+
+      .row3 .row input {
+        flex: 1;
+        min-width: 0;
       }
 
       /* 🔹 Tabela vira scroll horizontal */
@@ -355,6 +359,25 @@
       #totalOS {
         width: 100%;
         font-size: 16px;
+      }
+
+      .row3 {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .row3 .row {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        align-items: center;
+      }
+
+      .row3 .row input {
+        flex: 1;
+        min-width: 0;
       }
     }
   </style>
@@ -535,17 +558,21 @@
       <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
     </a>
     <h2>Gerar Ordem de Serviço</h2>
-    <div class="row">
-      <div id="osDisplay" style="font-size:18px;font-weight:bold;">
-        OS #
+    <div class="row3">
+      <div class="row">
+        <div id="osDisplay" style="font-size:18px;font-weight:bold;">
+          OS #
+        </div>
+        <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
       </div>
-      <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
+      <div class="row">
+        <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
+        <datalist id="listaClientes"></datalist>
+        <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
+        <input type="datetime-local" id="prazo" placeholder="Prazo" required >
+      </div>
     </div>
-    <div class="row">
-      <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
-      <datalist id="listaClientes"></datalist>
-      <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
-    </div>
+
     <table>
       <thead>
         <tr>
@@ -718,6 +745,22 @@
         }
       }
 
+      function FormatarDataHora(input) {
+        let valor = input.value.replace(/\D/g, "");
+
+        if (valor.length > 8) {
+          valor = valor.substring(0, 8);
+        }
+
+        if (valor.length >= 5) {
+          valor = valor.replace(/^(\d{2})(\d{2})(\d{0,4})/, "$1/$2/$3");
+        } else if (valor.length >= 3) {
+          valor = valor.replace(/^(\d{2})(\d{0,2})/, "$1/$2");
+        }
+
+        input.value = valor;
+      }
+
       // Formata o telefone com máscara brasileira.
       function formatarContato(input) {
         // remove tudo que não for número
@@ -754,9 +797,10 @@
         loadAnimation();
         const client = document.getElementById("client").value.trim();
         const contact = document.getElementById("contact").value.trim();
+        const prazo = document.getElementById("prazo");
 
-        if (!client || !contact) {
-          alert("Cliente e contato são obrigatórios.");
+        if (!client || !contact || !prazo.value.trim()) {
+          alert("Cliente, contato e Prazo são obrigatórios.");
           return; // ❌ não salva e não gera PDF
         }
 
@@ -1055,6 +1099,7 @@
         pdf.setFontSize(14)
         pdf.text(String(numeroOS), 23, 75)
         pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75)
+        pdf.text(String(prazo.value), 140, 75);
 
         pdf.setFontSize(10)
         pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289)
@@ -1188,6 +1233,8 @@
           pdf.text(nomeCliente, 166, 55, { angle: 270 });
           pdf.text(contatoCliente, 155, 42, { angle: 270 });
           pdf.text(String(numeroOS), 188, 24, { angle: 270 });
+          pdf.text(String(prazo.value), 150, 75);
+          
           pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
           console.log(layoutImg.width);
           console.log(layoutImg.height);
@@ -1196,44 +1243,57 @@
 
           console.time("pdf.output");
 
-          const blob = pdf.output("blob");
+          const blobA4 = pdf.output("blob");
 
-          // Salva o PDF original com as duas páginas
-          pdf.save(`ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}.pdf`);
+          // Converte as duas páginas para A5 retrato, mantendo o layout proporcional.
+          const bytesA4 = await blobA4.arrayBuffer();
+          const originalA4 = await PDFLib.PDFDocument.load(bytesA4);
+          const documentoA5 = await PDFLib.PDFDocument.create();
+          const paginasA4 = await documentoA5.embedPages(originalA4.getPages());
+          const larguraA5 = 148 * 72 / 25.4;
+          const alturaA5 = 210 * 72 / 25.4;
 
-          // Cria um PDF para impressão: página 1, página 1, página 2
-          const { jsPDF } = window.jspdf;
-          const pdfImpressao = new jsPDF({
-            compress: true
+          paginasA4.forEach(paginaOriginal => {
+            const paginaA5 = documentoA5.addPage([larguraA5, alturaA5]);
+            const escala = Math.min(
+              larguraA5 / paginaOriginal.width,
+              alturaA5 / paginaOriginal.height
+            );
+            const largura = paginaOriginal.width * escala;
+            const altura = paginaOriginal.height * escala;
+            paginaA5.drawPage(paginaOriginal, {
+              x: (larguraA5 - largura) / 2,
+              y: (alturaA5 - altura) / 2,
+              width: largura,
+              height: altura
+            });
           });
 
-          const paginas = pdf.internal.pages;
+          const bytesA5 = await documentoA5.save();
+          const blobA5 = new Blob([bytesA5], { type: "application/pdf" });
 
-          // Copia a página 1
-          pdfImpressao.addPage();
-          pdfImpressao.deletePage(1);
+          // Salva a ordem de serviço com duas páginas A5.
+          const link = document.createElement("a");
+          const urlA5 = URL.createObjectURL(blobA5);
+          link.href = urlA5;
+          link.download = `ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}_A5.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(urlA5), 60000);
 
-          // Importante: para duplicar páginas com fidelidade,
-          // use a biblioteca pdf-lib para copiar as páginas.
-
-          await duplicarPagina1ParaImpressao(blob);
-
+          // Imprime as três páginas A5: OS, OS, layout.
+          await duplicarPagina1ParaImpressao(blobA5);
         }
 
         async function duplicarPagina1ParaImpressao(pdfBlob) {
           const bytes = await pdfBlob.arrayBuffer();
           const original = await PDFLib.PDFDocument.load(bytes);
           const novoPDF = await PDFLib.PDFDocument.create();
-
           const paginas = await novoPDF.copyPages(original, [0, 0, 1]);
-
           paginas.forEach(pagina => novoPDF.addPage(pagina));
-
           const pdfFinal = await novoPDF.save();
-          const blobFinal = new Blob([pdfFinal], {
-            type: "application/pdf"
-          });
-
+          const blobFinal = new Blob([pdfFinal], { type: "application/pdf" });
           await enviarParaImpressao(blobFinal);
         }
 
