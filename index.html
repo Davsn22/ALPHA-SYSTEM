@@ -1,321 +1,650 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard · Alpha</title>
-<style>
-/* ===== ALPHA · DESIGN SYSTEM ===== */
-:root{
-  --brand:#b3201f;--brand-ink:#fff;--brand-soft:#fbeaea;
-  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
-  --ok:#1f8a5b;--warn:#b86e00;--bad:#c0262d;
-  --r:12px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05);
-  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
-:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard · Alpha</title>
+  <style>
+    /* ===== ALPHA · DESIGN SYSTEM ===== */
+    :root {
+      --brand: #b3201f;
+      --brand-ink: #fff;
+      --brand-soft: #fbeaea;
+      --ink: #16181d;
+      --muted: #6b6f78;
+      --bg: #f5f3ef;
+      --card: #fff;
+      --line: #e7e2db;
+      --side: #16181d;
+      --side-ink: #c9ccd3;
+      --ok: #1f8a5b;
+      --warn: #b86e00;
+      --bad: #c0262d;
+      --r: 12px;
+      --sh: 0 1px 2px rgba(20, 20, 30, .06), 0 4px 16px rgba(20, 20, 30, .05);
+      --f: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
 
-.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:50;transition:transform .2s}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;letter-spacing:.04em}
-.brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-style:normal}
-.grp{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin:16px 10px 6px}
-.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--side-ink)}
-.nav a:hover{background:#ffffff12;color:#fff}
-.nav a.on{background:var(--brand);color:#fff}
-.top{position:sticky;top:0;z-index:40;margin-left:240px;display:flex;align-items:center;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top h1{font-size:18px;font-weight:700;margin-right:auto}
-.main{margin-left:240px;padding:24px 28px 48px}
-.burger{display:none}
-@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.top,.main{margin-left:0;padding-left:16px;padding-right:16px}.burger{display:inline-flex}}
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --ink: #eef0f4;
+        --muted: #9aa0ab;
+        --bg: #101216;
+        --card: #181b21;
+        --line: #272b33;
+        --side: #0b0c0f;
+        --brand-soft: #2a1514;
+        --sh: 0 1px 2px #0006
+      }
+    }
 
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
-.btn:hover{border-color:var(--muted)}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.pri:hover{filter:brightness(1.1)}
-.btn.sm{padding:4px 9px;font-size:12px}
-.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:12px}
-.row{display:flex;align-items:center;gap:10px}
-.muted{color:var(--muted)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:95;box-shadow:var(--sh)}
+    :root[data-theme=dark] {
+      --ink: #eef0f4;
+      --muted: #9aa0ab;
+      --bg: #101216;
+      --card: #181b21;
+      --line: #272b33;
+      --side: #0b0c0f;
+      --brand-soft: #2a1514;
+      --sh: 0 1px 2px #0006
+    }
 
-/* ===== Específico: Dashboard ===== */
-.qa{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;font-weight:600;color:var(--muted)}
-.seg button.on{background:var(--brand);color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
-.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-.kpi span{color:var(--muted);font-size:12px}
-.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}
-.charts{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
-.cv{position:relative;height:260px}
-.cv.tall{height:300px}
-@media(max-width:1100px){.c4{grid-column:span 6}}
-@media(max-width:700px){.c4,.c6{grid-column:span 12}}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: var(--f);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    .side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 240px;
+      background: var(--side);
+      color: var(--side-ink);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      overflow-y: auto;
+      z-index: 50;
+      transition: transform .2s
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .04em
+    }
+
+    .brand i {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      font-style: normal
+    }
+
+    .grp {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      opacity: .55;
+      margin: 16px 10px 6px
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--side-ink)
+    }
+
+    .nav a:hover {
+      background: #ffffff12;
+      color: #fff
+    }
+
+    .nav a.on {
+      background: var(--brand);
+      color: #fff
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin-left: 240px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 28px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .top h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: auto
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 24px 28px 48px
+    }
+
+    .burger {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .side {
+        transform: translateX(-100%)
+      }
+
+      .side.open {
+        transform: none
+      }
+
+      .top,
+      .main {
+        margin-left: 0;
+        padding-left: 16px;
+        padding-right: 16px
+      }
+
+      .burger {
+        display: inline-flex
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .btn:hover {
+      border-color: var(--muted)
+    }
+
+    .btn.pri {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink)
+    }
+
+    .btn.pri:hover {
+      filter: brightness(1.1)
+    }
+
+    .btn.sm {
+      padding: 4px 9px;
+      font-size: 12px
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 1px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--sh);
+      padding: 18px
+    }
+
+    .card h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      z-index: 95;
+      box-shadow: var(--sh)
+    }
+
+    /* ===== Específico: Dashboard ===== */
+    .qa {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--card)
+    }
+
+    .seg button {
+      border: 0;
+      background: none;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .seg button.on {
+      background: var(--brand);
+      color: #fff
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .kpi.bad b {
+      color: var(--bad)
+    }
+
+    .kpi.ok b {
+      color: var(--ok)
+    }
+
+    .kpi.warn b {
+      color: var(--warn)
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px
+    }
+
+    .c4 {
+      grid-column: span 4
+    }
+
+    .c6 {
+      grid-column: span 6
+    }
+
+    .c12 {
+      grid-column: span 12
+    }
+
+    .cv {
+      position: relative;
+      height: 260px
+    }
+
+    .cv.tall {
+      height: 300px
+    }
+
+    @media(max-width:1100px) {
+      .c4 {
+        grid-column: span 6
+      }
+    }
+
+    @media(max-width:700px) {
+
+      .c4,
+      .c6 {
+        grid-column: span 12
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<aside class="side" id="side">
-  <a class="brand" href="/index.html"><i>A</i>ALPHA</a>
-  <nav class="nav">
-    <div class="grp">Visão geral</div>
-    <a href="/index.html" class="on"><span>◧</span>Dashboard</a>
-    <div class="grp">Comercial</div>
-    <a href="/html/clientes.html"><span>☺</span>Clientes</a>
-    <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
-    <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
-    <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
-    <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
-    <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
-    <div class="grp">Design</div>
-    <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
-    <a href="/html/server.html"><span>⎙</span>Impressão</a>
-    <a href="/html/check.html"><span>✔</span>Checagem</a>
-    <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
-    <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
-    <a href="/html/Color.html"><span>◍</span>Cores</a>
-    <div class="grp">Produção</div>
-    <a href="/html/producao.html"><span>▦</span>Painel de produção</a>
-    <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
-    <a href="/html/estoque.html"><span>▣</span>Estoque</a>
-    <div class="grp">Administração</div>
-    <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
-    <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
-    <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
-    <div class="grp">Loja</div>
-    <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
-    <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
-  </nav>
-</aside>
+  <aside class="side" id="side">
+    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="40">ALPHA 360</a>
+    <nav class="nav">
+      <div class="grp">Visão geral</div>
+      <a href="/index.html" class="on"><span>◧</span>Dashboard</a>
+      <div class="grp">Comercial</div>
+      <a href="/html/clientes.html"><span>☺</span>Clientes</a>
+      <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
+      <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
+      <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
+      <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
+      <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
+      <div class="grp">Design</div>
+      <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
+      <a href="/html/server.html"><span>⎙</span>Impressão</a>
+      <a href="/html/check.html"><span>✔</span>Checagem</a>
+      <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
+      <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
+      <a href="/html/Color.html"><span>◍</span>Cores</a>
+      <div class="grp">Produção</div>
+      <a href="/html/producao.html"><span>▦</span>Painel de produção</a>
+      <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
+      <a href="/html/estoque.html"><span>▣</span>Estoque</a>
+      <div class="grp">Administração</div>
+      <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
+      <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
+      <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
+      <div class="grp">Loja</div>
+      <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
+      <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
+    </nav>
+  </aside>
 
-<header class="top">
-  <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
-  <h1>Dashboard</h1>
-  <span class="muted" id="upd"></span>
-  <button class="btn sm" id="rf">↻ Atualizar</button>
-  <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
-  <span class="muted" id="user"></span>
-  <button class="btn sm" id="lo">Sair</button>
-</header>
+  <header class="top">
+    <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
+    <h1>Dashboard</h1>
+    <span class="muted" id="upd"></span>
+    <button class="btn sm" id="rf">↻ Atualizar</button>
+    <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
+    <span class="muted" id="user"></span>
+    <button class="btn sm" id="lo">Sair</button>
+  </header>
 
-<main class="main">
-  <div class="qa">
-    <a class="btn pri" href="/html/os_nova.html">＋ Nova O.S.</a>
-    <a class="btn" href="/html/orcamento_novo.html">＋ Orçamento</a>
-    <a class="btn" href="/html/producao.html">▦ Painel de produção</a>
-    <a class="btn" href="/html/pendente.html">✎ Artes pendentes</a>
-    <div class="seg" id="seg" style="margin-left:auto">
-      <button data-p="semana" class="on">Semana</button>
-      <button data-p="mes">Mês</button>
-      <button data-p="tudo">Tudo</button>
+  <main class="main">
+    <div class="qa">
+      <a class="btn pri" href="/html/os_nova.html">＋ Nova O.S.</a>
+      <a class="btn" href="/html/orcamento_novo.html">＋ Orçamento</a>
+      <a class="btn" href="/html/producao.html">▦ Painel de produção</a>
+      <a class="btn" href="/html/pendente.html">✎ Artes pendentes</a>
+      <div class="seg" id="seg" style="margin-left:auto">
+        <button data-p="semana" class="on">Semana</button>
+        <button data-p="mes">Mês</button>
+        <button data-p="tudo">Tudo</button>
+      </div>
     </div>
-  </div>
 
-  <div class="kpis">
-    <div class="card kpi"><b id="totalOS">0</b><span>Ordens de serviço</span></div>
-    <div class="card kpi ok"><b id="entregue">0</b><span>Entregues</span></div>
-    <div class="card kpi ok"><b id="concluidas">0</b><span>Concluídas</span></div>
-    <div class="card kpi"><b id="emProducao">0</b><span>Em produção</span></div>
-    <div class="card kpi warn"><b id="pendentes">0</b><span>Artes pendentes</span></div>
-    <div class="card kpi"><b id="cancelados">0</b><span>Cancelados</span></div>
-    <a class="card kpi bad" href="/html/producao.html" title="Abrir painel de produção"><b id="atrasadas">0</b><span>Atrasadas (+5 dias)</span></a>
-  </div>
+    <div class="kpis">
+      <div class="card kpi"><b id="totalOS">0</b><span>Ordens de serviço</span></div>
+      <div class="card kpi ok"><b id="entregue">0</b><span>Entregues</span></div>
+      <div class="card kpi ok"><b id="concluidas">0</b><span>Concluídas</span></div>
+      <div class="card kpi"><b id="emProducao">0</b><span>Em produção</span></div>
+      <div class="card kpi warn"><b id="pendentes">0</b><span>Artes pendentes</span></div>
+      <div class="card kpi"><b id="cancelados">0</b><span>Cancelados</span></div>
+      <a class="card kpi bad" href="/html/producao.html" title="Abrir painel de produção"><b
+          id="atrasadas">0</b><span>Atrasadas (+5 dias)</span></a>
+    </div>
 
-  <div class="charts">
-    <div class="card c4"><h2>Pendências por setor</h2><div class="cv"><canvas id="produtividadeChart"></canvas></div></div>
-    <div class="card c4"><h2>Vendas por produto (top 10)</h2><div class="cv"><canvas id="vendasChart"></canvas></div></div>
-    <div class="card c4"><h2>Vendas do mês</h2><div class="cv"><canvas id="projecaoChart"></canvas></div></div>
-    <div class="card c12"><h2>Estoque (menores níveis)</h2><div class="cv tall"><canvas id="estoqueChart"></canvas></div></div>
-    <div class="card c6"><h2>Vendas por usuário</h2><div class="cv"><canvas id="UserChart"></canvas></div></div>
-    <div class="card c6"><h2>Ordens de serviço por cliente (top 10)</h2><div class="cv"><canvas id="clienteChart"></canvas></div></div>
-  </div>
-</main>
+    <div class="charts">
+      <div class="card c4">
+        <h2>Pendências por setor</h2>
+        <div class="cv"><canvas id="produtividadeChart"></canvas></div>
+      </div>
+      <div class="card c4">
+        <h2>Vendas por produto (top 10)</h2>
+        <div class="cv"><canvas id="vendasChart"></canvas></div>
+      </div>
+      <div class="card c4">
+        <h2>Vendas do mês</h2>
+        <div class="cv"><canvas id="projecaoChart"></canvas></div>
+      </div>
+      <div class="card c12">
+        <h2>Estoque (menores níveis)</h2>
+        <div class="cv tall"><canvas id="estoqueChart"></canvas></div>
+      </div>
+      <div class="card c6">
+        <h2>Vendas por usuário</h2>
+        <div class="cv"><canvas id="UserChart"></canvas></div>
+      </div>
+      <div class="card c6">
+        <h2>Ordens de serviço por cliente (top 10)</h2>
+        <div class="cv"><canvas id="clienteChart"></canvas></div>
+      </div>
+    </div>
+  </main>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script>
-/* ===== LOGIN / SHELL ===== */
-if (!localStorage.getItem("token")) location.href = "/html/login.html";
-const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
-const $ = id => document.getElementById(id);
-function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    /* ===== LOGIN / SHELL ===== */
+    if (!localStorage.getItem("token")) location.href = "/html/login.html";
+    const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+    const $ = id => document.getElementById(id);
+    function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 
-const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
-$("user").textContent = localStorage.getItem("name") || "Usuário";
-$("bg").onclick = () => $("side").classList.toggle("open");
-$("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
-$("th").onclick = () => {
-  const d = document.documentElement;
-  d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("alpha_theme", d.dataset.theme);
-  if (D) desenhar();                       // recria os gráficos com as cores do tema
-};
+    const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+    $("user").textContent = localStorage.getItem("name") || "Usuário";
+    $("bg").onclick = () => $("side").classList.toggle("open");
+    $("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+    $("th").onclick = () => {
+      const d = document.documentElement;
+      d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("alpha_theme", d.dataset.theme);
+      if (D) desenhar();                       // recria os gráficos com as cores do tema
+    };
 
-/* ===== DADOS ===== */
-let D = null, periodo = "semana";
-const charts = {};
-const PAL = ["#b3201f", "#2563b0", "#1f8a5b", "#b86e00", "#7c3aed", "#0e8fa6", "#d6336c", "#65a30d", "#ea580c", "#64748b"];
-const FECHADOS = ["ENTREGUE", "CANCELADO", "CONCLUIDO", "CONCLUÍDO"];
-const up = s => String(s || "").trim().toUpperCase();
-const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const diasDesde = d => { const t = new Date(d); return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 864e5); };
+    /* ===== DADOS ===== */
+    let D = null, periodo = "semana";
+    const charts = {};
+    const PAL = ["#b3201f", "#2563b0", "#1f8a5b", "#b86e00", "#7c3aed", "#0e8fa6", "#d6336c", "#65a30d", "#ea580c", "#64748b"];
+    const FECHADOS = ["ENTREGUE", "CANCELADO", "CONCLUIDO", "CONCLUÍDO"];
+    const up = s => String(s || "").trim().toUpperCase();
+    const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const diasDesde = d => { const t = new Date(d); return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 864e5); };
 
-function inicioSemana(date) {
-  const d = new Date(date), dia = d.getDay() || 7;   // domingo = 7
-  d.setDate(d.getDate() - dia + 1); d.setHours(0, 0, 0, 0); return d;
-}
-function fimSemana(date) { const d = inicioSemana(date); d.setDate(d.getDate() + 6); d.setHours(23, 59, 59, 999); return d; }
-
-async function pegaJSON(url) {
-  const r = await fetch(url), t = await r.text();
-  try { return JSON.parse(t); } catch (e) { throw new Error("A API não devolveu JSON"); }
-}
-
-async function carregar() {
-  try {
-    const [os, est] = await Promise.all([pegaJSON(API + "?action=getListOS"), pegaJSON(API + "?action=getEstoque")]);
-    D = { lista: Object.values(os || {}), estoque: Array.isArray(est) ? est : (est.dados || est.itens || []) };
-    $("upd").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    kpis(); desenhar();
-  } catch (e) {
-    toast("Não foi possível carregar os dados do dashboard.");
-    console.error(e);
-  }
-}
-
-/* ===== INDICADORES ===== */
-function kpis() {
-  const hoje = new Date();
-  let base = D.lista;
-  if (periodo === "semana") { const a = inicioSemana(hoje), b = fimSemana(hoje); base = base.filter(i => i.Date && new Date(i.Date) >= a && new Date(i.Date) <= b); }
-  if (periodo === "mes") base = base.filter(i => { const d = new Date(i.Date); return !isNaN(d) && d.getMonth() === hoje.getMonth() && d.getFullYear() === hoje.getFullYear(); });
-
-  let entregue = 0, concluidas = 0, emProducao = 0, pendentes = 0, cancelados = 0;
-  base.forEach(i => {
-    const s = String(i.status || "").toLowerCase();
-    if (s.includes("conclu")) concluidas++;
-    else if (s.includes("entregue")) entregue++;
-    else if (s.includes("progre")) emProducao++;
-    else if (s.includes("pendente")) pendentes++;
-    else if (s.includes("cancelado")) cancelados++;
-  });
-  $("totalOS").textContent = base.length;
-  $("entregue").textContent = entregue;
-  $("concluidas").textContent = concluidas;
-  $("emProducao").textContent = emProducao;
-  $("pendentes").textContent = pendentes;
-  $("cancelados").textContent = cancelados;
-  $("atrasadas").textContent = D.lista.filter(i => !FECHADOS.includes(up(i.status)) && diasDesde(i.Date) > 5).length;
-}
-document.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
-  periodo = b.dataset.p;
-  document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b));
-  if (D) kpis();
-});
-
-/* ===== GRÁFICOS ===== */
-function tema_() {
-  const cs = getComputedStyle(document.documentElement);
-  Chart.defaults.color = cs.getPropertyValue("--muted").trim();
-  Chart.defaults.borderColor = cs.getPropertyValue("--line").trim();
-  Chart.defaults.font.family = "Inter, system-ui, sans-serif";
-}
-
-function grafico(id, labels, data, o = {}) {
-  charts[id]?.destroy();
-  const linha = o.type === "line";
-  const eixoValor = { beginAtZero: true, ticks: { precision: 0, callback: o.fmt } };
-  charts[id] = new Chart($(id), {
-    type: o.type || "bar",
-    data: {
-      labels,
-      datasets: [{
-        data,
-        backgroundColor: linha ? "rgba(179,32,31,.12)" : (o.colors || PAL),
-        borderColor: linha ? PAL[0] : undefined,
-        borderWidth: linha ? 2 : 0,
-        borderRadius: linha ? 0 : 6,
-        fill: linha, tension: .3, pointRadius: linha ? 3 : 0
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      indexAxis: o.h ? "y" : "x",
-      plugins: { legend: { display: false } },
-      scales: o.h ? { x: eixoValor, y: { grid: { display: false } } } : { y: eixoValor, x: { grid: { display: false } } }
+    function inicioSemana(date) {
+      const d = new Date(date), dia = d.getDay() || 7;   // domingo = 7
+      d.setDate(d.getDate() - dia + 1); d.setHours(0, 0, 0, 0); return d;
     }
-  });
-}
+    function fimSemana(date) { const d = inicioSemana(date); d.setDate(d.getDate() + 6); d.setHours(23, 59, 59, 999); return d; }
 
-function desenhar() {
-  tema_();
-  const lista = D.lista;
+    async function pegaJSON(url) {
+      const r = await fetch(url), t = await r.text();
+      try { return JSON.parse(t); } catch (e) { throw new Error("A API não devolveu JSON"); }
+    }
 
-  // Pendências por setor: OS em aberto por etapa (sem etapa = ENTREGA, como no original)
-  const etapas = {};
-  lista.forEach(i => {
-    if (FECHADOS.includes(up(i.status))) return;
-    const e = String(i.ETAPA || "").trim() || "ENTREGA";
-    etapas[e] = (etapas[e] || 0) + 1;
-  });
-  const e = Object.entries(etapas).sort((a, b) => b[1] - a[1]);
-  grafico("produtividadeChart", e.map(x => x[0]), e.map(x => x[1]));
+    async function carregar() {
+      try {
+        const [os, est] = await Promise.all([pegaJSON(API + "?action=getListOS"), pegaJSON(API + "?action=getEstoque")]);
+        D = { lista: Object.values(os || {}), estoque: Array.isArray(est) ? est : (est.dados || est.itens || []) };
+        $("upd").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        kpis(); desenhar();
+      } catch (e) {
+        toast("Não foi possível carregar os dados do dashboard.");
+        console.error(e);
+      }
+    }
 
-  // Vendas por produto: linhas do campo Material ("3x Banner (obs)" -> "Banner")
-  const mats = {};
-  lista.forEach(i => {
-    if (!i.Material) return;
-    String(i.Material).split("\n").forEach(l => {
-      const nome = l.trim().replace(/^\d+\s*x\s*/i, "").replace(/\s*\(.*?\)/, "").trim();
-      if (nome) mats[nome] = (mats[nome] || 0) + 1;
+    /* ===== INDICADORES ===== */
+    function kpis() {
+      const hoje = new Date();
+      let base = D.lista;
+      if (periodo === "semana") { const a = inicioSemana(hoje), b = fimSemana(hoje); base = base.filter(i => i.Date && new Date(i.Date) >= a && new Date(i.Date) <= b); }
+      if (periodo === "mes") base = base.filter(i => { const d = new Date(i.Date); return !isNaN(d) && d.getMonth() === hoje.getMonth() && d.getFullYear() === hoje.getFullYear(); });
+
+      let entregue = 0, concluidas = 0, emProducao = 0, pendentes = 0, cancelados = 0;
+      base.forEach(i => {
+        const s = String(i.status || "").toLowerCase();
+        if (s.includes("conclu")) concluidas++;
+        else if (s.includes("entregue")) entregue++;
+        else if (s.includes("progre")) emProducao++;
+        else if (s.includes("pendente")) pendentes++;
+        else if (s.includes("cancelado")) cancelados++;
+      });
+      $("totalOS").textContent = base.length;
+      $("entregue").textContent = entregue;
+      $("concluidas").textContent = concluidas;
+      $("emProducao").textContent = emProducao;
+      $("pendentes").textContent = pendentes;
+      $("cancelados").textContent = cancelados;
+      $("atrasadas").textContent = D.lista.filter(i => !FECHADOS.includes(up(i.status)) && diasDesde(i.Date) > 5).length;
+    }
+    document.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
+      periodo = b.dataset.p;
+      document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b));
+      if (D) kpis();
     });
-  });
-  const m = Object.entries(mats).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  grafico("vendasChart", m.map(x => x[0]), m.map(x => x[1]), { h: true });
 
-  // Faturamento do mês atual, por dia (cancelados não entram)
-  const hoje = new Date(), fat = {};
-  lista.forEach(i => {
-    const d = new Date(i.Date);
-    if (isNaN(d) || d.getMonth() !== hoje.getMonth() || d.getFullYear() !== hoje.getFullYear() || up(i.status) === "CANCELADO") return;
-    const k = d.toISOString().slice(0, 10);
-    fat[k] = (fat[k] || 0) + Number(i["R$"] || 0);
-  });
-  const f = Object.keys(fat).sort();
-  grafico("projecaoChart", f.map(k => k.slice(8) + "/" + k.slice(5, 7)), f.map(k => fat[k]), { type: "line", fmt: v => brl(v) });
+    /* ===== GRÁFICOS ===== */
+    function tema_() {
+      const cs = getComputedStyle(document.documentElement);
+      Chart.defaults.color = cs.getPropertyValue("--muted").trim();
+      Chart.defaults.borderColor = cs.getPropertyValue("--line").trim();
+      Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+    }
 
-  // Estoque: os 12 menores níveis; vermelho quando está no mínimo ou abaixo (se a API informar o mínimo)
-  const est = [...D.estoque].sort((a, b) => Number(a.estoque) - Number(b.estoque)).slice(0, 12);
-  grafico("estoqueChart", est.map(x => x.material), est.map(x => Number(x.estoque) || 0), {
-    colors: est.map(x => x.minimo !== undefined && Number(x.estoque) <= Number(x.minimo) ? "#c0262d" : "#1f8a5b")
-  });
+    function grafico(id, labels, data, o = {}) {
+      charts[id]?.destroy();
+      const linha = o.type === "line";
+      const eixoValor = { beginAtZero: true, ticks: { precision: 0, callback: o.fmt } };
+      charts[id] = new Chart($(id), {
+        type: o.type || "bar",
+        data: {
+          labels,
+          datasets: [{
+            data,
+            backgroundColor: linha ? "rgba(179,32,31,.12)" : (o.colors || PAL),
+            borderColor: linha ? PAL[0] : undefined,
+            borderWidth: linha ? 2 : 0,
+            borderRadius: linha ? 0 : 6,
+            fill: linha, tension: .3, pointRadius: linha ? 3 : 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          indexAxis: o.h ? "y" : "x",
+          plugins: { legend: { display: false } },
+          scales: o.h ? { x: eixoValor, y: { grid: { display: false } } } : { y: eixoValor, x: { grid: { display: false } } }
+        }
+      });
+    }
 
-  // Vendas por usuário
-  const us = {};
-  lista.forEach(i => { const n = i.Name || "—"; us[n] = (us[n] || 0) + 1; });
-  const u = Object.entries(us).sort((a, b) => b[1] - a[1]);
-  grafico("UserChart", u.map(x => x[0]), u.map(x => x[1]));
+    function desenhar() {
+      tema_();
+      const lista = D.lista;
 
-  // OS por cliente (top 10)
-  const cl = {};
-  lista.forEach(i => { const n = i.Cliente || "—"; cl[n] = (cl[n] || 0) + 1; });
-  const c = Object.entries(cl).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  grafico("clienteChart", c.map(x => x[0]), c.map(x => x[1]), { h: true, colors: PAL[1] });
-}
+      // Pendências por setor: OS em aberto por etapa (sem etapa = ENTREGA, como no original)
+      const etapas = {};
+      lista.forEach(i => {
+        if (FECHADOS.includes(up(i.status))) return;
+        const e = String(i.ETAPA || "").trim() || "ENTREGA";
+        etapas[e] = (etapas[e] || 0) + 1;
+      });
+      const e = Object.entries(etapas).sort((a, b) => b[1] - a[1]);
+      grafico("produtividadeChart", e.map(x => x[0]), e.map(x => x[1]));
 
-$("rf").onclick = carregar;
-carregar();
-setInterval(carregar, 600000);   // atualiza a cada 10 min, sem recarregar a página
-</script>
+      // Vendas por produto: linhas do campo Material ("3x Banner (obs)" -> "Banner")
+      const mats = {};
+      lista.forEach(i => {
+        if (!i.Material) return;
+        String(i.Material).split("\n").forEach(l => {
+          const nome = l.trim().replace(/^\d+\s*x\s*/i, "").replace(/\s*\(.*?\)/, "").trim();
+          if (nome) mats[nome] = (mats[nome] || 0) + 1;
+        });
+      });
+      const m = Object.entries(mats).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      grafico("vendasChart", m.map(x => x[0]), m.map(x => x[1]), { h: true });
+
+      // Faturamento do mês atual, por dia (cancelados não entram)
+      const hoje = new Date(), fat = {};
+      lista.forEach(i => {
+        const d = new Date(i.Date);
+        if (isNaN(d) || d.getMonth() !== hoje.getMonth() || d.getFullYear() !== hoje.getFullYear() || up(i.status) === "CANCELADO") return;
+        const k = d.toISOString().slice(0, 10);
+        fat[k] = (fat[k] || 0) + Number(i["R$"] || 0);
+      });
+      const f = Object.keys(fat).sort();
+      grafico("projecaoChart", f.map(k => k.slice(8) + "/" + k.slice(5, 7)), f.map(k => fat[k]), { type: "line", fmt: v => brl(v) });
+
+      // Estoque: os 12 menores níveis; vermelho quando está no mínimo ou abaixo (se a API informar o mínimo)
+      const est = [...D.estoque].sort((a, b) => Number(a.estoque) - Number(b.estoque)).slice(0, 12);
+      grafico("estoqueChart", est.map(x => x.material), est.map(x => Number(x.estoque) || 0), {
+        colors: est.map(x => x.minimo !== undefined && Number(x.estoque) <= Number(x.minimo) ? "#c0262d" : "#1f8a5b")
+      });
+
+      // Vendas por usuário
+      const us = {};
+      lista.forEach(i => { const n = i.Name || "—"; us[n] = (us[n] || 0) + 1; });
+      const u = Object.entries(us).sort((a, b) => b[1] - a[1]);
+      grafico("UserChart", u.map(x => x[0]), u.map(x => x[1]));
+
+      // OS por cliente (top 10)
+      const cl = {};
+      lista.forEach(i => { const n = i.Cliente || "—"; cl[n] = (cl[n] || 0) + 1; });
+      const c = Object.entries(cl).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      grafico("clienteChart", c.map(x => x[0]), c.map(x => x[1]), { h: true, colors: PAL[1] });
+    }
+
+    $("rf").onclick = carregar;
+    carregar();
+    setInterval(carregar, 600000);   // atualiza a cada 10 min, sem recarregar a página
+  </script>
 </body>
+
 </html>
