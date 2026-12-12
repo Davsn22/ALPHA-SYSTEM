@@ -1,560 +1,199 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3201f">
+<title>Pedido · Alpha</title>
+<style>
+/* ===== ALPHA · DESIGN SYSTEM ===== */
+:root{
+  --brand:#b3201f;--brand-dk:#8f1817;--brand-soft:#fbeaea;
+  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;
+  --ok:#1f8a5b;--warn:#b86e00;--bad:#c0262d;--info:#2563b0;
+  --r:16px;--sh:0 1px 2px rgba(20,20,30,.06),0 6px 20px rgba(20,20,30,.07);
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
 
-    <title>Impressor OS</title>
+header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.logo{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800}
+header h1{font-size:18px;flex:1}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;background:#ffffff30;color:#fff;white-space:nowrap}
+.chip.warn{background:#b86e0022;color:var(--warn)}.chip.info{background:#2563b022;color:var(--info)}.chip.ok{background:#1f8a5b22;color:var(--ok)}.chip.bad{background:#c0262d22;color:var(--bad)}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.photo{padding:0;overflow:hidden;background:var(--line)}
+.photo img{width:100%;max-height:340px;object-fit:contain;display:block;background:var(--line);cursor:zoom-in}
+.os{display:flex;align-items:center;gap:10px}
+.os b{font-size:26px;margin-right:auto}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.kv div{min-width:0}
+.kv small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kv span{font-weight:700;word-break:break-word}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.mat{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mat:last-child{border:0}
+.mat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:7px;flex:none}
+.more{color:var(--muted);padding-top:8px;font-size:13px}
+.done{display:none;text-align:center}
+.done.on{display:block}
+.done img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background:
-                linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 15px;
-        }
-
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: white;
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
-        }
-
-        .top {
-            background:
-                linear-gradient(135deg, #4f46e5, #7c3aed);
-            padding: 30px 20px;
-            color: white;
-            text-align: center;
-        }
-
-        .top h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, .2);
-            backdrop-filter: blur(8px);
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .content {
-            padding: 20px;
-        }
-
-        .preview {
-            width: 100%;
-            border-radius: 18px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            background: #f3f3f3;
-            border: 1px solid #eee;
-        }
-
-        .preview img {
-            justify-self: center;
-            height: 250px;
-            display: block;
-            object-fit: cover;
-            max-height: 550px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .card {
-            justify-items: center;
-            background: #f7f8ff;
-            border: 1px solid #e5e7ff;
-            border-radius: 16px;
-            padding: 18px;
-        }
-
-        .label {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 6px;
-            font-weight: bold;
-        }
-
-        .value {
-            font-size: 17px;
-            color: #222;
-            font-weight: bold;
-            word-break: break-word;
-        }
-
-        .materiais {
-            justify-items: center;
-            background: #fafafa;
-            border-radius: 16px;
-            padding: 18px;
-            border: 1px solid #eee;
-            margin-top: 10px;
-        }
-
-        .materiais h3 {
-            justify-self: center;
-            color: #4f46e5;
-            margin-bottom: 15px;
-            font-size: 18px;
-        }
-
-        .item {
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            line-height: 1.5;
-            color: #444;
-        }
-
-        .item:last-child {
-            border-bottom: none;
-        }
-
-        .btn {
-            width: 100%;
-            border: none;
-            margin-top: 25px;
-            padding: 18px;
-            border-radius: 18px;
-            background:
-                linear-gradient(135deg, #22c55e, #16a34a);
-            color: white;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .25s;
-            box-shadow: 0 10px 25px rgba(34, 197, 94, .3);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn:disabled {
-            opacity: .7;
-        }
-
-        #cameraInput {
-            display: none;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: white;
-            font-size: 18px;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #111;
-            color: white;
-            padding: 14px 20px;
-            border-radius: 12px;
-            opacity: 0;
-            transition: .3s;
-            z-index: 9999;
-        }
-
-        .toast.show {
-            opacity: 1;
-        }
-
-        @media(max-width:768px) {
-
-            body {
-                padding: 8px;
-            }
-
-            .container {
-                border-radius: 18px;
-            }
-
-            .top {
-                padding: 25px 15px;
-            }
-
-            .top h1 {
-                font-size: 24px;
-            }
-
-            .content {
-                padding: 15px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .preview img {
-                max-height: 320px;
-                object-fit: contain;
-            }
-
-            .value {
-                font-size: 15px;
-            }
-
-            .btn {
-                padding: 16px;
-                font-size: 16px;
-            }
-
-        }
-
-        @media (max-width:440px) {
-            .preview {
-                max-height: 100%;
-                object-fit: cover;
-            }
-        }
-    </style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:30}
+.bar>div{max-width:640px;margin:auto}
+.btn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(179,32,31,.3)}
+.btn:active{background:var(--brand-dk)}
+.btn:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:default}
+.btn.ok{background:var(--ok);box-shadow:none}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+.state{text-align:center;padding:70px 20px;color:var(--muted)}
+.state h2{font-size:20px;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:6px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:g 1s linear infinite;margin:0 auto 14px}
+@keyframes g{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:90;max-width:90vw;text-align:center}
+dialog{border:0;background:transparent;padding:0;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{max-width:96vw;max-height:92vh;border-radius:12px;display:block}
+input[type=file]{display:none}
+</style>
 </head>
-
 <body>
 
-    <div id="loading" class="loading">
-        Carregando OS...
+<header>
+  <div class="logo">A</div>
+  <h1>Pedido</h1>
+  <span class="chip" id="chipTop">…</span>
+</header>
+
+<main id="app">
+  <div class="state"><div class="spin"></div>Carregando OS…</div>
+</main>
+
+<div class="bar" id="bar" style="display:none">
+  <div>
+    <button class="btn" id="btn">📦 PEDIDO PRONTO</button>
+    <div class="hint" id="hint">Vamos abrir a câmera para registrar a foto do pedido.</div>
+  </div>
+</div>
+
+<input type="file" id="cam" accept="image/*" capture="environment">
+<dialog id="dlg"><img id="dimg" alt=""></dialog>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+const NUMERO_WHATS = "559885793545";
+const FINAIS = ["CONCLUIDO", "CONCLUÍDO", "ENTREGUE", "CANCELADO"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const up = s => String(s || "").trim().toUpperCase();
+const os = new URLSearchParams(location.search).get("os");
+let dados = null;
+
+function toast(m) {
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = m;
+  document.body.append(t); setTimeout(() => t.remove(), 3500);
+}
+function estado(titulo, msg, btn) {
+  $("bar").style.display = "none"; $("chipTop").textContent = "—";
+  $("app").innerHTML = `<div class="state"><h2>${esc(titulo)}</h2>${esc(msg || "")}${btn ? `<br><br><button class="btn" style="max-width:260px" onclick="carregar()">Tentar novamente</button>` : ""}</div>`;
+}
+function classeStatus(s) {
+  s = up(s);
+  return s === "PENDENTE" ? "warn" : s === "EM PROGRESSO" ? "info" : s === "CANCELADO" ? "bad" : "ok";
+}
+function imgDrive(url, size = 1000) {
+  url = String(url || "").trim(); if (!url) return "";
+  if (url.includes("drive.google.com/thumbnail")) return url;
+  const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size}` : url;
+}
+async function chamar(params) {
+  const r = await fetch(`${SCRIPT_URL}?${params}`), t = await r.text();
+  try { return JSON.parse(t); } catch (e) { throw new Error("resposta inválida"); }
+}
+
+/* ===== CARREGAR ===== */
+async function carregar() {
+  if (!os) return estado("Link incompleto", "Abra esta página pelo QR code ou link da OS.");
+  $("app").innerHTML = `<div class="state"><div class="spin"></div>Carregando OS…</div>`;
+  try {
+    const j = await chamar(`action=getOS&os=${encodeURIComponent(os)}`);
+    if (!j.success) return estado("OS não encontrada", "Confira o número da OS " + os + ".");
+    dados = j.os; desenhar();
+  } catch (e) { console.error(e); estado("Erro ao carregar", "Verifique a conexão.", true); }
+}
+
+function desenhar() {
+  const mats = String(dados.materiais || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const img = imgDrive(dados.imagem), s = up(dados.status);
+  $("chipTop").textContent = s; $("chipTop").className = "chip";
+  $("app").innerHTML = `
+    ${img ? `<div class="card photo"><img id="pimg" src="${esc(img)}" alt="Arte do pedido" onerror="this.closest('.card').remove()"></div>` : ""}
+    <div class="card">
+      <div class="os"><b>OS ${esc(dados.numero)}</b><span class="chip ${classeStatus(s)}" id="chipOS">${esc(s)}</span></div>
+      <div class="kv">
+        <div><small>Cliente</small><span>${esc(dados.cliente || "—")}</span></div>
+        <div><small>Contato</small><span>${esc(dados.contato || "—")}</span></div>
+      </div>
     </div>
-
-    <div class="container" id="conteudo" style="display:none;">
-
-        <div class="top">
-
-            <h1>
-                📦 PEDIDO
-            </h1>
-
-            <div class="status" id="statusOS">
-                PENDENTE
-            </div>
-
-        </div>
-
-        <div class="content">
-
-            <!-- IMAGEM -->
-            <div class="preview">
-                <img id="preview" src="">
-            </div>
-
-            <!-- GRID -->
-            <div class="grid">
-
-                <div class="card">
-                    <div class="label">NÚMERO OS</div>
-                    <div class="value" id="osNumero"></div>
-                </div>
-                <div class="card">
-                    <div class="label">STATUS</div>
-                    <div class="value" id="statusTexto"></div>
-                </div>
-
-
-            </div>
-
-            <div class="grid">
-
-                <div class="card">
-                    <div class="label">CLIENTE</div>
-                    <div class="value" id="cliente"></div>
-                </div>
-
-                <div class="card">
-                    <div class="label">CONTATO</div>
-                    <div class="value" id="contato"></div>
-                </div>
-
-            </div>
-
-            <!-- MATERIAIS -->
-            <div class="materiais">
-
-                <h3>Materiais</h3>
-
-                <div id="listaMateriais"></div>
-
-            </div>
-
-            <!-- CAMERA -->
-            <input type="file" id="cameraInput" accept="image/*" capture="environment">
-
-            <!-- BOTÃO -->
-            <button class="btn" id="btnPedido">
-                📦 PEDIDO PRONTO
-            </button>
-
-        </div>
-
+    <div class="card">
+      <h2>Materiais</h2>
+      ${mats.slice(0, 10).map(m => `<div class="mat">${esc(m)}</div>`).join("") || `<div class="muted">Sem materiais informados.</div>`}
+      ${mats.length > 10 ? `<div class="more">+ ${mats.length - 10} itens não exibidos</div>` : ""}
     </div>
-
-    <div class="toast" id="toast"></div>
-
-    <script>
-
-        const SCRIPT_URL =
-            "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
-
-        const NUMERO_WHATS =
-            "559885793545";
-
-        const params =
-            new URLSearchParams(window.location.search);
-
-        const os =
-            params.get("os");
-
-        let dadosOS = null;
-
-        // ==========================
-        // TOAST
-        // ==========================
-
-        function converterDriveParaThumbnail(url, size = 1000) {
-            if (!url) return "";
-
-            // já está no formato correto
-            if (url.includes("drive.google.com/thumbnail")) {
-                return url;
-            }
-
-            // pega ID de links do tipo /file/d/ID/
-            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-
-            if (!match) return url; // se não conseguir converter, retorna original
-
-            const fileId = match[1];
-
-            return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
-        }
-
-
-
-        function showToast(msg) {
-
-            const toast =
-                document.getElementById("toast");
-
-            toast.innerText = msg;
-
-            toast.classList.add("show");
-
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 3000);
-
-        }
-
-        // ==========================
-        // CARREGAR OS
-        // ==========================
-
-        async function carregarOS() {
-
-            try {
-
-                const req = await fetch(
-                    `${SCRIPT_URL}?action=getOS&os=${os}`
-                );
-
-                const res = await req.json();
-
-                if (!res.success) {
-
-                    showToast("OS não encontrada");
-                    return;
-
-                }
-
-                dadosOS = res.os;
-
-                document.getElementById("osNumero")
-                    .innerText = dadosOS.numero;
-
-                document.getElementById("cliente")
-                    .innerText = dadosOS.cliente;
-
-                document.getElementById("contato")
-                    .innerText = dadosOS.contato;
-
-                document.getElementById("statusTexto")
-                    .innerText = dadosOS.status;
-
-                document.getElementById("statusOS")
-                    .innerText = dadosOS.status;
-
-                document.getElementById("preview").src =
-                    converterDriveParaThumbnail(dadosOS.imagem);
-
-                // MATERIAIS
-                const lista =
-                    document.getElementById("listaMateriais");
-
-                lista.innerHTML = "";
-
-                const materiais =
-                    dadosOS.materiais
-                        .split("\n")
-                        .slice(0, 10); // limite seguro
-
-                materiais.forEach(m => {
-
-                    const div =
-                        document.createElement("div");
-
-                    div.className = "item";
-
-                    div.innerText = "• " + m;
-
-                    lista.appendChild(div);
-
-                });
-
-                document.getElementById("loading")
-                    .style.display = "none";
-
-                document.getElementById("conteudo")
-                    .style.display = "block";
-
-            } catch (err) {
-
-                showToast("Erro ao carregar");
-
-                console.log(err);
-
-            }
-
-        }
-
-        carregarOS();
-
-        // ==========================
-        // BOTÃO PEDIDO PRONTO
-        // ==========================
-
-        document
-            .getElementById("btnPedido")
-            .addEventListener("click", () => {
-
-                document
-                    .getElementById("cameraInput")
-                    .click();
-
-            });
-
-        // ==========================
-        // FOTO
-        // ==========================
-
-        document
-            .getElementById("cameraInput")
-            .addEventListener("change", async (e) => {
-
-                const file = e.target.files[0];
-
-                if (!file) return;
-
-                try {
-
-                    const btn =
-                        document.getElementById("btnPedido");
-
-                    btn.disabled = true;
-
-                    btn.innerText =
-                        "FINALIZANDO...";
-
-                    // ==========================
-                    // ATUALIZA STATUS
-                    // ==========================
-
-                    await fetch(
-                        `${SCRIPT_URL}?action=updateStatus&os=${os}&status=CONCLUIDO`
-                    );
-
-                    // ==========================
-                    // WHATSAPP
-                    // ==========================
-
-                    const materiais =
-                        String(dadosOS.materiais)
-                            .split(/\n+/)
-                            .filter(Boolean);
-
-                    const mensagem = `
-📦 PEDIDO PRONTO
-
-OS #${dadosOS.numero}
-Cliente: ${dadosOS.cliente}
-Contato: ${dadosOS.contato}
-Pedido:
-${materiais.map(m => `• ${m}`).join("\n")}
-`;
-
-                    const texto = encodeURIComponent(mensagem);
-
-                    const appUrl =
-                        `whatsapp://send?phone=${NUMERO_WHATS}&text=${texto}`;
-
-                    const webUrl =
-                        `https://api.whatsapp.com/send?phone=${NUMERO_WHATS}&text=${texto}`;
-
-                    window.location.href = appUrl;
-
-                    setTimeout(() => {
-                        window.location.href = webUrl;
-                    }, 1500);   
-                    // ==========================
-                    // UI
-                    // ==========================
-
-                    document.getElementById("statusOS")
-                        .innerText = "CONCLUIDO";
-
-                    document.getElementById("statusTexto")
-                        .innerText = "CONCLUIDO";
-
-                    showToast("Pedido concluído");
-
-                    btn.innerText =
-                        "✅ PEDIDO FINALIZADO";
-
-                } catch (err) {
-
-                    showToast("Erro ao finalizar");
-
-                    console.log(err);
-
-                }
-
-            });
-
-    </script>
-
+    <div class="card done" id="done"><h2>Foto do pedido pronto</h2><img id="fimg" alt=""></div>`;
+  $("pimg")?.addEventListener("click", () => { $("dimg").src = $("pimg").src; $("dlg").showModal(); });
+  $("bar").style.display = "block";
+  if (FINAIS.includes(s)) fim(s === "CANCELADO" ? "OS CANCELADA" : "✅ PEDIDO JÁ FINALIZADO", s !== "CANCELADO");
+}
+function fim(texto, ok) {
+  $("btn").disabled = true; $("btn").textContent = texto; $("btn").classList.toggle("ok", !!ok);
+  $("hint").textContent = "";
+}
+$("dlg").addEventListener("click", () => $("dlg").close());
+
+/* ===== PEDIDO PRONTO ===== */
+$("btn").onclick = () => $("cam").click();
+
+$("cam").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const btn = $("btn");
+  btn.disabled = true; btn.textContent = "FINALIZANDO…"; $("hint").textContent = "";
+  try {
+    // 1) grava o status e só segue se o servidor confirmar
+    const j = await chamar(`action=updateStatus&os=${encodeURIComponent(os)}&status=CONCLUIDO`);
+    if (!j.success) throw new Error(j.message || "falhou");
+
+    // 2) atualiza a tela
+    dados.status = "CONCLUIDO";
+    $("chipTop").textContent = "CONCLUIDO";
+    $("chipOS").textContent = "CONCLUIDO"; $("chipOS").className = "chip ok";
+    $("fimg").src = URL.createObjectURL(file); $("done").classList.add("on");
+    fim("✅ PEDIDO FINALIZADO", true);
+    toast("Pedido concluído. Abrindo o WhatsApp…");
+
+    // 3) abre o WhatsApp com o resumo (como no original)
+    const mats = String(dados.materiais || "").split(/\n+/).filter(Boolean);
+    const msg = `📦 PEDIDO PRONTO\n\nOS #${dados.numero}\nCliente: ${dados.cliente}\nContato: ${dados.contato}\nPedido:\n${mats.map(m => `• ${m}`).join("\n")}`;
+    setTimeout(() => { location.href = `https://api.whatsapp.com/send?phone=${NUMERO_WHATS}&text=${encodeURIComponent(msg)}`; }, 900);
+  } catch (err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = "📦 PEDIDO PRONTO";
+    $("hint").textContent = "Não foi possível finalizar. Toque para tentar de novo.";
+    toast("Erro ao finalizar o pedido");
+  }
+  e.target.value = "";
+};
+
+carregar();
+</script>
 </body>
-
 </html>

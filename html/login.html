@@ -1,173 +1,179 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #928b8b 0%, #d60505 100%);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .header-img {
-            width: 100%;
-            height: 180px;
-            border-radius: 12px;
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
-    
-        .login-container {
-            background: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 900px;
-        }
-        
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #333;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: bold;
-        }
-        
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-        
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
-        }
-        
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        
-        button:hover {
-            background: #5568d3;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Entrar · Alpha</title>
+<style>
+:root{
+  --brand:#b3201f;--brand-dk:#8f1817;--brand-soft:#fbeaea;
+  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
+  --ok:#1f8a5b;--bad:#c0262d;
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--brand-soft:#2a1514}}
+:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--brand-soft:#2a1514}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+button,input{font:inherit;color:inherit}
+.hero{background:var(--side);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-style:normal}
+.hero h2{font-size:34px;line-height:1.15;max-width:420px}
+.hero p{color:var(--side-ink);max-width:380px;margin-top:12px}
+.hero small{color:var(--side-ink);opacity:.7}
+.form{display:grid;place-items:center;padding:24px}
+form{width:min(360px,100%);display:grid;gap:14px}
+h1{font-size:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:13px}
+.inp{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.inp:focus,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pw{position:relative}
+.pw .inp{padding-right:78px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-weight:600;cursor:pointer;padding:6px 8px}
+.btn{width:100%;padding:12px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--brand-dk)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.info{background:var(--brand-soft);border-radius:10px;padding:12px;display:none;gap:10px;flex-direction:column}
+.info.on{display:flex}
+.info .r{display:flex;gap:8px}
+.info .btn{padding:8px}
+@media(max-width:800px){body{grid-template-columns:1fr}.hero{display:none}}
+</style>
 </head>
-
-
 <body>
-    
-    <div class="login-container">
-         <img src="/img/HEAD.png" class="header-img">
+<section class="hero">
+  <div class="brand"><i>A</i>ALPHA</div>
+  <div><h2>Do orçamento à entrega, tudo em um só fluxo.</h2><p>Ordens de serviço, produção, estoque e financeiro conectados.</p></div>
+  <small>Acesso restrito à equipe</small>
+</section>
 
-        <h1>Login</h1>
-        <form>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="password">Senha</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            
-            <button type="submit">Entrar</button>
-        <p style="text-align: center; margin-top: 15px;">
-            Não tem conta? <a href="cadastro.html" style="color: #667eea; text-decoration: none; font-weight: bold;">Criar Conta</a>
-        </p>
-        </form>
+<section class="form">
+  <form id="f" novalidate>
+    <h1>Entrar</h1>
+
+    <div class="info" id="sessao">
+      <div>Você já está conectado como <b id="quem"></b>.</div>
+      <div class="r"><button type="button" class="btn" id="continuar">Continuar</button><button type="button" class="btn sec" id="sair">Sair</button></div>
     </div>
-</body>
-</html>
-<script>
-const GOOGLE_SHEETS_WEBAPP_URL =
-  "https://script.google.com/macros/s/AKfycbyVNA5EMcXXgJjYbJSksLghf5dXHYF5EW0_65D0O95rpE5VlCgTmu7GYM4Ro804jOJO/exec";
 
-async function hashPassword(password) {
-  const enc = new TextEncoder();
-  const data = enc.encode(password);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hash))
-    .map(b => b.toString(16).padStart(2, "0"))
-    .join("");
+    <label>E-mail
+      <input class="inp" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    </label>
+    <label>Senha
+      <span class="pw">
+        <input class="inp" id="password" type="password" autocomplete="current-password" required>
+        <button type="button" id="ver" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+      </span>
+    </label>
+    <div class="err" id="err" role="alert" aria-live="polite"></div>
+    <button class="btn" id="go" type="submit">Entrar</button>
+  </form>
+</section>
+
+<script>
+/* Endereço do Apps Script usado no login. Para as sessões valerem em todo o sistema,
+   ele precisa ser o MESMO projeto das demais telas (veja o aviso no texto). */
+const LOGIN_URL = "https://script.google.com/macros/s/AKfycbyVNA5EMcXXgJjYbJSksLghf5dXHYF5EW0_65D0O95rpE5VlCgTmu7GYM4Ro804jOJO/exec";
+
+const $ = id => document.getElementById(id);
+const CHAVES = ["token", "email", "name", "alpha_exp"];
+const MAX_FALHAS = 5, BLOQUEIO_S = 60, SESSAO_PADRAO_H = 12;
+
+const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+
+/* ---------- sessão já existente ---------- */
+(function () {
+  const tk = localStorage.getItem("token"), exp = Number(localStorage.getItem("alpha_exp") || 0);
+  if (tk && exp && Date.now() > exp) { CHAVES.forEach(k => localStorage.removeItem(k)); return; }   // vencida
+  if (!tk) return;
+  $("quem").textContent = localStorage.getItem("name") || localStorage.getItem("email") || "usuário";
+  $("sessao").classList.add("on");
+})();
+$("continuar").onclick = () => location.replace("/index.html");
+$("sair").onclick = () => { CHAVES.forEach(k => localStorage.removeItem(k)); $("sessao").classList.remove("on"); $("email").focus(); };
+
+/* ---------- mostrar/ocultar senha ---------- */
+$("ver").onclick = () => {
+  const mostrar = $("password").type === "password";
+  $("password").type = mostrar ? "text" : "password";
+  $("ver").textContent = mostrar ? "Ocultar" : "Mostrar";
+  $("ver").setAttribute("aria-pressed", String(mostrar));
+  $("ver").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+};
+
+/* ---------- bloqueio visual após várias falhas (o bloqueio de verdade fica no servidor) ---------- */
+let timer = null;
+function restante() { return Math.ceil((Number(localStorage.getItem("alpha_bloq") || 0) - Date.now()) / 1000); }
+function atualizaBloqueio() {
+  const s = restante();
+  if (s > 0) {
+    $("go").disabled = true; $("go").textContent = `Aguarde ${s}s…`;
+    clearTimeout(timer); timer = setTimeout(atualizaBloqueio, 1000);
+  } else {
+    clearTimeout(timer); $("go").disabled = false; $("go").textContent = "Entrar";
+    if (localStorage.getItem("alpha_bloq")) { localStorage.removeItem("alpha_bloq"); localStorage.setItem("alpha_falhas", "0"); }
+  }
+}
+atualizaBloqueio();
+
+function erro(msg) { $("err").textContent = msg || ""; }
+function falhou(msgServidor) {
+  const n = Number(localStorage.getItem("alpha_falhas") || 0) + 1;
+  localStorage.setItem("alpha_falhas", String(n));
+  if (n >= MAX_FALHAS) { localStorage.setItem("alpha_bloq", String(Date.now() + BLOQUEIO_S * 1000)); atualizaBloqueio(); }
+  // mensagem única: não revela se o e-mail existe. Só repassa o aviso de bloqueio do servidor.
+  erro(/tentativas/i.test(msgServidor || "") ? msgServidor : "E-mail ou senha incorretos.");
+  $("password").value = ""; $("password").focus();
 }
 
-document.querySelector("form").addEventListener("submit", async (e) => {
+async function sha256(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ---------- entrar ---------- */
+$("f").addEventListener("submit", async e => {
   e.preventDefault();
+  if (restante() > 0 || $("go").disabled) return;
+  erro("");
 
-  // ✅ PEGAR OS INPUTS CORRETAMENTE
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
+  const email = $("email").value.trim().toLowerCase(), senha = $("password").value;
+  if (!email || !senha) return erro("Preencha e-mail e senha.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("Digite um e-mail válido.");
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-
-  if (!email || !password) {
-    alert("Preencha email e senha");
-    return;
-  }
-
-  const passwordHash = await hashPassword(password);
-
+  $("go").disabled = true; $("go").textContent = "Entrando…";
+  const ctl = new AbortController(), limite = setTimeout(() => ctl.abort(), 20000);
   try {
-    const resp = await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+    const r = await fetch(LOGIN_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "login",
-        email,
-        passwordHash
-      })
+      body: JSON.stringify({ action: "login", email, passwordHash: await sha256(senha) }),
+      signal: ctl.signal
     });
+    const d = await r.json();
+    if (!d.success || !d.token) { falhou(d.message); return; }
 
-    const data = await resp.json();
-
-    if (!data.success) {
-      alert(data.message);
-      return;
-    }
-
-    // 🔐 salvar sessão
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("email", data.email);
-    localStorage.setItem("name", data.name);
-
-    window.location.href = "../index.html";
-
+    CHAVES.forEach(k => localStorage.removeItem(k));          // garante que nada da sessão anterior sobra
+    localStorage.setItem("token", d.token);
+    localStorage.setItem("email", d.email || email);
+    localStorage.setItem("name", d.name || "");
+    localStorage.setItem("alpha_exp", String(Number(d.expira) || Date.now() + SESSAO_PADRAO_H * 3600 * 1000));
+    localStorage.removeItem("alpha_falhas"); localStorage.removeItem("alpha_bloq");
+    $("password").value = "";
+    location.replace("/index.html");                            // replace: o botão "voltar" não retorna ao login
   } catch (err) {
-    alert("Erro de conexão: " + err.message);
+    erro(err.name === "AbortError" ? "O servidor demorou para responder. Tente novamente." : "Erro de conexão. Tente novamente.");
+  } finally {
+    clearTimeout(limite);
+    if (restante() <= 0) { $("go").disabled = false; $("go").textContent = "Entrar"; }
   }
 });
 </script>
+</body>
+</html>

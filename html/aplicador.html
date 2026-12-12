@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fechamento de Serviço - Aplicadores</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f1f3f9;
+      padding: 12px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+      background: #fff;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 15px;
+    }
+
+    .row-3 {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .row-3 input {
+      width: 400px;
+      height: 60px;
+      border-radius: 5px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .row input {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    select.material {
+      width: 100%;
+      padding: 10px 38px 10px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #d0d5ff;
+      background-color: #f7f8ff;
+      color: #333;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: all 0.25s ease;
+    }
+
+    select.material:hover {
+      border-color: #667eea;
+    }
+
+    select.material:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, .25);
+    }
+
+
+    .row input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th {
+      background: #667eea;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      border: 1px solid #eee;
+      padding: 10px;
+    }
+
+    td input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    td input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    #itens {
+      width: 100%;
+      table-layout: fixed;
+      /* ESSENCIAL */
+    }
+
+    /* 1️⃣ Descritivo (MAIOR) */
+    #itens th:nth-child(1),
+    #itens td:nth-child(1) {
+      width: 38%;
+    }
+
+    .upload-box {
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .upload-content {
+      border: 2px dashed #4f46e5;
+      border-radius: 12px;
+      padding: 20px 30px;
+      text-align: center;
+      color: #4f46e5;
+      font-weight: 600;
+      transition: 0.2s;
+      background: #f8f9ff;
+
+    }
+
+    .upload-content:hover {
+      background: #eef0ff;
+      transform: scale(1.02);
+
+    }
+
+    #preview {
+      margin-top: 15px;
+      flex: 1;
+
+    }
+
+    #preview img {
+      max-height: 300px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 15);
+      margin-bottom: 20px;
+      flex: 1;
+
+    }
+
+    /* 2️⃣ Tamanho */
+    #itens th:nth-child(2),
+    #itens td:nth-child(2) {
+      width: 18%;
+    }
+
+    /* 3️⃣ Quantidade (MENOR) */
+    #itens th:nth-child(3),
+    #itens td:nth-child(3) {
+      width: 8%;
+      text-align: center;
+    }
+
+    /* 4️⃣ Valor Unit */
+    #itens th:nth-child(4),
+    #itens td:nth-child(4) {
+      width: 12%;
+    }
+
+    /* 5️⃣ Total */
+    #itens th:nth-child(5),
+    #itens td:nth-child(5) {
+      width: 12%;
+    }
+
+    /* 6️⃣ Ação (botão remover) */
+    #itens th:nth-child(6),
+    #itens td:nth-child(6) {
+      width: 4%;
+      text-align: center;
+    }
+
+
+    button {
+      padding: 10px 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-top: 15px;
+    }
+
+    button:nth-of-type(1) {
+      background: #667eea;
+      color: white;
+    }
+
+    button:nth-of-type(1):hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:nth-of-type(2) {
+      background: #28a745;
+      color: white;
+      width: 100%;
+      font-size: 16px;
+      padding: 12px;
+    }
+
+    button:nth-of-type(2):hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    td button {
+      background: #dc3545;
+      color: white;
+      padding: 6px 10px;
+      font-size: 12px;
+      width: auto;
+    }
+
+    td button:hover {
+      background: #c82333;
+    }
+
+    #totalOS {
+      padding: 10px;
+      border: 2px solid #667eea;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    b {
+      color: #333;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+
+      body {
+        padding: 10px;
+      }
+
+      .container {
+        padding: 15px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      /* 🔹 ROW vira coluna */
+      .row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .row-3 {
+        flex-direction: column;
+        gap: 10px;
+        margin: 0 50px;
+      }
+
+      .row-3 input {
+        width: 100%;
+        height: 48px;
+      }
+
+      /* 🔹 Inputs maiores no mobile */
+      .row input,
+      select.material {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      /* 🔹 Tabela vira scroll horizontal */
+      table {
+        display: grid;
+        grid-template-columns: repeat();
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      #itens {
+        min-width: 700px;
+      }
+
+      th,
+      td {
+        padding: 8px;
+        font-size: 16px;
+      }
+
+      td input {
+        font-size: 14px;
+      }
+
+      /* 🔹 Botões full width */
+      button {
+        width: 100%;
+        font-size: 15px;
+      }
+
+      td button {
+        width: 100%;
+        font-size: 12px;
+      }
+
+      /* 🔹 Upload mais amigável */
+      .upload-content {
+        padding: 15px;
+        font-size: 14px;
+      }
+
+      #preview img {
+        max-height: 200px;
+        width: 100%;
+      }
+
+      /* 🔹 Total OS mais visível */
+      #totalOS {
+        width: 100%;
+        font-size: 16px;
+      }
+    }
+
+    .field-label { display:block; font-size:13px; font-weight:700; color:#4b5563; margin:0 0 6px; }
+    .field, .row input, select.material, .payment-select {
+      width:100%; min-width:0; min-height:48px; padding:12px;
+      border:1px solid #d8dce8; border-radius:9px; font-size:16px;
+      background:#fff; color:#222;
+    }
+    .row { align-items:end; }
+    .row > input { width:100%; }
+    .section-title { margin:22px 0 10px; font-size:16px; color:#333; }
+    .service-photo { display:block; width:100%; }
+    .upload-content { display:block; width:100%; padding:18px 12px; }
+    #preview img { max-width:100%; max-height:280px; object-fit:contain; }
+    .total-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; background:#f5f6ff; border:1px solid #dfe3ff; border-radius:12px; }
+    .total-panel b { font-size:17px; }
+    #totalOS { width:160px; max-width:100%; background:#fff; }
+    .close-service {
+      width:100%; min-height:54px; margin-top:18px; background:#159447;
+      color:#fff; font-size:18px; border-radius:10px;
+    }
+    .close-service:disabled { opacity:.6; }
+    .help-text { color:#687083; font-size:12px; margin-top:7px; }
+    @media (max-width: 700px) {
+      body { padding:0; background:#f1f3f9; }
+      .container { padding:14px; border-radius:0; box-shadow:none; min-height:100vh; }
+      h2 { font-size:21px; margin:14px 0 18px; }
+      .row { grid-template-columns:1fr; gap:12px; margin-bottom:12px; }
+      .row-3 { margin:0; }
+      #dataHora { text-align:left !important; margin:0 !important; font-size:13px !important; }
+      #osDisplay { font-size:16px !important; }
+      table, #itens { display:block; width:100%; min-width:0; overflow:visible; white-space:normal; table-layout:auto; }
+      #itens thead { display:none; }
+      #itens tbody { display:block; width:100%; }
+      #itens tr.item { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px; margin:12px 0; border:1px solid #e1e5ef; border-radius:12px; background:#fff; }
+      #itens td { display:block; width:auto !important; padding:0; border:0; text-align:left !important; }
+      #itens td:first-child { grid-column:1 / -1; }
+      #itens td:nth-child(2) { grid-column:1 / -1; display:grid !important; grid-template-columns:1fr 1fr; gap:8px !important; }
+      #itens td:nth-child(2) label { font-size:12px; color:#596174; }
+      #itens td:nth-child(2) input { width:100% !important; margin:5px 0 0 !important; }
+      #itens td:nth-child(3)::before { content:"Quantidade"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
+      #itens td:nth-child(4)::before { content:"Valor unitário"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
+      #itens td:nth-child(5)::before { content:"Total do item"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
+      #itens td:nth-child(6) { grid-column:1 / -1; }
+      #itens td input, #itens select { width:100%; min-height:46px; font-size:16px; }
+      #itens td button { width:100%; min-height:42px; margin:0; }
+      button { min-height:46px; }
+      .total-panel { align-items:stretch; }
+      #totalOS { width:100%; }
+      .upload-content { font-size:15px; }
+    }
+
+
+
+    /* Lista compacta de serviços: otimizada para tela de 440 x 950 */
+    .items-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:20px 0 8px; }
+    .items-heading .section-title { margin:0; }
+    #itensTable { display:flex; flex-direction:column; width:100%; gap:0; }
+    .item-line { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; padding:12px 0; border-bottom:1px solid #e6e9f0; background:#fff; }
+    .item-line .item-top { grid-column:1 / -1; display:flex; align-items:center; gap:8px; }
+    .item-line .item-number { flex:0 0 auto; color:#657087; font-size:11px; font-weight:800; }
+    .item-line .material-field { flex:1; min-width:0; }
+    .item-line label { display:block; min-width:0; color:#657087; font-size:11px; font-weight:700; }
+    .item-line input, .item-line select { display:block; width:100%; min-width:0; min-height:39px; margin-top:4px; padding:8px; border:1px solid #d9deea; border-radius:7px; background:#fff; color:#202536; font-size:15px; }
+    .item-line .material { background:#f7f8ff; }
+    .item-line .item-total { display:flex; align-items:end; justify-content:space-between; gap:8px; min-width:0; }
+    .item-line .item-total label { flex:1; }
+    .item-line .total { color:#147a3d; background:#f1fbf4; border-color:#cdebd6; font-weight:800; text-align:right; }
+    .remove-item { flex:0 0 34px; width:34px; height:34px; min-height:34px; margin:0; padding:0; border-radius:7px; background:#fff1f1; color:#c62828; font-size:19px; line-height:1; }
+    .add-item { width:100%; min-height:44px; margin-top:10px; border:1px dashed #667eea; background:#f5f6ff; color:#4c5dcc; font-size:14px; }
+    .action-bar { position:sticky; bottom:0; z-index:20; margin:16px -14px -14px; padding:10px 14px max(10px, env(safe-area-inset-bottom)); background:rgba(255,255,255,.98); border-top:1px solid #e7eaf2; box-shadow:0 -5px 18px rgba(20,30,60,.08); }
+    .action-bar .total-panel { margin:0; padding:8px 10px; }
+    .action-bar .close-service { margin-top:8px; }
+    .total-panel #totalOS { width:145px; font-size:20px; font-weight:800; text-align:right; color:#147a3d; border:0; background:transparent; }
+    .upload-content { border:2px dashed #9aa5e9; background:#f8f9ff; border-radius:11px; }
+    @media (min-width:701px) { .container { max-width:560px; } }
+    @media (max-width:480px) {
+      body { padding:0; }
+      .container { padding:12px 14px 0; }
+      .item-line { gap:7px 9px; padding:10px 0; }
+      .item-line input, .item-line select { min-height:38px; font-size:15px; }
+      .action-bar { margin-left:-14px; margin-right:-14px; }
+      .row { grid-template-columns:1fr; }
+      .items-heading .help-text { max-width:135px; text-align:right; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <script>
+    let materiaisCache = [];
+
+    // Carrega a lista de materiais do servidor e preenche os selects de materiais.
+    async function carregarMateriais() {
+      const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getTodosMateriais";
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+
+      if (!data.success || !Array.isArray(data.materiais)) {
+        console.error("Materiais não retornados");
+        return;
+      }
+      // Agrupar por categoria
+      const categorias = {};
+
+      data.materiais.forEach(item => {
+        if (!categorias[item.categoria]) {
+          categorias[item.categoria] = [];
+        }
+        categorias[item.categoria].push(item);
+      });
+
+      materiaisCache = data.materiais;
+
+
+
+      function preencherTodosSelects() {
+        document.querySelectorAll("select.material").forEach(select => {
+          // evita preencher duas vezes
+          if (select.dataset.carregado) return;
+
+          select.innerHTML = `<option value=".id">Produtos/Serviços</option>`;
+
+          Object.keys(categorias).forEach(cat => {
+            const optgroup = document.createElement("optgroup");
+            optgroup.label = cat;
+
+            categorias[cat].forEach(mat => {
+              const opt = document.createElement("option");
+              opt.value = mat.id;
+              opt.dataset.nome = mat.nome;
+              opt.textContent = mat.nome;
+              opt.dataset.valor = mat.valorFinal;
+              opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+              optgroup.appendChild(opt);
+            });
+
+            select.appendChild(optgroup);
+          });
+
+          select.dataset.carregado = "1"; // 👈 marca como preenchido
+        });
+      }
+      preencherTodosSelects();
+    }
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      window.location.href = "login.html";
+    }
+    carregarMateriais();
+
+    // Atualiza o relógio do cabeçalho exibindo data e hora formatadas.
+    function atualizarDataHora() {
+      const el = document.getElementById('dataHora');
+      if (!el) return; // evita erro
+
+      const agora = new Date();
+      const opcoes = {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      };
+
+      el.innerText = agora.toLocaleString('pt-BR', opcoes);
+    }
+
+    atualizarDataHora();
+    setInterval(atualizarDataHora, 1000);
+
+    let numeroOS = "";
+
+    // Busca o último número de OS disponível no servidor e atualiza o display.
+    async function obterUltimoNumeroOS() {
+      try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getLastOS");
+        const j = await res.json();
+
+        if (j.success) {
+          numeroOS = j.numero || "N/A";
+          const osDisplay = document.getElementById("osDisplay");
+          if (osDisplay) {
+            osDisplay.innerText = "OS #" + numeroOS;
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao obter número da OS:", e);
+      }
+    }
+    obterUltimoNumeroOS();
+  </script>
+
+
+  <div class="container">
+    <a href="../index.html">
+      <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+    <h2>Fechamento de Serviço</h2>
+    <div class="row">
+      <div id="osDisplay" style="font-size:18px;font-weight:bold;">
+        OS #
+      </div>
+      <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
+    </div>
+    <h3 class="section-title">Dados do cliente e veículo</h3>
+    <div class="row">
+      <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
+      <datalist id="listaClientes"></datalist>
+      <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
+    </div>
+    <div class="row">
+      <input type="text" id="vehiclePlate" placeholder="Placa do veículo (ex.: ABC1D23)" maxlength="8" autocapitalize="characters">
+      <select id="paymentMethod" class="payment-select" required>
+        <option value="">Tipo de pagamento</option>
+        <option value="Dinheiro">Dinheiro</option>
+        <option value="Pix">Pix</option>
+        <option value="Cartão de débito">Cartão de débito</option>
+        <option value="Cartão de crédito">Cartão de crédito</option>
+        <option value="Transferência">Transferência</option>
+        <option value="A faturar">A faturar</option>
+      </select>
+    </div>
+    <div class="items-heading">
+      <h3 class="section-title">Serviços realizados</h3>
+      <span class="help-text">Adicione cada serviço à lista</span>
+    </div>
+    <div id="itensTable">
+      <div class="item item-line">
+        <div class="item-top"><span class="item-number">ITEM 1</span><button type="button" class="remove-item" onclick="remover(this)" aria-label="Remover item">×</button></div>
+        <label class="material-field">Produto / serviço
+          <select class="material" onchange="aplicarValor(this)"><option value="">Carregando produtos...</option></select>
+        </label>
+        <label>Largura (cm)<input type="number" class="largura" value="100" min="0" inputmode="decimal"></label>
+        <label>Altura (cm)<input type="number" class="altura" value="100" min="0" inputmode="decimal"></label>
+        <label>Quantidade<input type="number" class="Quantidade" value="1" min="1" inputmode="numeric"></label>
+        <label>Valor por m² (R$)<input type="number" class="valor" min="0" step="0.01" inputmode="decimal"></label>
+        <div class="item-total"><label>Total do item<input class="total" readonly aria-label="Total do item"></label></div>
+      </div>
+    </div>
+    <button type="button" class="add-item" onclick="addItem()">＋ Adicionar outro serviço</button>
+
+    <br><br>
+    <div style="text-align: center; margin-bottom: 20px; font-size: 18px;">
+      <h3 class="section-title">Foto do serviço finalizado</h3>
+      <div id="preview"></div>
+      <label class="upload-box service-photo">
+        <input type="file" id="layoutUpload" accept="image/*" capture="environment"
+          style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;" hidden>
+        <div class="upload-content">
+          <span class="icon">📷</span>
+          <span class="text">📷 Anexar foto do serviço finalizado</span>
+        </div>
+      </label>
+
+    </div>
+
+    <div class="action-bar">
+      <div class="total-panel"><b>Total do serviço</b><input type="text" id="totalOS" readonly></div>
+      <button class="close-service" id="closeServiceBtn" onclick="salvarEgerar()">Fechar Serviço</button>
+    </div>
+
+
+    <div id="loader" style="display: none;">
+      <div
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999;">
+        <div style="background: #fff; padding: 20px 30px; border-radius: 8px; text-align: center;">
+          <div class="loader"
+            style="border: 6px solid #f3f3f3; border-top: 6px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;">
+          </div>
+        </div>
+      </div>
+      <style>
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+      </style>
+    </div>
+
+    <script>
+
+      let clientesCache = [];
+
+      // Carrega a lista de clientes do servidor e preenche o autocomplete.
+      async function carregarClientes() {
+        const res = await fetch(
+          "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getClientes"
+        );
+
+        const json = await res.json();
+
+        if (!json.success) {
+          console.error("Erro ao carregar clientes");
+          return;
+        }
+
+        clientesCache = json.clientes;
+
+        const datalist = document.getElementById("listaClientes");
+        datalist.innerHTML = "";
+
+        clientesCache.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.nome;          // 👈 aparece no autocomplete
+          opt.dataset.contato = c.contato;
+          datalist.appendChild(opt);
+        });
+      }
+
+      document.getElementById("client").addEventListener("change", () => {
+        const nome = document.getElementById("client").value;
+
+        const cliente = clientesCache.find(c => c.nome === nome);
+
+        if (cliente) {
+          document.getElementById("contact").value = cliente.contato || "";
+        }
+
+        formatarContato(document.getElementById("contact"));
+
+      });
+
+
+      carregarClientes();
+
+      // Adiciona uma nova linha compacta de serviço copiando a estrutura existente.
+      function addItem() {
+        const container = document.getElementById("itensTable");
+        const original = container.querySelector(".item");
+        const card = original.cloneNode(true);
+        card.querySelector(".item-number").textContent = `ITEM ${container.querySelectorAll(".item").length + 1}`;
+        card.querySelector(".material").selectedIndex = 0;
+        card.querySelector(".largura").value = 100;
+        card.querySelector(".altura").value = 100;
+        card.querySelector(".Quantidade").value = 1;
+        card.querySelector(".valor").value = "";
+        card.querySelector(".total").value = "0.00";
+        container.appendChild(card);
+        calcular();
+        card.querySelector(".material").focus();
+      }
+
+      // Formata o telefone com máscara brasileira.
+      function formatarContato(input) {
+        // remove tudo que não for número
+        let valor = input.value.replace(/\D/g, "");
+
+        // limita a 11 dígitos (DDD + celular)
+        valor = valor.substring(0, 11);
+
+        if (valor.length <= 10) {
+          // telefone fixo
+          valor = valor.replace(
+            /^(\d{2})(\d{4})(\d{0,4})/,
+            "($1) $2-$3"
+          );
+        } else {
+          // celular
+          valor = valor.replace(
+            /^(\d{2})(\d{5})(\d{0,4})/,
+            "($1) $2-$3"
+          );
+        }
+
+        input.value = valor;
+      }
+
+      // Remove o item selecionado e recalcula o total.
+      function remover(btn) {
+        const cards = document.querySelectorAll("#itensTable .item");
+        if (cards.length === 1) {
+          const card = cards[0];
+          card.querySelector(".material").selectedIndex = 0;
+          card.querySelector(".largura").value = 100;
+          card.querySelector(".altura").value = 100;
+          card.querySelector(".Quantidade").value = 1;
+          card.querySelector(".valor").value = "";
+          card.querySelector(".total").value = "0.00";
+        } else {
+          btn.closest(".item").remove();
+        }
+        document.querySelectorAll("#itensTable .item-number").forEach((el, i) => el.textContent = `ITEM ${i + 1}`);
+        calcular();
+      }
+
+      // Valida clientes e contatos antes de salvar e gerar o PDF.
+      async function salvarEgerar() {
+        const client = document.getElementById("client").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        const paymentMethod = document.getElementById("paymentMethod").value;
+        const photo = document.getElementById("layoutUpload").files[0];
+        if (!client || !contact) {
+          alert("Informe o cliente e o contato.");
+          return;
+        }
+        if (!paymentMethod) {
+          alert("Selecione o tipo de pagamento.");
+          return;
+        }
+        if (!photo) {
+          alert("Anexe uma foto do serviço finalizado.");
+          return;
+        }
+        const itensSelecionados = [...document.querySelectorAll(".item .material")].filter(el => el.value);
+        if (!itensSelecionados.length) {
+          alert("Adicione pelo menos um produto ou serviço.");
+          return;
+        }
+        const btn = document.getElementById("closeServiceBtn");
+        btn.disabled = true;
+        btn.textContent = "Fechando serviço...";
+        loadAnimation();
+        try {
+          const os = await salvarOS();
+          if (os) {
+            alert("Serviço fechado com sucesso! OS #" + os);
+            location.reload();
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Não foi possível fechar o serviço. Verifique a conexão e tente novamente.");
+        } finally {
+          hideAnimation();
+          btn.disabled = false;
+          btn.textContent = "Fechar Serviço";
+        }
+      }
+
+      // Arredonda qualquer valor para o múltiplo de 5 mais próximo.
+      function arredondarParaCinco(valor) {
+        return Math.ceil(valor / 5) * 5;
+      }
+
+      const input = document.getElementById("layoutUpload");
+      const preview = document.getElementById("preview");
+      const limiteMB = 10 * 1024 * 1024; // 10MB em bytes
+
+      // Controla o upload do layout e exibe preview da imagem selecionada.
+      input.addEventListener("change", () => {
+        preview.innerHTML = "";
+        const file = input.files[0];
+        if (!file) return;
+
+        // Verifica o tamanho do arquivo
+        if (file.size > 10 * 1024 * 1024) {
+          alert("A foto excede o limite de 10MB.");
+          input.value = "";
+          return;
+        }
+
+        if (file.type.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          img.alt = "Foto do serviço finalizado";
+          preview.appendChild(img);
+        } else {
+          alert("Selecione uma foto em formato de imagem.");
+          input.value = "";
+        }
+      });
+
+      // Reduz a imagem para tornar o envio mais leve.
+      async function reduzirImagem(file) {
+        console.time("reduzirImagem");
+        return new Promise((resolve) => {
+          const img = new Image();
+          const reader = new FileReader();
+
+          reader.onload = e => {
+            img.src = e.target.result;
+          };
+
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+
+            canvas.width = img.width / 2;
+            canvas.height = img.height / 2;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            resolve(canvas.toDataURL("image/png", 0.7));
+          };
+          console.timeEnd("reduzirImagem");
+
+          reader.readAsDataURL(file);
+        });
+      }
+
+
+
+      // Recalcula os totais da OS sempre que os campos de item mudam.
+      function calcular() {
+        let soma = 0;
+
+        document.querySelectorAll(".item").forEach(r => {
+          let largura = +r.querySelector(".largura").value || 0;
+          let altura = +r.querySelector(".altura").value || 0;
+          let qtd = +r.querySelector(".Quantidade").value || 1;
+          let valor = +r.querySelector(".valor").value || 0;
+
+          let area = (largura / 100) * (altura / 100);
+          let totalItem = area * qtd * valor;
+
+          // 🔹 MOSTRA O TOTAL REAL DO ITEM (SEM ARREDONDAR)
+          r.querySelector(".total").value = totalItem.toFixed(2);
+
+          soma += totalItem;
+        });
+
+        // ✅ ARREDONDA SÓ NO FINAL
+        const totalFinal = arredondarParaCinco(soma);
+
+        document.getElementById("totalOS").value =
+          "R$ " + totalFinal.toFixed(2);
+      }
+      document.getElementById("itensTable").addEventListener("input", calcular);
+
+      // Converte um arquivo para Base64, se necessário.
+      async function arquivoParaBase64(file) {
+        console.time("arquivoParaBase64");
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          console.timeEnd("arquivoParaBase64");
+        });
+      }
+
+      // Salva a OS com dados do cliente, layout e materiais.
+      async function salvarOS() {
+        console.time("salvarOS");
+        const client = document.getElementById("client").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+
+        if (!client || !contact) {
+          alert("Cliente e contato são obrigatórios");
+          return null;
+        }
+
+        const layoutFile = document.getElementById("layoutUpload").files[0];
+        let layoutFileName = "";
+        let layoutBase64 = "";
+
+        if (layoutFile) {
+          layoutFileName = layoutFile.name;
+          layoutBase64 = await reduzirImagem(layoutFile);
+          console.timeEnd("reduzirImagem");
+        }
+
+        // 📦 materiais
+        const materiais = [];
+        document.querySelectorAll(".item").forEach(r => {
+          materiais.push({
+            quantidade: Number(r.querySelector(".Quantidade")?.value || 0),
+            materialId: Number(r.querySelector(".material")?.value || 0),
+            materialNome: r.querySelector(".material").selectedOptions[0]?.textContent || "",
+            largura: Number(r.querySelector(".largura")?.value || 0),
+            altura: Number(r.querySelector(".altura")?.value || 0)
+          });
+        });
+
+
+        // 💰 total
+        let soma = 0;
+        document.querySelectorAll(".total").forEach(t => {
+          soma += Number(t.value) || 0;
+        });
+
+        const payload = {
+          action: "salvarOS",
+          token: localStorage.getItem("token") || "",
+          name: localStorage.getItem("name") || "",
+          client,
+          contact,
+          vehiclePlate: document.getElementById("vehiclePlate").value.trim().toUpperCase(),
+          paymentMethod: document.getElementById("paymentMethod").value,
+          total: arredondarParaCinco(soma),
+          layoutFileName,
+          layoutBase64,
+          completedPhotoFileName: layoutFileName,
+          materiais
+
+        };
+        console.log("PAYLOAD ENVIADO:", JSON.stringify(payload, null, 2));
+
+        const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+
+        console.time("fetchOS");
+
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+
+        console.timeEnd("fetchOS");
+
+        console.time("jsonOS");
+
+        const j = await res.json();
+
+        console.timeEnd("jsonOS");
+
+
+        if (!j.success) {
+          alert(j.message || "Erro ao salvar OS");
+          return null;
+        }
+
+        console.log("OS criada:", j.os);
+
+        numeroOS = j.os; // ✅ agora nunca vem undefined
+        return j.os;
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+
+      let layoutImg = null;
+      let layoutURL = null;
+
+      document.getElementById("layoutUpload").addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          alert("Selecione um arquivo de imagem.");
+          this.value = "";
+          return;
+        }
+
+        // limpa imagem anterior
+        if (layoutURL) URL.revokeObjectURL(layoutURL);
+
+        layoutURL = URL.createObjectURL(file);
+        layoutImg = new Image();
+        layoutImg.src = layoutURL;
+      });
+
+      function gerarQRCodeCanvas(texto, size = 120) {
+        return new Promise(resolve => {
+          const div = document.createElement("div");
+
+          new QRCode(div, {
+            text: texto,
+            width: size,
+            height: size,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+
+          setTimeout(() => {
+            const canvas = div.querySelector("canvas");
+            resolve(canvas);
+          }, 50);
+        });
+      }
+
+      async function gerarPDF() {
+        console.log("PDF iniciou");
+        console.time("gerarPDF");
+        const { jsPDF } = window.jspdf
+        const pdf = new jsPDF({
+          compress: true
+        });
+
+        /* ======================
+           PÁGINA 1 — ORDEM DE SERVIÇO
+        ====================== */
+
+        pdf.addImage("../Doc/MODELO02.jpg", "JPEG", 0, 0, 215, 297)
+
+        pdf.setFont("helvetica", "bold")
+        pdf.setTextColor(0, 0, 150)
+        pdf.setFontSize(12)
+        pdf.text(client.value, 45, 88)
+        pdf.text(contact.value, 35, 95)
+
+        let y = 119
+
+        document.querySelectorAll(".item").forEach(item => {
+          const desc = item.querySelector(".material")?.selectedOptions[0]?.textContent || ""
+          const largura = item.querySelector(".largura")?.value || ""
+          const altura = item.querySelector(".altura")?.value || ""
+
+          const texto = `${desc} ${largura}x${altura}`.trim()
+
+          if (texto) {
+            pdf.text(texto, 13, y)
+            y += 7
+          }
+
+          const qtdRaw = item.querySelector(".Quantidade")?.value || "0";
+          const qtd = qtdRaw.toString().padStart(2, "0");
+
+          pdf.text(qtd, 163, y - 7); // 👈 AGORA APARECE (01, 02, etc)
+          const valorRaw = item.querySelector(".valor")?.value || "0";
+          const valor = Number(valorRaw.replace(",", "."));
+
+          const totalItem = Number(qtd) * Number(valor) * (Number(largura) / 100) * (Number(altura) / 100);
+
+          if (!isNaN(valor)) {
+            pdf.text("R$ " + valor.toFixed(2), 134, y - 7);
+          }
+
+          if (!isNaN(totalItem)) {
+            pdf.text("R$ " + totalItem.toFixed(2), 181, y - 7);
+          }
+        })
+
+        pdf.text(totalOS.value, 179, 174)
+
+        pdf.setFontSize(14)
+        pdf.text(String(numeroOS), 23, 75)
+        pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75)
+
+        pdf.setFontSize(10)
+        pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289)
+
+        pdf.setFontSize(16)
+        pdf.text(localStorage.getItem("name") || "", 40, 282)
+
+        desenharImagem01(pdf);
+
+
+
+        async function desenharImagem01(pdf) {
+          let alturaImg = 70;
+          let larguraImg = alturaImg * (layoutImg.width / layoutImg.height);
+
+          if (larguraImg > 170) {
+            const scale = 170 / larguraImg;
+            larguraImg = 170;
+            alturaImg *= scale;
+          }
+
+          if (larguraImg < 20) {
+            larguraImg = 20;
+            alturaImg = larguraImg * (layoutImg.height / layoutImg.width);
+          }
+
+          const x = (210 - larguraImg) / 2;
+          pdf.addImage(layoutImg, "PNG", x, 196, larguraImg, alturaImg);
+          await gerarPagina2(pdf);
+        }
+
+              function rotacionarImagem(imgOriginal) {
+
+        return new Promise((resolve) => {
+
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+
+          canvas.width = imgOriginal.height;
+          canvas.height = imgOriginal.width;
+
+          ctx.translate(canvas.width, 0);
+          ctx.rotate(Math.PI / 2);
+
+          ctx.drawImage(imgOriginal, 0, 0);
+
+          const novaImg = new Image();
+
+          novaImg.onload = () => resolve(novaImg);
+
+          novaImg.src = canvas.toDataURL("image/png");
+
+        });
+
+      }
+      async function desenharImagem02(pdf) {
+
+        const areaX = 10;
+        const areaY = 15;
+        const areaW = 100;
+        const areaH = 220;
+
+        let img = layoutImg;
+
+        // gira em canvas nos dois casos se for horizontal ou se for quadrado
+        if (img.width >= img.height) {
+          img = await rotacionarImagem(img);
+        }
+
+        const imgW = img.width;
+        const imgH = img.height;
+
+        const scale = Math.min(
+          areaW / imgW,
+          areaH / imgH
+        );
+
+        const drawW = imgW * scale;
+        const drawH = imgH * scale;
+
+        const x = areaX + (areaW - drawW) / 2;
+        const y = areaY + (areaH - drawH) / 2;
+
+        pdf.addImage(
+          img,
+          "PNG",
+          x,
+          y,
+          drawW,
+          drawH
+        );
+      }
+
+        /* ======================
+           FUNÇÃO INTERNA — PÁGINA 2
+        ====================== */
+        async function gerarPagina2(pdf) {
+
+          const materiais = [];
+          document.querySelectorAll(".item").forEach(r => {
+            const qtd = Number(r.querySelector(".Quantidade")?.value || 0);
+            const mat = r.querySelector(".material")?.selectedOptions[0]?.textContent || "";
+            const alt = r.querySelector(".altura")?.value || "";
+            const lar = r.querySelector(".largura")?.value || "";
+
+            if (mat) {
+              materiais.push(`(x${qtd}) ${mat} ${lar}x${alt}`);
+            }
+          });
+          const nomeCliente = document.getElementById("client").value;
+          const contatoCliente = document.getElementById("contact").value;
+
+
+
+          const urlWhats =
+            `https://quodlibetical-nonaddicted-devorah.ngrok-free.dev/html/impressor.html?os=${numeroOS}`;
+
+          pdf.addPage();
+          pdf.addImage("../Doc/LAYOUT02.jpg", "JPEG", 0, 0, 215, 297);
+          pdf.rect(10, 20, 125, 240);
+
+          // 🔳 QR CODE
+          const qrCanvas = await gerarQRCodeCanvas(urlWhats, 120);
+          pdf.addImage(qrCanvas, "PNG", 147, 180, 31, 31);
+
+          pdf.setFontSize(10);
+          pdf.text("Pedido pronto", 150, 279);
+
+          // TEXTOS LATERAIS
+          pdf.setFontSize(14);
+          pdf.text(nomeCliente, 166, 55, { angle: 270 });
+          pdf.text(contatoCliente, 155, 42, { angle: 270 });
+          pdf.text(String(numeroOS), 188, 24, { angle: 270 });
+          pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
+          console.log(layoutImg.width);
+          console.log(layoutImg.height);
+          console.log(layoutImg.complete);
+          await desenharImagem02(pdf);
+
+          console.time("pdf.output");
+          const blob = pdf.output("blob");
+          enviarParaImpressao(blob);
+
+
+          console.timeEnd("pdf.output");
+          pdf.save(`ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}.pdf`);
+
+
+        }
+
+
+        async function enviarParaImpressao(pdfBlob) {
+          console.time("impressao");
+
+          const printerName = "FRENTE"; // 🔥 NOME DA IMPRESSORA AQUI
+
+          console.log("file", pdfBlob, "imprima.pdf");
+          console.log("Impressora:", printerName);
+
+          const formData = new FormData();
+          formData.append("file", pdfBlob, `OS_${numeroOS}.pdf`);
+          formData.append("printer", "FRENTE"); // 🔥 ALTERAR AQUI
+          formData.append("copies", 1);
+
+          try {
+            await fetch("https://10.0.1.230:3000/print", {
+              method: "POST",
+              body: formData
+            });
+            console.timeEnd("impressao");
+            hideAnimation();
+
+          } catch (error) {
+            console.timeEnd("impressao");
+            hideAnimation();
+            console.error("Erro ao imprimir:", error);
+            alert("Erro ao enviar para impressora");
+          }
+
+          setTimeout(() => {
+            location.reload();
+          }, 3000);
+        }
+
+      }
+
+
+
+      function aplicarValor(select) {
+        const tr = select.closest(".item");
+        if (!tr) return;
+
+        const opt = select.selectedOptions[0];
+        if (!opt) return;
+
+        const modo = document.getElementById("modoPreco")?.value || "final";
+        let valor = modo === "terceiro"
+          ? Number(opt.dataset.valorTerceiro) || 0
+          : Number(opt.dataset.valor) || 0;
+
+        tr.querySelector(".valor").value = valor.toFixed(0);
+        calcular();
+      }
+
+
+      // chama ao carregar a página
+      carregarMateriais();
+    </script>
+    <script>
+
+
+
+      function loadAnimation() {
+        const loader = document.getElementById("loader");
+        loader.style.display = "block";
+      }
+      function hideAnimation() {
+        const loader = document.getElementById("loader");
+        loader.style.display = "none";
+      }
+    </script>
+
+</body>
+
+</html>

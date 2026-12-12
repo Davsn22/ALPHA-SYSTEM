@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordem de Serviço</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 15px;
+    }
+
+    .row-3 {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .row-3 input {
+      width: 400px;
+      height: 60px;
+      border-radius: 5px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .row input {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    select.material {
+      width: 100%;
+      padding: 10px 38px 10px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #d0d5ff;
+      background-color: #f7f8ff;
+      color: #333;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: all 0.25s ease;
+    }
+
+    select.material:hover {
+      border-color: #667eea;
+    }
+
+    select.material:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, .25);
+    }
+
+
+    .row input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th {
+      background: #667eea;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      border: 1px solid #eee;
+      padding: 10px;
+    }
+
+    td input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    td input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    #itens {
+      width: 100%;
+      table-layout: fixed;
+      /* ESSENCIAL */
+    }
+
+    /* 1️⃣ Descritivo (MAIOR) */
+    #itens th:nth-child(1),
+    #itens td:nth-child(1) {
+      width: 38%;
+    }
+
+    .upload-box {
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .upload-content {
+      border: 2px dashed #4f46e5;
+      border-radius: 12px;
+      padding: 20px 30px;
+      text-align: center;
+      color: #4f46e5;
+      font-weight: 600;
+      transition: 0.2s;
+      background: #f8f9ff;
+
+    }
+
+    .upload-content:hover {
+      background: #eef0ff;
+      transform: scale(1.02);
+
+    }
+
+    #preview {
+      margin-top: 15px;
+      flex: 1;
+
+    }
+
+    #preview img {
+      max-height: 300px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 15);
+      margin-bottom: 20px;
+      flex: 1;
+
+    }
+
+    /* 2️⃣ Tamanho */
+    #itens th:nth-child(2),
+    #itens td:nth-child(2) {
+      width: 18%;
+    }
+
+    /* 3️⃣ Quantidade (MENOR) */
+    #itens th:nth-child(3),
+    #itens td:nth-child(3) {
+      width: 8%;
+      text-align: center;
+    }
+
+    /* 4️⃣ Valor Unit */
+    #itens th:nth-child(4),
+    #itens td:nth-child(4) {
+      width: 12%;
+    }
+
+    /* 5️⃣ Total */
+    #itens th:nth-child(5),
+    #itens td:nth-child(5) {
+      width: 12%;
+    }
+
+    /* 6️⃣ Ação (botão remover) */
+    #itens th:nth-child(6),
+    #itens td:nth-child(6) {
+      width: 4%;
+      text-align: center;
+    }
+
+
+    button {
+      padding: 10px 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-top: 15px;
+    }
+
+    button:nth-of-type(1) {
+      background: #667eea;
+      color: white;
+    }
+
+    button:nth-of-type(1):hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:nth-of-type(2) {
+      background: #28a745;
+      color: white;
+      width: 100%;
+      font-size: 16px;
+      padding: 12px;
+    }
+
+    button:nth-of-type(2):hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    td button {
+      background: #dc3545;
+      color: white;
+      padding: 6px 10px;
+      font-size: 12px;
+      width: auto;
+    }
+
+    td button:hover {
+      background: #c82333;
+    }
+
+    #totalOS {
+      padding: 10px;
+      border: 2px solid #667eea;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    b {
+      color: #333;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+
+      body {
+        padding: 10px;
+      }
+
+      .container {
+        padding: 15px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      /* 🔹 ROW vira coluna */
+      .row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .row-3 {
+        flex-direction: column;
+        gap: 10px;
+        margin: 0 50px;
+      }
+
+      .row-3 input {
+        width: 100%;
+        height: 48px;
+      }
+
+      /* 🔹 Inputs maiores no mobile */
+      .row input,
+      select.material {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      /* 🔹 Tabela vira scroll horizontal */
+      table {
+        display: grid;
+        grid-template-columns: repeat();
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      #itens {
+        min-width: 700px;
+      }
+
+      th,
+      td {
+        padding: 8px;
+        font-size: 16px;
+      }
+
+      td input {
+        font-size: 14px;
+      }
+
+      /* 🔹 Botões full width */
+      button {
+        width: 100%;
+        font-size: 15px;
+      }
+
+      td button {
+        width: 100%;
+        font-size: 12px;
+      }
+
+      /* 🔹 Upload mais amigável */
+      .upload-content {
+        padding: 15px;
+        font-size: 14px;
+      }
+
+      #preview img {
+        max-height: 200px;
+        width: 100%;
+      }
+
+      /* 🔹 Total OS mais visível */
+      #totalOS {
+        width: 100%;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reciboFundo" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:999;
+">
+
+    <div style="
+    background:#fff;
+    width:600px;
+    padding:20px;
+    border-radius:8px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    font-family:Arial;
+  ">
+
+      <!-- Cabeçalho -->
+      <div style="text-align:center; margin-bottom:10px;">
+        <img src="../img/HEAD.png" style="max-width:100%;">
+        <h2>RECIBO</h2>
+      </div>
+
+      <p>
+        Recebi do(a) Sr.(a) <strong id="rClient"></strong><br><br>
+        A importância de <strong>R$ <span id="rTotalOS"></span></strong><br><br>
+        Referente a(o): <strong id="rDescritivo"></strong>
+      </p>
+
+      <br><br>
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div>
+          Santa Inês-MA <span id="rData"></span>
+        </div>
+
+        <div style="text-align:center;">
+          _____________________________<br>
+          Assinatura / Carimbo
+        </div>
+      </div>
+
+      <br>
+      <button onclick="window.print()">Imprimir</button>
+      <button onclick="fecharRecibo()">Fechar</button>
+
+    </div>
+  </div>
+  <script>
+    let materiaisCache = [];
+
+    // Carrega a lista de materiais do servidor e preenche os selects de materiais.
+    async function carregarMateriais() {
+      const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getTodosMateriais";
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+
+      if (!data.success || !Array.isArray(data.materiais)) {
+        console.error("Materiais não retornados");
+        return;
+      }
+      // Agrupar por categoria
+      const categorias = {};
+
+      data.materiais.forEach(item => {
+        if (!categorias[item.categoria]) {
+          categorias[item.categoria] = [];
+        }
+        categorias[item.categoria].push(item);
+      });
+
+      materiaisCache = data.materiais;
+
+
+
+      function preencherTodosSelects() {
+        document.querySelectorAll("select.material").forEach(select => {
+          // evita preencher duas vezes
+          if (select.dataset.carregado) return;
+
+          select.innerHTML = `<option value=".id">Produtos/Serviços</option>`;
+
+          Object.keys(categorias).forEach(cat => {
+            const optgroup = document.createElement("optgroup");
+            optgroup.label = cat;
+
+            categorias[cat].forEach(mat => {
+              const opt = document.createElement("option");
+              opt.value = mat.id;
+              opt.dataset.nome = mat.nome;
+              opt.textContent = mat.nome;
+              opt.dataset.valor = mat.valorFinal;
+              opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+              optgroup.appendChild(opt);
+            });
+
+            select.appendChild(optgroup);
+          });
+
+          select.dataset.carregado = "1"; // 👈 marca como preenchido
+        });
+      }
+      preencherTodosSelects();
+    }
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      window.location.href = "login.html";
+    }
+    carregarMateriais();
+
+    // Atualiza o relógio do cabeçalho exibindo data e hora formatadas.
+    function atualizarDataHora() {
+      const el = document.getElementById('dataHora');
+      if (!el) return; // evita erro
+
+      const agora = new Date();
+      const opcoes = {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      };
+
+      el.innerText = agora.toLocaleString('pt-BR', opcoes);
+    }
+
+    atualizarDataHora();
+    setInterval(atualizarDataHora, 1000);
+
+    let numeroOS = "";
+
+    // Busca o último número de OS disponível no servidor e atualiza o display.
+    async function obterUltimoNumeroOS() {
+      try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getLastOS");
+        const j = await res.json();
+
+        if (j.success) {
+          numeroOS = j.numero || "N/A";
+          const osDisplay = document.getElementById("osDisplay");
+          if (osDisplay) {
+            osDisplay.innerText = "OS #" + numeroOS;
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao obter número da OS:", e);
+      }
+    }
+    obterUltimoNumeroOS();
+  </script>
+
+
+  <div class="container">
+    <a href="../index.html">
+      <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+    <h2>Gerar Ordem de Serviço</h2>
+    <div class="row">
+      <div id="osDisplay" style="font-size:18px;font-weight:bold;">
+        OS #
+      </div>
+      <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
+    </div>
+    <div class="row">
+      <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
+      <datalist id="listaClientes"></datalist>
+      <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;
+  text-align: center;">DESCRITIVO</th>
+          <th style="width: 15%;
+  text-align: center;">TAMANHO</th>
+
+          <th style="width: 7%;
+  text-align: center;">QUANT.</th>
+          <th style="width: 12%;
+  text-align: center;">VALOR UN</th>
+          <th style="width: 12%;
+  text-align: center;">VALOR TOTAL</th>
+          <th style="width: 5%;"> </th>
+        </tr>
+      </thead>
+      <tbody id="itensTable">
+        <tr class="item">
+          <td>
+            <select class="material" onchange="aplicarValor(this)"
+              style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+              <option value="">Produtos/Serviços</option>
+            </select>
+          </td>
+          <td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+            <label>Largura<input type="number" class="largura" value="100"
+                style="width: 60px; margin-left: 5px;"></label>
+            <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
+          </td>
+          <td><input type="number" class="Quantidade" value="1"></td>
+          <td><input type="number" class="valor"></td>
+          <td><input class="total" readonly></td>
+          <td><button onclick="remover(this)">X</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <button onclick="addItem()">+ Item</button>
+
+    <br><br>
+    <b style="display: flex; align-items: center; gap: 10px; justify-content: center;">Total OS:
+      <input type="text" id="totalOS" readonly>
+      <button onclick="abrirRecibo()" style="margin-left:10px;">Gerar Recibo</button>
+    </b>
+    <br><br>
+    <div style="text-align: center; margin-bottom: 20px; font-size: 18px;">
+      <div id="preview"></div>
+      <label class="upload-box">
+        <input type="file" id="layoutUpload" accept="image/png,.png"
+          style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;" hidden>
+        <div class="upload-content">
+          <span class="icon">📂</span>
+          <span class="text">Selecione seu arquivo</span>
+        </div>
+      </label>
+
+    </div>
+    <br><br>
+    <button onclick="salvarEgerar()">Gerar PDF</button>
+  </div>
+
+  <script>
+
+    let clientesCache = [];
+
+    // Carrega a lista de clientes do servidor e preenche o autocomplete.
+    async function carregarClientes() {
+      const res = await fetch(
+        "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getClientes"
+      );
+
+      const json = await res.json();
+
+      if (!json.success) {
+        console.error("Erro ao carregar clientes");
+        return;
+      }
+
+      clientesCache = json.clientes;
+
+      const datalist = document.getElementById("listaClientes");
+      datalist.innerHTML = "";
+
+      clientesCache.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.nome;          // 👈 aparece no autocomplete
+        opt.dataset.contato = c.contato;
+        datalist.appendChild(opt);
+      });
+    }
+
+    document.getElementById("client").addEventListener("change", () => {
+      const nome = document.getElementById("client").value;
+
+      const cliente = clientesCache.find(c => c.nome === nome);
+
+      if (cliente) {
+        document.getElementById("contact").value = cliente.contato || "";
+      }
+
+      formatarContato(document.getElementById("contact"));
+
+    });
+
+
+    carregarClientes();
+
+    // Cria uma nova linha de item na tabela.
+    function addItem() {
+      const tr = document.createElement("tr")
+      tr.className = "item"
+      tr.innerHTML = `
+<td>
+  <select class="material" onchange="aplicarValor(this)" style="display: flex; gap: 10px; align-items: center; justify-content: center;" >
+    <option value="">Produtos/Serviços</option>
+    <optgroup label="BOBINAS"><option value="PAPEL 150cm" data-valor="25" data-valor-terceiro="20">PAPEL 150cm</option><option value="LONA" data-valor="70" data-valor-terceiro="45">LONA</option><option value="IMPRESSÃO NO ADESIVO PROFISSIONAL" data-valor="90" data-valor-terceiro="45">IMPRESSÃO NO ADESIVO PROFISSIONAL</option><option value="IMPRESSÃO NO ADESIVO COMUM" data-valor="70" data-valor-terceiro="35">IMPRESSÃO NO ADESIVO COMUM</option><option value="IMPRESSÃO EM ADESIVO PERFURADO 106" data-valor="110" data-valor-terceiro="90">IMPRESSÃO EM ADESIVO PERFURADO 106</option><option value="BRANCO PROFISSIONAL 127cm Não impresso" data-valor="50" data-valor-terceiro="45">BRANCO PROFISSIONAL 127cm Não impresso</option><option value="BRANCO PROFISSIONAL 106cm Não impresso" data-valor="35" data-valor-terceiro="30">BRANCO PROFISSIONAL 106cm Não impresso</option><option value="BRANCO COMUM 127cm Não impresso" data-valor="40" data-valor-terceiro="35">BRANCO COMUM 127cm Não impresso</option><option value="BRANCO COMUM 106cm Não impresso" data-valor="30" data-valor-terceiro="25">BRANCO COMUM 106cm Não impresso</option><option value="CARTELA DE ADESIVOS 5X5 350 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 5X5 350 unidades</option><option value="CARTELA DE ADESIVOS 4X4 600 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 4X4 600 unidades</option><option value="CARTELA DE ADESIVOS 3X3 1000 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 3X3 1000 unidades</option><option value="HOLOGRÁFICO 122cm" data-valor="100" data-valor-terceiro="70">HOLOGRÁFICO 122cm</option><option value="MASCARA TRANSFERENCIA" data-valor="25" data-valor-terceiro="20">MASCARA TRANSFERENCIA</option><option value="MASCARA NEGRA" data-valor="30" data-valor-terceiro="25">MASCARA NEGRA</option><option value="BANNER" data-valor="90" data-valor-terceiro="0">BANNER</option><option value="ADESIVO VINIL VERMELHO RUBI" data-valor="100" data-valor-terceiro="80">ADESIVO VINIL VERMELHO RUBI</option><option value="ADESIVO VINIL VERMELHO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL VERMELHO</option><option value="ADESIVO VINIL VERDE LIMÃO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL VERDE LIMÃO</option><option value="ADESIVO VINIL TRANS 127" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL TRANS 127</option><option value="ADESIVO VINIL TRANS 106" data-valor="30" data-valor-terceiro="25">ADESIVO VINIL TRANS 106</option><option value="ADESIVO VINIL PRETO FOSCO" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL PRETO FOSCO</option><option value="ADESIVO VINIL PRETO BRILHOSO" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL PRETO BRILHOSO</option><option value="ADESIVO VINIL PRATA" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL PRATA</option><option value="ADESIVO VINIL GRAFITE" data-valor="45" data-valor-terceiro="40">ADESIVO VINIL GRAFITE</option><option value="ADESIVO VINIL BLACK PIANO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL BLACK PIANO</option><option value="ADESIVO VINIL 4D CARBON" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL 4D CARBON</option><option value="ADESIVO TIJOLOS" data-valor="65" data-valor-terceiro="50">ADESIVO TIJOLOS</option><option value="ADESIVO RIPADO" data-valor="65" data-valor-terceiro="50">ADESIVO RIPADO</option><option value="ADESIVO JATEADO TRANS" data-valor="35" data-valor-terceiro="28">ADESIVO JATEADO TRANS</option><option value="ADESIVO AMADEIRADO" data-valor="65" data-valor-terceiro="50">ADESIVO AMADEIRADO</option></optgroup>
+    <optgroup label="PAPELARIA"><option value="ARTE" data-valor="20" data-valor-terceiro="0">ARTE</option><option value="CARTÃO DE VISITA Papel Cartão 4X1" data-valor="70" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão 4X1</option><option value="CARTÃO DE VISITA Papel Cartão 4X4" data-valor="90" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão 4X4</option><option value="CARTÃO DE VISITA Papel Cartão FRONTAL" data-valor="60" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão FRONTAL</option><option value="IMPRESSÃO EM PAPEL  CARTÃO 01 A3" data-valor="12" data-valor-terceiro="6">IMPRESSÃO EM PAPEL  CARTÃO 01 A3</option><option value="IMPRESSÃO EM PAPEL  COUCHÊ A4" data-valor="12" data-valor-terceiro="6">IMPRESSÃO EM PAPEL  COUCHÊ A4</option><option value="IMPRESSÃO EM PAPEL ADESIVO FOTOGRÁFICO A4" data-valor="8" data-valor-terceiro="8">IMPRESSÃO EM PAPEL ADESIVO FOTOGRÁFICO A4</option><option value="IMPRESSÃO EM PAPEL CARTÃO 01 A4" data-valor="8" data-valor-terceiro="4">IMPRESSÃO EM PAPEL CARTÃO 01 A4</option><option value="IMPRESSÃO EM PAPEL COUCHÊ A3" data-valor="14" data-valor-terceiro="7">IMPRESSÃO EM PAPEL COUCHÊ A3</option><option value="IMPRESSÃO EM PAPEL FOTOGRÁFICO A4" data-valor="6" data-valor-terceiro="3">IMPRESSÃO EM PAPEL FOTOGRÁFICO A4</option><option value="IMPRESSÃO EM PAPEL SULFITE A4" data-valor="2" data-valor-terceiro="1">IMPRESSÃO EM PAPEL SULFITE A4</option><option value="PULSEIRAS DE FESTA 100 Unidades" data-valor="90" data-valor-terceiro="90">PULSEIRAS DE FESTA 100 Unidades</option><option value="ENCADERNAÇÃO" data-valor="15" data-valor-terceiro="15">ENCADERNAÇÃO</option><option value="BLOCOS PRA RIFA ENUMERADOS 100UN" data-valor="10" data-valor-terceiro="0">BLOCOS PRA RIFA ENUMERADOS 100UN</option></optgroup>
+    <optgroup label="PLACAS"><option value="ACRILICO TRANSPARENTE" data-valor="800" data-valor-terceiro="0">ACRILICO TRANSPARENTE</option><option value="PLACA PIX ADESIVADA 10x15" data-valor="50" data-valor-terceiro="0">PLACA PIX ADESIVADA 10x15</option><option value="PS ADESIVADO" data-valor="300" data-valor-terceiro="0">PS ADESIVADO</option><option value="PVC EXPANDIDO" data-valor="400" data-valor-terceiro="0">PVC EXPANDIDO</option><option value="PLACA E PS 2mm" data-valor="200" data-valor-terceiro="0">PLACA E PS 2mm</option><option value="PLACA EM ACM" data-valor="500" data-valor-terceiro="0">PLACA EM ACM</option><option value="MEDALHAS 5X5cm" data-valor="8" data-valor-terceiro="0">MEDALHAS 5X5cm</option><option value="TROFÉU 26cm" data-valor="50" data-valor-terceiro="0">TROFÉU 26cm</option><option value="TROFÉU 21cm" data-valor="30" data-valor-terceiro="0">TROFÉU 21cm</option><option value="TROFÉU 18cm" data-valor="25" data-valor-terceiro="0">TROFÉU 18cm</option></optgroup>
+    <optgroup label="SERRALHERIA"><option value="CAVALETE 70x100" data-valor="250" data-valor-terceiro="0">CAVALETE 70x100</option><option value="TOTEM 80X200cm" data-valor="400" data-valor-terceiro="0">TOTEM 80X200cm</option><option value="PLACA EM LONA" data-valor="150" data-valor-terceiro="0">PLACA EM LONA</option><option value="TINTA BRANCO NEVE" data-valor="95" data-valor-terceiro="0">TINTA BRANCO NEVE</option><option value="MASSA ACRÍLICA" data-valor="95" data-valor-terceiro="0">MASSA ACRÍLICA</option><option value="MASSA CORRIDA" data-valor="70" data-valor-terceiro="0">MASSA CORRIDA</option></optgroup>
+    <optgroup label="SERVICOS"><option value="RETIRADA DE ADESIVO" data-valor="15" data-valor-terceiro="0">RETIRADA DE ADESIVO</option><option value="APLICAÇÃO DE ADESIVO" data-valor="20" data-valor-terceiro="0">APLICAÇÃO DE ADESIVO</option><option value="APLICAÇÃO DE ADESIVO EM ALTURA" data-valor="50" data-valor-terceiro="0">APLICAÇÃO DE ADESIVO EM ALTURA</option><option value="DESLOCAMENTO POR KM" data-valor="2" data-valor-terceiro="0">DESLOCAMENTO POR KM</option></optgroup> 
+  </select>
+</td>
+<td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+  <label>Largura<input type="number" class="largura" value="100" style="width: 60px; margin-left: 5px;"></label>
+  <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
+</td>
+<td><input type="number" class="Quantidade" value="1"></td>
+<td><input type="number" class="valor"></td>
+<td><input class="total" readonly></td>
+<td><button onclick="remover(this)">X</button></td>`
+      document.getElementById("itensTable").appendChild(tr)
+      calcular()
+      // Preenche o novo select com os materiais disponíveis
+      const select = tr.querySelector("select.material");
+      if (select) {
+        select.innerHTML = `<option value="">Produtos/Serviços</option>`;
+
+        materiaisCache.forEach(mat => {
+          const opt = document.createElement("option");
+          opt.dataset.nome = mat.nome;
+          opt.textContent = mat.nome;
+          opt.dataset.valor = mat.valorFinal;
+          opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+          select.appendChild(opt);
+        });
+
+        select.dataset.carregado = "1"; // 👈 marca como preenchido
+      }
+    }
+
+    // Formata o telefone com máscara brasileira.
+    function formatarContato(input) {
+      // remove tudo que não for número
+      let valor = input.value.replace(/\D/g, "");
+
+      // limita a 11 dígitos (DDD + celular)
+      valor = valor.substring(0, 11);
+
+      if (valor.length <= 10) {
+        // telefone fixo
+        valor = valor.replace(
+          /^(\d{2})(\d{4})(\d{0,4})/,
+          "($1) $2-$3"
+        );
+      } else {
+        // celular
+        valor = valor.replace(
+          /^(\d{2})(\d{5})(\d{0,4})/,
+          "($1) $2-$3"
+        );
+      }
+
+      input.value = valor;
+    }
+
+    // Remove o item selecionado e recalcula o total.
+    function remover(btn) {
+      btn.closest("tr").remove()
+      calcular()
+    }
+
+    // Valida clientes e contatos antes de salvar e gerar o PDF.
+    async function salvarEgerar() {
+      const client = document.getElementById("client").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+
+      if (!client || !contact) {
+        alert("Cliente e contato são obrigatórios.");
+        return; // ❌ não salva e não gera PDF
+      }
+
+      await salvarOS(); // só chega aqui se passou na validação
+      gerarPDF();
+    }
+
+    // Arredonda qualquer valor para o múltiplo de 5 mais próximo.
+    function arredondarParaCinco(valor) {
+      return Math.ceil(valor / 5) * 5;
+    }
+
+    const input = document.getElementById("layoutUpload");
+    const preview = document.getElementById("preview");
+    const limiteMB = 5 * 1024 * 1024; // 5MB em bytes
+
+    // Controla o upload do layout e exibe preview da imagem selecionada.
+    input.addEventListener("change", () => {
+      preview.innerHTML = "";
+      const file = input.files[0];
+      if (!file) return;
+
+      // Verifica o tamanho do arquivo
+      if (file.size > limiteMB) {
+        alert("O arquivo excede o limite de 5MB.");
+        input.value = "";
+        return;
+      }
+
+      // 🖼️ Imagem
+      if (file.type === "image/png") {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+      }
+      // 📄 PDF
+      else if (file.type === "application/pdf") {
+        preview.innerHTML = "📄 PDF selecionado";
+      } else {
+        alert("Formato inválido");
+        input.value = "";
+      }
+    });
+
+    // Reduz a imagem para tornar o envio mais leve.
+    async function reduzirImagem(file) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const reader = new FileReader();
+
+        reader.onload = e => {
+          img.src = e.target.result;
+        };
+
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+
+          canvas.width = img.width / 2;
+          canvas.height = img.height / 2;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          resolve(canvas.toDataURL("image/png", 0.7));
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+
+
+    // Recalcula os totais da OS sempre que os campos de item mudam.
+    function calcular() {
+      let soma = 0;
+
+      document.querySelectorAll(".item").forEach(r => {
+        let largura = +r.querySelector(".largura").value || 0;
+        let altura = +r.querySelector(".altura").value || 0;
+        let qtd = +r.querySelector(".Quantidade").value || 1;
+        let valor = +r.querySelector(".valor").value || 0;
+
+        let area = (largura / 100) * (altura / 100);
+        let totalItem = area * qtd * valor;
+
+        // 🔹 MOSTRA O TOTAL REAL DO ITEM (SEM ARREDONDAR)
+        r.querySelector(".total").value = totalItem.toFixed(2);
+
+        soma += totalItem;
+      });
+
+      // ✅ ARREDONDA SÓ NO FINAL
+      const totalFinal = arredondarParaCinco(soma);
+
+      document.getElementById("totalOS").value =
+        "R$ " + totalFinal.toFixed(2);
+    }
+    document.getElementById("itensTable").addEventListener("input", calcular);
+
+    // Converte um arquivo para Base64, se necessário.
+    async function arquivoParaBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Salva a OS com dados do cliente, layout e materiais.
+    async function salvarOS() {
+
+      const client = document.getElementById("client").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+
+      if (!client || !contact) {
+        alert("Cliente e contato são obrigatórios");
+        return null;
+      }
+
+      const layoutFile = document.getElementById("layoutUpload").files[0];
+      let layoutFileName = "";
+      let layoutBase64 = "";
+
+      if (layoutFile) {
+        layoutFileName = layoutFile.name;
+        layoutBase64 = await reduzirImagem(layoutFile);
+      }
+
+      // 📦 materiais
+      const materiais = [];
+      document.querySelectorAll(".item").forEach(r => {
+        materiais.push({
+          quantidade: Number(r.querySelector(".Quantidade")?.value || 0),
+          materialId: Number(r.querySelector(".material")?.value || 0),
+          materialNome: r.querySelector(".material").selectedOptions[0]?.textContent || "",
+          largura: Number(r.querySelector(".largura")?.value || 0),
+          altura: Number(r.querySelector(".altura")?.value || 0)
+        });
+      });
+
+
+      // 💰 total
+      let soma = 0;
+      document.querySelectorAll(".total").forEach(t => {
+        soma += Number(t.value) || 0;
+      });
+
+      const payload = {
+        action: "salvarOS",
+        token: localStorage.getItem("token") || "",
+        name: localStorage.getItem("name") || "",
+        client,
+        contact,
+        total: arredondarParaCinco(soma),
+        layoutFileName,
+        layoutBase64,
+        materiais // 👈 JSON puro
+
+      };
+      console.log("PAYLOAD ENVIADO:", JSON.stringify(payload, null, 2));
+
+      const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+
+      const res = await fetch(url, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+
+      const j = await res.json();
+
+      if (!j.success) {
+        alert(j.message || "Erro ao salvar OS");
+        return null;
+      }
+
+      console.log("OS criada:", j.os);
+
+      numeroOS = j.os; // ✅ agora nunca vem undefined
+      return j.os;
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+
+    let layoutImg = null;
+    let layoutURL = null;
+
+    document.getElementById("layoutUpload").addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      if (file.type !== "image/png") {
+        alert("Apenas PNG");
+        this.value = "";
+        return;
+      }
+
+      // limpa imagem anterior
+      if (layoutURL) URL.revokeObjectURL(layoutURL);
+
+      layoutURL = URL.createObjectURL(file);
+      layoutImg = new Image();
+      layoutImg.src = layoutURL;
+    });
+
+    function gerarQRCodeCanvas(texto, size = 120) {
+      return new Promise(resolve => {
+        const div = document.createElement("div");
+
+        new QRCode(div, {
+          text: texto,
+          width: size,
+          height: size,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        setTimeout(() => {
+          const canvas = div.querySelector("canvas");
+          resolve(canvas);
+        }, 50);
+      });
+    }
+
+    async function gerarPDF() {
+      console.log("PDF iniciou");
+      const { jsPDF } = window.jspdf
+      const pdf = new jsPDF({
+        compress: true
+      });
+
+      /* ======================
+         PÁGINA 1 — ORDEM DE SERVIÇO
+      ====================== */
+
+      pdf.addImage("../Doc/MODELO02.jpg", "JPEG", 0, 0, 215, 297)
+
+      pdf.setFont("helvetica", "bold")
+      pdf.setTextColor(0, 0, 150)
+      pdf.setFontSize(12)
+      pdf.text(client.value, 45, 88)
+      pdf.text(contact.value, 35, 95)
+
+      let y = 119
+
+      document.querySelectorAll(".item").forEach(item => {
+        const desc = item.querySelector(".material")?.selectedOptions[0]?.textContent || ""
+        const largura = item.querySelector(".largura")?.value || ""
+        const altura = item.querySelector(".altura")?.value || ""
+
+        const texto = `${desc} ${largura}x${altura}`.trim()
+
+        if (texto) {
+          pdf.text(texto, 13, y)
+          y += 7
+        }
+
+        const qtdRaw = item.querySelector(".Quantidade")?.value || "0";
+        const qtd = qtdRaw.toString().padStart(2, "0");
+
+        pdf.text(qtd, 163, y - 7); // 👈 AGORA APARECE (01, 02, etc)
+        const valorRaw = item.querySelector(".valor")?.value || "0";
+        const valor = Number(valorRaw.replace(",", "."));
+
+        const totalItem = Number(qtd) * Number(valor) * (Number(largura) / 100) * (Number(altura) / 100);
+
+        if (!isNaN(valor)) {
+          pdf.text("R$ " + valor.toFixed(2), 134, y - 7);
+        }
+
+        if (!isNaN(totalItem)) {
+          pdf.text("R$ " + totalItem.toFixed(2), 181, y - 7);
+        }
+      })
+
+      pdf.text(totalOS.value, 179, 174)
+
+      pdf.setFontSize(14)
+      pdf.text(String(numeroOS), 23, 75)
+      pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75)
+
+      pdf.setFontSize(10)
+      pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289)
+
+      pdf.setFontSize(16)
+      pdf.text(localStorage.getItem("name") || "", 40, 282)
+
+      desenharImagem01(pdf);
+
+
+
+      async function desenharImagem01(pdf) {
+        let alturaImg = 70;
+        let larguraImg = alturaImg * (layoutImg.width / layoutImg.height);
+
+        if (larguraImg > 170) {
+          const scale = 170 / larguraImg;
+          larguraImg = 170;
+          alturaImg *= scale;
+        }
+
+        if (larguraImg < 20) {
+          larguraImg = 20;
+          alturaImg = larguraImg * (layoutImg.height / layoutImg.width);
+        }
+
+        const x = (210 - larguraImg) / 2;
+        pdf.addImage(layoutImg, "PNG", x, 196, larguraImg, alturaImg);
+        await gerarPagina2(pdf);
+      }
+
+      function rotacionarImagem(imgOriginal) {
+
+        return new Promise((resolve) => {
+
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+
+          canvas.width = imgOriginal.height;
+          canvas.height = imgOriginal.width;
+
+          ctx.translate(canvas.width, 0);
+          ctx.rotate(Math.PI / 2);
+
+          ctx.drawImage(imgOriginal, 0, 0);
+
+          const novaImg = new Image();
+
+          novaImg.onload = () => resolve(novaImg);
+
+          novaImg.src = canvas.toDataURL("image/png");
+
+        });
+
+      }
+      async function desenharImagem02(pdf) {
+
+        const areaX = 10;
+        const areaY = 15;
+        const areaW = 100;
+        const areaH = 220;
+
+        let img = layoutImg;
+
+        // gira em canvas nos dois casos se for horizontal ou se for quadrado
+        if (img.width >= img.height) {
+          img = await rotacionarImagem(img);
+        }
+
+        const imgW = img.width;
+        const imgH = img.height;
+
+        const scale = Math.min(
+          areaW / imgW,
+          areaH / imgH
+        );
+
+        const drawW = imgW * scale;
+        const drawH = imgH * scale;
+
+        const x = areaX + (areaW - drawW) / 2;
+        const y = areaY + (areaH - drawH) / 2;
+
+        pdf.addImage(
+          img,
+          "PNG",
+          x,
+          y,
+          drawW,
+          drawH
+        );
+      }
+
+
+      /* ======================
+         FUNÇÃO INTERNA — PÁGINA 2
+      ====================== */
+      async function gerarPagina2(pdf) {
+
+        const materiais = [];
+        document.querySelectorAll(".item").forEach(r => {
+          const qtd = Number(r.querySelector(".Quantidade")?.value || 0);
+          const mat = r.querySelector(".material")?.selectedOptions[0]?.textContent || "";
+          const alt = r.querySelector(".altura")?.value || "";
+          const lar = r.querySelector(".largura")?.value || "";
+
+          if (mat) {
+            materiais.push(`(x${qtd}) ${mat} ${lar}x${alt}`);
+          }
+        });
+        const nomeCliente = document.getElementById("client").value;
+        const contatoCliente = document.getElementById("contact").value;
+
+
+
+        const urlWhats =
+          `https://quodlibetical-nonaddicted-devorah.ngrok-free.dev/html/impressor.html?os=${numeroOS}`;
+
+        pdf.addPage();
+        pdf.addImage("../Doc/LAYOUT02.jpg", "JPEG", 0, 0, 215, 297);
+
+        // 🔳 QR CODE
+        const qrCanvas = await gerarQRCodeCanvas(urlWhats, 120);
+        pdf.addImage(qrCanvas, "PNG", 147, 160 , 31, 31);
+
+        pdf.setFontSize(10);
+        pdf.text("Pedido pronto", 150, 279);
+
+        // TEXTOS LATERAIS
+        pdf.setFontSize(14);
+        pdf.text(nomeCliente, 166, 55, { angle: 270 });
+        pdf.text(contatoCliente, 155, 42, { angle: 270 });
+        pdf.text(String(numeroOS), 188, 24, { angle: 270 });
+        pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
+        await desenharImagem02(pdf);
+
+        const blob = pdf.output("blob");
+        enviarParaImpressao(blob);
+
+        pdf.save(`ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}.pdf`);
+
+        setTimeout(() => {
+          location.reload();
+        }, 5000);
+      }
+
+    }
+
+
+    async function enviarParaImpressao(pdfBlob) {
+      const printerName = "WF02"; // 🔥 NOME DA IMPRESSORA AQUI
+
+      console.log("file", pdfBlob, "imprima.pdf");
+      console.log("Impressora:", printerName);
+
+      const formData = new FormData();
+      formData.append("file", pdfBlob, `OS_${numeroOS}.pdf`);
+      formData.append("printer", "WF02"); // 🔥 ALTERAR AQUI
+      formData.append("copies", 1);
+
+      try {
+        await fetch("https://10.0.0.220:3000/print", {
+          method: "POST",
+          body: formData
+        });
+
+        alert("Enviado para impressora com sucesso!");
+
+      } catch (error) {
+        console.error("Erro ao imprimir:", error);
+        alert("Erro ao enviar para impressora");
+      }
+    }
+
+
+
+    function aplicarValor(select) {
+      const tr = select.closest("tr");
+      if (!tr) return;
+
+      const opt = select.selectedOptions[0];
+      if (!opt) return;
+
+      const modo = document.getElementById("modoPreco")?.value || "final";
+      let valor = modo === "terceiro"
+        ? Number(opt.dataset.valorTerceiro) || 0
+        : Number(opt.dataset.valor) || 0;
+
+      tr.querySelector(".valor").value = valor.toFixed(0);
+      calcular();
+    }
+
+    let descritivoCache = "";
+
+    function abrirRecibo() {
+      document.getElementById("rClient").innerText =
+        document.getElementById("client").value;
+
+      document.getElementById("rTotalOS").innerText =
+        document.getElementById("totalOS").value;
+
+      document.getElementById("rDescritivo").innerText =
+        document.getElementById("descritivo").value;
+
+      const hoje = new Date();
+      document.getElementById("rData").innerText =
+        hoje.toLocaleDateString("pt-BR");
+
+      document.getElementById("reciboFundo").style.display = "block";
+    }
+
+    function fecharRecibo() {
+      document.getElementById("reciboFundo").style.display = "none";
+    }
+
+
+    // chama ao carregar a página
+    carregarMateriais();
+  </script>
+  <script>
+    setInterval(() => {
+      location.reload();
+    }, 900000); // 900000ms = 15 minutos
+  </script>
+
+</body>
+
+</html>
