@@ -1,334 +1,1200 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estoque · Alpha</title>
-<style>
-/* ===== ALPHA · DESIGN SYSTEM ===== */
-:root{
-  --brand:#b3201f;--brand-ink:#fff;--brand-soft:#fbeaea;
-  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
-  --ok:#1f8a5b;--warn:#b86e00;--bad:#c0262d;
-  --r:12px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05);
-  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
-:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estoque · Alpha</title>
+  <style>
+    /* ===== ALPHA · DESIGN SYSTEM ===== */
+    :root {
+      --brand: #b3201f;
+      --brand-ink: #fff;
+      --brand-soft: #fbeaea;
+      --ink: #16181d;
+      --muted: #6b6f78;
+      --bg: #f5f3ef;
+      --card: #fff;
+      --line: #e7e2db;
+      --side: #16181d;
+      --side-ink: #c9ccd3;
+      --ok: #1f8a5b;
+      --warn: #b86e00;
+      --bad: #c0262d;
+      --r: 12px;
+      --sh: 0 1px 2px rgba(20, 20, 30, .06), 0 4px 16px rgba(20, 20, 30, .05);
+      --f: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
 
-.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:50;transition:transform .2s}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;letter-spacing:.04em}
-.brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-style:normal}
-.grp{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin:16px 10px 6px}
-.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--side-ink)}
-.nav a:hover{background:#ffffff12;color:#fff}
-.nav a.on{background:var(--brand);color:#fff}
-.top{position:sticky;top:0;z-index:40;margin-left:240px;display:flex;align-items:center;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top h1{font-size:18px;font-weight:700;margin-right:auto}
-.main{margin-left:240px;padding:24px 28px 48px}
-.burger{display:none}
-@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.top,.main{margin-left:0;padding-left:16px;padding-right:16px}.burger{display:inline-flex}}
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --ink: #eef0f4;
+        --muted: #9aa0ab;
+        --bg: #101216;
+        --card: #181b21;
+        --line: #272b33;
+        --side: #0b0c0f;
+        --brand-soft: #2a1514;
+        --sh: 0 1px 2px #0006
+      }
+    }
 
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
-.btn:hover{border-color:var(--muted)}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.pri:hover{filter:brightness(1.1)}
-.btn.sm{padding:4px 9px;font-size:12px}
-.btn:disabled{opacity:.6;cursor:wait}
-.inp{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);min-width:0;width:100%}
-.inp:focus,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
-.grid{display:grid;gap:16px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-.kpi span{color:var(--muted);font-size:12px}
-.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}.kpi.ok b{color:var(--ok)}
-.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--line);color:var(--muted)}
-.chip.ok{background:#1f8a5b22;color:var(--ok)}.chip.warn{background:#b86e0022;color:var(--warn)}.chip.bad{background:#c0262d22;color:var(--bad)}
-.row{display:flex;align-items:center;gap:10px}
-.muted{color:var(--muted)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:95;box-shadow:var(--sh)}
+    :root[data-theme=dark] {
+      --ink: #eef0f4;
+      --muted: #9aa0ab;
+      --bg: #101216;
+      --card: #181b21;
+      --line: #272b33;
+      --side: #0b0c0f;
+      --brand-soft: #2a1514;
+      --sh: 0 1px 2px #0006
+    }
 
-/* ===== Específico: Estoque ===== */
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 12px;padding-bottom:4px}
-.tab{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
-.tab:hover{border-color:var(--muted)}
-.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.tools .inp{width:auto}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-th.n,td.n{text-align:right}
-td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:hover td{background:var(--brand-soft)}
-.lvl{display:flex;align-items:center;gap:10px;min-width:140px}
-.lvl .bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.lvl .bar i{display:block;height:100%;border-radius:9px}
-.empty{text-align:center;padding:36px;color:var(--muted)}
-.fab{position:fixed;right:22px;bottom:22px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.28);border-radius:99px;padding:12px 20px}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
-.modal.on{display:flex}
-.modal .card{width:min(420px,100%);display:grid;gap:12px}
-.modal h2{font-size:18px;margin:0;color:var(--ink)}
-label{display:grid;gap:6px;font-weight:600;font-size:13px}
-@media(max-width:700px){.hide-m{display:none}}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: var(--f);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    .side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 240px;
+      background: var(--side);
+      color: var(--side-ink);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      overflow-y: auto;
+      z-index: 50;
+      transition: transform .2s
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .04em
+    }
+
+    .brand i {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      font-style: normal
+    }
+
+    .grp {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      opacity: .55;
+      margin: 16px 10px 6px
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--side-ink)
+    }
+
+    .nav a:hover {
+      background: #ffffff12;
+      color: #fff
+    }
+
+    .nav a.on {
+      background: var(--brand);
+      color: #fff
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin-left: 240px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 28px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .top h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: auto
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 24px 28px 48px
+    }
+
+    .burger {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .side {
+        transform: translateX(-100%)
+      }
+
+      .side.open {
+        transform: none
+      }
+
+      .top,
+      .main {
+        margin-left: 0;
+        padding-left: 16px;
+        padding-right: 16px
+      }
+
+      .burger {
+        display: inline-flex
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .btn:hover {
+      border-color: var(--muted)
+    }
+
+    .btn.pri {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink)
+    }
+
+    .btn.pri:hover {
+      filter: brightness(1.1)
+    }
+
+    .btn.sm {
+      padding: 4px 9px;
+      font-size: 12px
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: wait
+    }
+
+    .inp {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      min-width: 0;
+      width: 100%
+    }
+
+    .inp:focus,
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 1px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--sh);
+      padding: 18px
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px
+    }
+
+    .kpis {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .kpi.bad b {
+      color: var(--bad)
+    }
+
+    .kpi.warn b {
+      color: var(--warn)
+    }
+
+    .kpi.ok b {
+      color: var(--ok)
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--line);
+      color: var(--muted)
+    }
+
+    .chip.ok {
+      background: #1f8a5b22;
+      color: var(--ok)
+    }
+
+    .chip.warn {
+      background: #b86e0022;
+      color: var(--warn)
+    }
+
+    .chip.bad {
+      background: #c0262d22;
+      color: var(--bad)
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      z-index: 95;
+      box-shadow: var(--sh)
+    }
+
+    /* ===== Específico: Estoque ===== */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin: 16px 0 12px;
+      padding-bottom: 4px
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .tab:hover {
+      border-color: var(--muted)
+    }
+
+    .tab.on {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center
+    }
+
+    .tools .inp {
+      width: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap
+    }
+
+    th.n,
+    td.n {
+      text-align: right
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle
+    }
+
+    tr:hover td {
+      background: var(--brand-soft)
+    }
+
+    .lvl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 140px
+    }
+
+    .lvl .bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 9px;
+      background: var(--line);
+      overflow: hidden
+    }
+
+    .lvl .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 9px
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px;
+      color: var(--muted)
+    }
+
+    .fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+      border-radius: 99px;
+      padding: 12px 20px
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px
+    }
+
+    .modal.on {
+      display: flex
+    }
+
+    .modal .card {
+      width: min(420px, 100%);
+      display: grid;
+      gap: 12px
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin: 0;
+      color: var(--ink)
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 13px
+    }
+
+    @media(max-width:700px) {
+      .hide-m {
+        display: none
+      }
+    }
+
+    /* ===== MÁQUINAS ===== */
+    .machine-form {
+      width: min(760px, 100%) !important;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .machine-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .machine-fields label:first-child {
+      grid-column: 1 / -1;
+    }
+
+    #machineBody tr {
+      cursor: pointer;
+    }
+
+    #machineBody tr:hover td {
+      background: var(--brand-soft);
+    }
+
+    .machine-name {
+      font-weight: 700;
+    }
+
+    .machine-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .machine-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: var(--line);
+      color: var(--muted);
+    }
+
+    .machine-status.operando {
+      background: #1f8a5b22;
+      color: var(--ok);
+    }
+
+    .machine-status.manutencao,
+    .machine-status.parada {
+      background: #b86e0022;
+      color: var(--warn);
+    }
+
+    .machine-status.descartada,
+    .machine-status.devolvida {
+      background: #c0262d22;
+      color: var(--bad);
+    }
+
+    @media(max-width:650px) {
+      .machine-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .machine-fields label:first-child {
+        grid-column: auto;
+      }
+
+      .machine-form {
+        max-height: 94vh;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<aside class="side" id="side">
-<a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
-  <nav class="nav">
-    <div class="grp">Visão geral</div>
-    <a href="/index.html"><span>◧</span>Dashboard</a>
-    <div class="grp">Comercial</div>
-    <a href="/html/clientes.html"><span>☺</span>Clientes</a>
-    <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
-    <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
-    <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
-    <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
-    <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
-    <div class="grp">Design</div>
-    <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
-    <a href="/html/server.html"><span>⎙</span>Impressão</a>
-    <div class="grp">Produção</div>
-    <a href="/html/producao.html"><span>▦</span>Fluxo de produção</a>
-    <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
-    <a href="/html/estoque.html" class="on"><span>▣</span>Estoque</a>
-    <div class="grp">Administração</div>
-    <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
-    <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
-    <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
-    <div class="grp">Loja</div>
-    <a href="/html/Produto/produtos.html"><span>◐</span>Loja online</a>
-  </nav>
-</aside>
+  <aside class="side" id="side">
+    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
+    <nav class="nav">
+      <div class="grp">Visão geral</div>
+      <a href="/index.html"><span>◧</span>Dashboard</a>
+      <div class="grp">Comercial</div>
+      <a href="/html/clientes.html"><span>☺</span>Clientes</a>
+      <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
+      <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
+      <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
+      <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
+      <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
+      <div class="grp">Design</div>
+      <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
+      <a href="/html/server.html"><span>⎙</span>Impressão</a>
+      <div class="grp">Produção</div>
+      <a href="/html/producao.html"><span>▦</span>Fluxo de produção</a>
+      <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
+      <a href="/html/estoque.html" class="on"><span>▣</span>Estoque</a>
+      <div class="grp">Administração</div>
+      <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
+      <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
+      <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
+      <div class="grp">Loja</div>
+      <a href="/html/Produto/produtos.html"><span>◐</span>Loja online</a>
+    </nav>
+  </aside>
 
-<header class="top">
-  <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
-  <h1>Estoque</h1>
-  <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
-  <span class="muted" id="user"></span>
-  <button class="btn sm" id="lo">Sair</button>
-</header>
+  <header class="top">
+    <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
+    <h1>Estoque</h1>
+    <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
+    <span class="muted" id="user"></span>
+    <button class="btn sm" id="lo">Sair</button>
+  </header>
 
-<main class="main">
-  <div class="grid kpis">
-    <div class="card kpi"><b id="kT">0</b><span>Itens na categoria</span></div>
-    <div class="card kpi bad"><b id="kB">0</b><span>Estoque baixo</span></div>
-    <div class="card kpi warn"><b id="kA">0</b><span>Em atenção</span></div>
-    <div class="card kpi ok"><b id="kO">0</b><span>Estoque OK</span></div>
-  </div>
+  <main class="main">
+    <div class="grid kpis">
+      <div class="card kpi"><b id="kT">0</b><span>Itens na categoria</span></div>
+      <div class="card kpi bad"><b id="kB">0</b><span>Estoque baixo</span></div>
+      <div class="card kpi warn"><b id="kA">0</b><span>Em atenção</span></div>
+      <div class="card kpi ok"><b id="kO">0</b><span>Estoque OK</span></div>
+    </div>
 
-  <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs"></div>
 
-  <div class="tools">
-    <input class="inp" id="q" placeholder="Buscar material…" style="flex:1;min-width:200px">
-    <select class="inp" id="fs">
-      <option value="">Todos os status</option>
-      <option value="baixo">Só baixo</option>
-      <option value="atencao">Só atenção</option>
-      <option value="ok">Só OK</option>
-    </select>
-    <button class="btn" id="rf">↻ Atualizar</button>
-    <span class="muted" id="info"></span>
-  </div>
+    <div class="tools">
+      <input class="inp" id="q" placeholder="Buscar material…" style="flex:1;min-width:200px">
+      <select class="inp" id="fs">
+        <option value="">Todos os status</option>
+        <option value="baixo">Só baixo</option>
+        <option value="atencao">Só atenção</option>
+        <option value="ok">Só OK</option>
+      </select>
+      <button class="btn" id="rf">↻ Atualizar</button>
+      <span class="muted" id="info"></span>
+    </div>
+    <!-- ESTOQUE NORMAL -->
+    <div class="card" id="stockArea" style="padding:6px 10px;overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Material</th>
+            <th class="n hide-m">Tamanho</th>
+            <th class="n">Estoque</th>
+            <th class="n hide-m">Mínimo</th>
+            <th>Nível</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">Nenhum item encontrado</div>
+    </div>
 
-  <div class="card" style="padding:6px 10px;overflow-x:auto">
-    <table>
-      <thead><tr>
-        <th>Material</th>
-        <th class="n hide-m">Tamanho</th>
-        <th class="n">Estoque</th>
-        <th class="n hide-m">Mínimo</th>
-        <th>Nível</th>
-        <th>Status</th>
-      </tr></thead>
-      <tbody id="tb"></tbody>
-    </table>
-    <div class="empty" id="empty" style="display:none">Nenhum item encontrado</div>
-  </div>
-</main>
+    <!-- LISTA EXCLUSIVA DE MÁQUINAS -->
+    <div class="card" id="machineArea" style="display:none;padding:6px 10px;overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Modelo</th>
+            <th>Nº de série</th>
+            <th>Setor</th>
+            <th>Status</th>
+            <th>Largura</th>
+            <th class="n">Valor</th>
+          </tr>
+        </thead>
+        <tbody id="machineBody"></tbody>
+      </table>
+      <div class="empty" id="machineEmpty" style="display:none">
+        Nenhuma máquina encontrada.
+      </div>
+    </div>
+  </main>
 
-<button class="btn pri fab" id="entrada">＋ Entrada</button>
+  <button class="btn pri fab" id="entrada">＋ Entrada</button>
 
-<!-- MODAL: ENTRADA / NOVO MATERIAL -->
-<div class="modal" id="modal">
-  <div class="card">
-    <h2>Novo material</h2>
-    <label>Descrição<input class="inp" id="nome" placeholder="Ex.: Lona 440g"></label>
-    <label>Largura / tamanho (cm)<input class="inp" id="largura" type="number" min="0" step="any"></label>
-    <label>Estoque atual<input class="inp" id="estoque" type="number" min="0" step="any"></label>
-    <label>Estoque mínimo<input class="inp" id="minimo" type="number" min="0" step="any"></label>
-    <div class="muted" id="msg"></div>
-    <div class="row" style="justify-content:flex-end">
-      <button class="btn" id="cancelar">Cancelar</button>
-      <button class="btn pri" id="salvar">Salvar</button>
+  <!-- MODAL: ENTRADA / NOVO MATERIAL -->
+  <div class="modal" id="modal">
+    <div class="card">
+      <h2>Novo material</h2>
+      <label>Descrição<input class="inp" id="nome" placeholder="Ex.: Lona 440g"></label>
+      <label>Largura / tamanho (cm)<input class="inp" id="largura" type="number" min="0" step="any"></label>
+      <label>Estoque atual<input class="inp" id="estoque" type="number" min="0" step="any"></label>
+      <label>Estoque mínimo<input class="inp" id="minimo" type="number" min="0" step="any"></label>
+      <div class="muted" id="msg"></div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="cancelar">Cancelar</button>
+        <button class="btn pri" id="salvar">Salvar</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-/* ===== LOGIN / SHELL ===== */
-if (!localStorage.getItem("token")) location.href = "/html/login.html";
-const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+  <!-- MODAL: FICHA DA MÁQUINA -->
+  <div class="modal" id="machineModal">
+    <div class="card machine-form">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="machineTitle">Nova máquina</h2>
+        <span class="chip" id="machineId">NOVO</span>
+      </div>
 
-const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
-$("user").textContent = localStorage.getItem("name") || "Usuário";
-$("bg").onclick = () => $("side").classList.toggle("open");
-$("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
-$("th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("alpha_theme", d.dataset.theme); };
+      <div class="machine-fields">
+        <label>Nome do equipamento
+          <input class="inp" id="m_maquina" placeholder="Ex.: IMPRESSORA WORKFORCE">
+        </label>
 
-/* ===== ESTOQUE ===== */
-const ABAS = [
-  ["BOBINAS", "Bobinas"], ["GRAFICA", "GRAFICA"], ["PLACAS", "Placas"], ["PRODUTOS", "Produtos"],
-  ["INSUMOS", "Insumos"], ["FERRAMENTAS", "Ferramentas"], ["MAQUINAS", "Máquinas"]
-];
-let abaAtual = ABAS[0][0], materiais = [], reqId = 0;
+        <label>Modelo
+          <input class="inp" id="m_modelo">
+        </label>
 
-// Lê qualquer grafia de coluna: Material, material, Descrição, QTD...
-const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
-function pega(o, ...chaves) {
-  const mapa = {};
-  Object.keys(o).forEach(k => mapa[norm(k)] = o[k]);
-  for (const c of chaves) if (mapa[c] !== undefined && mapa[c] !== "") return mapa[c];
-  return "";
-}
-const paraItem = o => ({
-  material: pega(o, "material", "descricao", "produto", "nome", "item", "ferramenta", "maquina", "equipamento"),
-  tamanho: pega(o, "tamanho", "largura", "larguracm", "medida", "dimensao", "espessura"),
-  estoque: pega(o, "estoque", "estoqueatual", "estoquem", "quantidade", "qtd", "qtde", "saldo", "atual"),
-  minimo: pega(o, "minimo", "estoqueminimo", "estoqueminimom", "min", "qtdminima")
-});
+        <label>Número de série
+          <input class="inp" id="m_numeroSerie">
+        </label>
 
-// Mesma regra do original: <= mínimo = baixo; <= mínimo*1.5 = atenção
-function nivel(m) {
-  const e = Number(m.estoque) || 0, min = Number(m.minimo) || 0;
-  if (e <= min) return "baixo";
-  if (e <= min * 1.5) return "atencao";
-  return "ok";
-}
-const ROT = { baixo: ["bad", "Baixo"], atencao: ["warn", "Atenção"], ok: ["ok", "OK"] };
-const COR = { baixo: "var(--bad)", atencao: "var(--warn)", ok: "var(--ok)" };
-const ORD = { baixo: 0, atencao: 1, ok: 2 };
+        <label>Data de compra
+          <input class="inp" id="m_dataCompra" type="date">
+        </label>
 
-function desenhaAbas() {
-  $("tabs").innerHTML = ABAS.map(([k, n]) =>
-    `<button class="tab ${k === abaAtual ? "on" : ""}" data-aba="${k}">${n}</button>`).join("");
-  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => carregar(b.dataset.aba));
-}
+        <label>Setor
+          <input class="inp" id="m_setor" placeholder="Ex.: GRAFICA">
+        </label>
 
-function aviso(html) { $("tb").innerHTML = `<tr><td colspan="6" class="muted">${html}</td></tr>`; $("empty").style.display = "none"; }
+        <label>Status
+          <select class="inp" id="m_status">
+            <option value="">Selecione</option>
+            <option value="OPERANDO">OPERANDO</option>
+            <option value="EM MANUTENÇÃO">EM MANUTENÇÃO</option>
+            <option value="PARADA">PARADA</option>
+            <option value="DESCARTADA">DESCARTADA</option>
+            <option value="DEVOLVIDA">DEVOLVIDA</option>
+          </select>
+        </label>
 
-async function carregar(aba = abaAtual) {
-  abaAtual = aba; desenhaAbas();
-  const id = ++reqId;
-  aviso("Carregando…");
-  try {
-    const r = await fetch(`${API}?action=lerEstoque&aba=${encodeURIComponent(aba)}`);
-    const texto = await r.text();
-    if (id !== reqId) return;
-    let data;
-    try { data = JSON.parse(texto); } catch (e) { return aviso("A API não devolveu JSON para a aba <b>" + esc(aba) + "</b>:<br><small>" + esc(texto.slice(0, 200)) + "</small>"); }
+        <label>Largura / medida
+          <input class="inp" id="m_largura" placeholder="Ex.: 320 ou 30X30">
+        </label>
 
-    // aceita lista direta ou objeto com a lista dentro
-    let bruto = Array.isArray(data) ? data : (data.dados || data.itens || data.data || data.estoque || data.materiais);
-    if (!Array.isArray(bruto)) {
-      return aviso("Resposta inesperada para a aba <b>" + esc(aba) + "</b>:<br><small>" + esc(JSON.stringify(data).slice(0, 250)) + "</small>");
+        <label>Quantidade
+          <input class="inp" id="m_estoque" type="number" min="0" step="any">
+        </label>
+
+        <label>Estoque mínimo
+          <input class="inp" id="m_minimo" type="number" min="0" step="any">
+        </label>
+
+        <label>Última manutenção
+          <input class="inp" id="m_ultimaManutencao" type="date">
+        </label>
+
+        <label>Valor de aquisição (R$)
+          <input class="inp" id="m_valor" type="number" min="0" step="0.01">
+        </label>
+
+        <label>Próxima manutenção
+          <input class="inp" id="m_proximaManutencao" type="date">
+        </label>
+
+        <label>Responsável
+          <input class="inp" id="m_responsavel">
+        </label>
+
+        <label>IP
+          <input class="inp" id="m_ip" placeholder="Ex.: 192.168.0.100">
+        </label>
+      </div>
+
+      <div class="muted" id="machineMsg"></div>
+
+      <div class="row" style="justify-content:flex-end;flex-wrap:wrap">
+        <button class="btn" id="machineCancel">Cancelar</button>
+        <button class="btn pri" id="machineSave">Salvar máquina</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== LOGIN / SHELL ===== */
+    if (!localStorage.getItem("token")) location.href = "/html/login.html";
+    const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+
+    const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+    $("user").textContent = localStorage.getItem("name") || "Usuário";
+    $("bg").onclick = () => $("side").classList.toggle("open");
+    $("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+    $("th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("alpha_theme", d.dataset.theme); };
+
+    /* ===== ESTOQUE ===== */
+    const ABAS = [
+      ["BOBINAS", "Bobinas"], ["GRAFICA", "GRAFICA"], ["PLACAS", "Placas"], ["PRODUTOS", "Produtos"],
+      ["INSUMOS", "Insumos"], ["FERRAMENTAS", "Ferramentas"], ["MAQUINAS", "Máquinas"]
+    ];
+    let abaAtual = ABAS[0][0], materiais = [], reqId = 0;
+
+    // Lê qualquer grafia de coluna: Material, material, Descrição, QTD...
+    const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    function pega(o, ...chaves) {
+      const mapa = {};
+      Object.keys(o).forEach(k => mapa[norm(k)] = o[k]);
+      for (const c of chaves) if (mapa[c] !== undefined && mapa[c] !== "") return mapa[c];
+      return "";
     }
-    materiais = bruto.map(paraItem);
-    render();
+    const paraItem = o => ({
+      material: pega(o, "material", "descricao", "produto", "nome", "item", "ferramenta", "maquina", "equipamento"),
+      tamanho: pega(o, "tamanho", "largura", "larguracm", "medida", "dimensao", "espessura"),
+      estoque: pega(o, "estoque", "estoqueatual", "estoquem", "quantidade", "qtd", "qtde", "saldo", "atual"),
+      minimo: pega(o, "minimo", "estoqueminimo", "estoqueminimom", "min", "qtdminima")
+    });
 
-    // diagnóstico: veio dado, mas nenhum campo foi reconhecido
-    if (bruto.length && !materiais.some(m => m.material)) {
-      aviso("Recebi dados, mas não reconheci as colunas da aba <b>" + esc(aba) + "</b>.<br>Colunas recebidas: <b>" +
-        esc(Object.keys(bruto[0]).join(", ")) + "</b><br>Me envie essa linha que eu ajusto.");
+
+    function paraMaquina(o) {
+      return {
+        id: o.IDMAT ?? "",
+        modelo: o.MODELO ?? "",
+        numeroSerie: o.NSERIE ?? "",
+        dataCompra: o.DATACOMPRA ?? "",
+        setor: o.SETOR ?? "",
+        status: o.STATUS ?? "",
+        maquina: o.MAQUINAS ?? "",
+        material: o.MAQUINAS || o.MODELO || "",
+        largura: o.LARGURA ?? "",
+        estoque: o.ESTOQUE ?? "",
+        minimo: o.MINIMO ?? "",
+        ultimaManutencao: o.ULTMANUT ?? "",
+        valor: o.VALOR ?? "",
+        proximaManutencao: o.PROXMANUT ?? "",
+        responsavel: o.RESPONSAVEL ?? "",
+        ip: o.IP ?? "",
+        linha: o._linha ?? ""
+      };
     }
-  } catch (e) {
-    if (id !== reqId) return;
-    materiais = [];
-    aviso("Erro ao carregar a aba <b>" + esc(aba) + "</b>. Verifique a conexão e tente atualizar.");
-    console.error(e);
-  }
-}
 
-function render() {
-  const q = $("q").value.toLowerCase(), fs = $("fs").value;
+    // Mesma regra do original: <= mínimo = baixo; <= mínimo*1.5 = atenção
+    function nivel(m) {
+      const e = Number(m.estoque) || 0, min = Number(m.minimo) || 0;
+      if (e <= min) return "baixo";
+      if (e <= min * 1.5) return "atencao";
+      return "ok";
+    }
+    const ROT = { baixo: ["bad", "Baixo"], atencao: ["warn", "Atenção"], ok: ["ok", "OK"] };
+    const COR = { baixo: "var(--bad)", atencao: "var(--warn)", ok: "var(--ok)" };
+    const ORD = { baixo: 0, atencao: 1, ok: 2 };
 
-  const cont = { baixo: 0, atencao: 0, ok: 0 };
-  materiais.forEach(m => cont[nivel(m)]++);
-  $("kT").textContent = materiais.length;
-  $("kB").textContent = cont.baixo;
-  $("kA").textContent = cont.atencao;
-  $("kO").textContent = cont.ok;
+    function desenhaAbas() {
+      $("tabs").innerHTML = ABAS.map(([k, n]) =>
+        `<button class="tab ${k === abaAtual ? "on" : ""}" data-aba="${k}">${n}</button>`).join("");
+      $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => carregar(b.dataset.aba));
+    }
 
-  const lista = materiais
-    .filter(m => (!fs || nivel(m) === fs) && String(m.material || "").toLowerCase().includes(q))
-    .sort((a, b) => ORD[nivel(a)] - ORD[nivel(b)] || String(a.material).localeCompare(String(b.material), "pt-BR"));
+    function aviso(html) { $("tb").innerHTML = `<tr><td colspan="6" class="muted">${html}</td></tr>`; $("empty").style.display = "none"; }
 
-  $("info").textContent = `${lista.length} de ${materiais.length} itens`;
-  $("empty").style.display = lista.length ? "none" : "block";
-  $("tb").innerHTML = lista.map(m => {
-    const n = nivel(m), e = Number(m.estoque) || 0, min = Number(m.minimo) || 0;
-    const pct = min > 0 ? Math.min(100, e / (min * 2) * 100) : (e > 0 ? 100 : 0);
-    return `<tr>
+    async function carregar(aba = abaAtual) {
+      abaAtual = aba; desenhaAbas();
+      const id = ++reqId;
+      aviso("Carregando…");
+      try {
+        const r = await fetch(`${API}?action=lerEstoque&aba=${encodeURIComponent(aba)}`);
+        const texto = await r.text();
+        if (id !== reqId) return;
+        let data;
+        try { data = JSON.parse(texto); } catch (e) { return aviso("A API não devolveu JSON para a aba <b>" + esc(aba) + "</b>:<br><small>" + esc(texto.slice(0, 200)) + "</small>"); }
+        if (data && data.success === false) {
+          return aviso(esc(data.message || "Erro retornado pela API."));
+        }
+        // aceita lista direta ou objeto com a lista dentro
+        let bruto = Array.isArray(data)
+          ? data
+          : (data.maquinas || data.dados || data.itens || data.data || data.estoque || data.materiais); if (!Array.isArray(bruto)) {
+            return aviso("Resposta inesperada para a aba <b>" + esc(aba) + "</b>:<br><small>" + esc(JSON.stringify(data).slice(0, 250)) + "</small>");
+          }
+        materiais = aba === "MAQUINAS"
+          ? bruto.map(paraMaquina)
+          : bruto.map(paraItem); render();
+
+        // diagnóstico: veio dado, mas nenhum campo foi reconhecido
+        if (bruto.length && !materiais.some(m => aba === "MAQUINAS" ? (m.maquina || m.modelo) : m.material)) {
+          aviso("Recebi dados, mas não reconheci as colunas da aba <b>" + esc(aba) + "</b>.<br>Colunas recebidas: <b>" +
+            esc(Object.keys(bruto[0]).join(", ")) + "</b><br>Me envie essa linha que eu ajusto.");
+        }
+      } catch (e) {
+        if (id !== reqId) return;
+        materiais = [];
+        aviso("Erro ao carregar a aba <b>" + esc(aba) + "</b>. Verifique a conexão e tente atualizar.");
+        console.error(e);
+      }
+    }
+
+    function render() {
+      const q = $("q").value.trim().toLowerCase();
+      const fs = $("fs").value;
+
+      // MÁQUINAS: renderização independente
+      if (abaAtual === "MAQUINAS") {
+        $("stockArea").style.display = "none";
+        $("machineArea").style.display = "block";
+        $("fs").style.display = "none";
+
+        $("entrada").textContent = "＋ Nova máquina";
+
+        const lista = materiais.filter(m => {
+          const texto = [
+            m.maquina, m.modelo, m.numeroSerie,
+            m.setor, m.status, m.responsavel, m.ip
+          ].join(" ").toLowerCase();
+
+          return texto.includes(q);
+        });
+
+        const operando = materiais.filter(m =>
+          String(m.status).toUpperCase() === "OPERANDO"
+        ).length;
+
+        const manutencao = materiais.filter(m =>
+          String(m.status).toUpperCase().includes("MANUTEN")
+        ).length;
+
+        const inativas = materiais.filter(m =>
+          ["DESCARTADA", "DEVOLVIDA", "PARADA", "INATIVA"]
+            .includes(String(m.status).toUpperCase())
+        ).length;
+
+        $("kT").textContent = materiais.length;
+        $("kB").textContent = inativas;
+        $("kA").textContent = manutencao;
+        $("kO").textContent = operando;
+
+        document.querySelector("#kT + span").textContent = "Total de máquinas";
+        document.querySelector("#kB + span").textContent = "Inativas / descartadas";
+        document.querySelector("#kA + span").textContent = "Em manutenção";
+        document.querySelector("#kO + span").textContent = "Em operação";
+
+        $("info").textContent = `${lista.length} de ${materiais.length} máquinas`;
+        $("machineEmpty").style.display = lista.length ? "none" : "block";
+
+        lista.sort((a, b) =>
+          String(a.maquina).localeCompare(String(b.maquina), "pt-BR")
+        );
+
+        $("machineBody").innerHTML = lista.map(m => {
+          const status = String(m.status || "SEM STATUS").toUpperCase();
+          let classe = "";
+
+          if (status === "OPERANDO") classe = "operando";
+          else if (status.includes("MANUTEN")) classe = "manutencao";
+          else if (status === "PARADA") classe = "parada";
+          else if (status === "DESCARTADA") classe = "descartada";
+          else if (status === "DEVOLVIDA") classe = "devolvida";
+
+          const valor = Number(m.valor);
+          const valorFormatado = m.valor !== "" && Number.isFinite(valor)
+            ? valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+            : "—";
+
+          return `
+        <tr data-id="${esc(m.id)}">
+          <td>
+            <span class="machine-name">${esc(m.maquina || "SEM NOME")}</span>
+            <span class="machine-sub">ID ${esc(m.id)}</span>
+          </td>
+          <td>${esc(m.modelo || "—")}</td>
+          <td>${esc(m.numeroSerie || "—")}</td>
+          <td>${esc(m.setor || "—")}</td>
+          <td><span class="machine-status ${classe}">${esc(status)}</span></td>
+          <td>${esc(m.largura || "—")}</td>
+          <td class="n">${esc(valorFormatado)}</td>
+        </tr>
+      `;
+        }).join("");
+
+        $("machineBody").querySelectorAll("tr").forEach(tr => {
+          tr.onclick = () => {
+            const maquina = materiais.find(m => String(m.id) === tr.dataset.id);
+            if (maquina) abrirFichaMaquina(maquina);
+          };
+        });
+
+        return;
+      }
+
+      // CATEGORIAS NORMAIS
+      $("stockArea").style.display = "block";
+      $("machineArea").style.display = "none";
+      $("fs").style.display = "";
+      $("entrada").textContent = "＋ Entrada";
+
+      document.querySelector("#kT + span").textContent = "Itens na categoria";
+      document.querySelector("#kB + span").textContent = "Estoque baixo";
+      document.querySelector("#kA + span").textContent = "Em atenção";
+      document.querySelector("#kO + span").textContent = "Estoque OK";
+
+      const cont = { baixo: 0, atencao: 0, ok: 0 };
+      materiais.forEach(m => cont[nivel(m)]++);
+
+      $("kT").textContent = materiais.length;
+      $("kB").textContent = cont.baixo;
+      $("kA").textContent = cont.atencao;
+      $("kO").textContent = cont.ok;
+
+      const lista = materiais
+        .filter(m =>
+          (!fs || nivel(m) === fs) &&
+          String(m.material || "").toLowerCase().includes(q)
+        )
+        .sort((a, b) =>
+          ORD[nivel(a)] - ORD[nivel(b)] ||
+          String(a.material).localeCompare(String(b.material), "pt-BR")
+        );
+
+      $("info").textContent = `${lista.length} de ${materiais.length} itens`;
+      $("empty").style.display = lista.length ? "none" : "block";
+
+      $("tb").innerHTML = lista.map(m => {
+        const n = nivel(m);
+        const e = Number(m.estoque) || 0;
+        const min = Number(m.minimo) || 0;
+        const pct = min > 0
+          ? Math.min(100, e / (min * 2) * 100)
+          : (e > 0 ? 100 : 0);
+
+        return `<tr>
       <td><b>${esc(m.material)}</b></td>
       <td class="n hide-m">${esc(m.tamanho || "—")}</td>
       <td class="n"><b>${e.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}</b></td>
       <td class="n hide-m">${esc(m.minimo)}</td>
-      <td><div class="lvl"><div class="bar"><i style="width:${pct}%;background:${COR[n]}"></i></div></div></td>
+      <td>
+        <div class="lvl">
+          <div class="bar"><i style="width:${pct}%;background:${COR[n]}"></i></div>
+        </div>
+      </td>
       <td><span class="chip ${ROT[n][0]}">${ROT[n][1]}</span></td>
     </tr>`;
-  }).join("");
-}
+      }).join("");
+    }
 
-/* ===== ENTRADA / NOVO MATERIAL ===== */
-/* O original chamava salvarBobina(), função que não existia.
-   Preencha abaixo o nome da ação do seu Apps Script que grava material
-   (ex.: "addEstoque"). Enquanto estiver vazio, o botão avisa que não está ligado. */
-const ACAO_SALVAR = "";
+    /* ===== FICHA DE MÁQUINAS ===== */
 
-function abrirModal() { $("modal").classList.add("on"); $("nome").focus(); }
-function fecharModal() {
-  $("modal").classList.remove("on");
-  ["nome", "largura", "estoque", "minimo"].forEach(i => $(i).value = "");
-  $("msg").textContent = "";
-}
+    const CAMPOS_MAQUINA = [
+      "maquina", "modelo", "numeroSerie", "dataCompra",
+      "setor", "status", "largura", "estoque", "minimo",
+      "ultimaManutencao", "valor", "proximaManutencao",
+      "responsavel", "ip"
+    ];
 
-async function salvar() {
-  const item = {
-    action: ACAO_SALVAR, aba: abaAtual,
-    material: $("nome").value.trim(),
-    tamanho: $("largura").value, estoque: $("estoque").value, minimo: $("minimo").value
-  };
-  if (!item.material) { $("msg").textContent = "Informe a descrição."; return; }
-  if (!ACAO_SALVAR) { $("msg").textContent = "Salvar ainda não está ligado ao Apps Script (veja ACAO_SALVAR no código)."; return; }
-  $("salvar").disabled = true; $("msg").textContent = "Salvando…";
-  try {
-    await fetch(API + "?", { method: "POST", body: JSON.stringify(item) });
-    fecharModal(); toast("Material salvo"); carregar();
-  } catch (e) { $("msg").textContent = "Erro ao salvar. Tente novamente."; }
-  $("salvar").disabled = false;
-}
+    function abrirFichaMaquina(m = null) {
+      $("machineTitle").textContent = m ? "Editar máquina" : "Nova máquina";
+      $("machineId").textContent = m ? `ID ${m.id}` : "NOVO";
+      $("machineMsg").textContent = "";
 
-$("entrada").onclick = abrirModal;
-$("cancelar").onclick = fecharModal;
-$("salvar").onclick = salvar;
-$("modal").onclick = e => { if (e.target.id === "modal") fecharModal(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
-$("q").oninput = render;
-$("fs").onchange = render;
-$("rf").onclick = () => carregar();
-carregar();
-</script>
+      const valores = {
+        maquina: m?.maquina ?? "",
+        modelo: m?.modelo ?? "",
+        numeroSerie: m?.numeroSerie ?? "",
+        dataCompra: m?.dataCompra ?? "",
+        setor: m?.setor ?? "",
+        status: m?.status ?? "",
+        largura: m?.largura ?? "",
+        estoque: m?.estoque ?? "",
+        minimo: m?.minimo ?? "",
+        ultimaManutencao: m?.ultimaManutencao ?? "",
+        valor: m?.valor ?? "",
+        proximaManutencao: m?.proximaManutencao ?? "",
+        responsavel: m?.responsavel ?? "",
+        ip: m?.ip ?? ""
+      };
+
+      CAMPOS_MAQUINA.forEach(campo => {
+        const el = $("m_" + campo);
+
+        // Permite editar status antigos ou personalizados
+        if (campo === "status" && valores.status &&
+          !Array.from(el.options).some(o => o.value === valores.status)) {
+          const opt = document.createElement("option");
+          opt.value = valores.status;
+          opt.textContent = valores.status;
+          el.appendChild(opt);
+        }
+
+        el.value = valores[campo];
+      });
+
+      $("machineModal").dataset.id = m?.id ?? "";
+      $("machineModal").classList.add("on");
+    }
+
+    function fecharFichaMaquina() {
+      $("machineModal").classList.remove("on");
+      $("machineModal").dataset.id = "";
+      CAMPOS_MAQUINA.forEach(campo => {
+        $("m_" + campo).value = "";
+      });
+      $("machineMsg").textContent = "";
+    }
+
+    async function salvarMaquina() {
+      const id = $("machineModal").dataset.id;
+
+      const dados = {
+        action: "salvarMaquina",
+        IDMAT: id,
+        MAQUINAS: $("m_maquina").value.trim(),
+        MODELO: $("m_modelo").value.trim(),
+        "Nº_SERIE": $("m_numeroSerie").value.trim(),
+        DATA_COMPRA: $("m_dataCompra").value,
+        SETOR: $("m_setor").value.trim(),
+        STATUS: $("m_status").value,
+        LARGURA: $("m_largura").value.trim(),
+        ESTOQUE: $("m_estoque").value,
+        MINIMO: $("m_minimo").value,
+        ULT_MANUT: $("m_ultimaManutencao").value,
+        VALOR: $("m_valor").value,
+        PROX_MANUT: $("m_proximaManutencao").value,
+        RESPONSAVEL: $("m_responsavel").value.trim(),
+        IP: $("m_ip").value.trim()
+      };
+
+      if (!dados.MAQUINAS && !dados.MODELO) {
+        $("machineMsg").textContent = "Informe o nome do equipamento ou o modelo.";
+        $("m_maquina").focus();
+        return;
+      }
+
+      const botao = $("machineSave");
+      botao.disabled = true;
+      $("machineMsg").textContent = "Salvando equipamento...";
+
+      try {
+        const resposta = await fetch(API + "?", {
+          method: "POST",
+          body: JSON.stringify(dados)
+        });
+
+        const texto = await resposta.text();
+        let resultado;
+
+        try {
+          resultado = JSON.parse(texto);
+        } catch {
+          throw new Error("A API não retornou uma resposta válida.");
+        }
+
+        if (!resposta.ok || resultado.success === false) {
+          throw new Error(resultado.message || "Não foi possível salvar.");
+        }
+
+        fecharFichaMaquina();
+        toast(id ? "Máquina atualizada com sucesso!" : "Máquina cadastrada!");
+        await carregar("MAQUINAS");
+
+      } catch (erro) {
+        $("machineMsg").textContent = erro.message || "Erro ao salvar máquina.";
+      } finally {
+        botao.disabled = false;
+      }
+    }
+
+    /* ===== ENTRADA / NOVO MATERIAL ===== */
+    /* O original chamava salvarBobina(), função que não existia.
+       Preencha abaixo o nome da ação do seu Apps Script que grava material
+       (ex.: "addEstoque"). Enquanto estiver vazio, o botão avisa que não está ligado. */
+    const ACAO_SALVAR = "";
+
+    function abrirModal() { $("modal").classList.add("on"); $("nome").focus(); }
+    function fecharModal() {
+      $("modal").classList.remove("on");
+      ["nome", "largura", "estoque", "minimo"].forEach(i => $(i).value = "");
+      $("msg").textContent = "";
+    }
+
+    async function salvar() {
+      const item = {
+        action: ACAO_SALVAR, aba: abaAtual,
+        material: $("nome").value.trim(),
+        tamanho: $("largura").value, estoque: $("estoque").value, minimo: $("minimo").value
+      };
+      if (!item.material) { $("msg").textContent = "Informe a descrição."; return; }
+      if (!ACAO_SALVAR) { $("msg").textContent = "Salvar ainda não está ligado ao Apps Script (veja ACAO_SALVAR no código)."; return; }
+      $("salvar").disabled = true; $("msg").textContent = "Salvando…";
+      try {
+        await fetch(API + "?", { method: "POST", body: JSON.stringify(item) });
+        fecharModal(); toast("Material salvo"); carregar();
+      } catch (e) { $("msg").textContent = "Erro ao salvar. Tente novamente."; }
+      $("salvar").disabled = false;
+    }
+
+    $("entrada").onclick = () => {
+      if (abaAtual === "MAQUINAS") {
+        abrirFichaMaquina();
+      } else {
+        abrirModal();
+      }
+    };
+
+    $("machineCancel").onclick = fecharFichaMaquina;
+    $("machineSave").onclick = salvarMaquina;
+
+    $("machineModal").onclick = e => {
+      if (e.target.id === "machineModal") fecharFichaMaquina();
+    };
+    $("cancelar").onclick = fecharModal;
+    $("salvar").onclick = salvar;
+    $("modal").onclick = e => { if (e.target.id === "modal") fecharModal(); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
+    $("q").oninput = render;
+    $("fs").onchange = render;
+    $("rf").onclick = () => carregar();
+    carregar();
+  </script>
 </body>
+
 </html>
