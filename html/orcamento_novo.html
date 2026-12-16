@@ -67,11 +67,42 @@ label .inp{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)
 .rm:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
 .tt .inp{font-weight:800;background:var(--brand-soft);border-color:transparent}
 .area{font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
-.sum{position:sticky;top:76px;display:grid;gap:12px}
+.sum{display:grid;gap:12px}
 .ln{display:flex;justify-content:space-between;gap:10px}
 .ln.tot{font-size:24px;font-weight:800;border-top:1px solid var(--line);padding-top:12px;color:var(--ok)}
 .warn{background:#b86e0022;color:var(--warn);padding:10px 12px;border-radius:9px;font-weight:600}
 .num{font-weight:800;color:var(--brand)}
+
+/* Imagem de referência */
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px}
+.drop:hover{border-color:var(--brand)}
+.drop strong{display:block;margin-bottom:4px}
+.drop small{color:var(--muted);font-weight:400}
+.ref-box{display:none;gap:10px;margin-top:12px}
+.ref-box.on{display:grid}
+.ref-box img{max-width:100%;max-height:260px;border-radius:10px;display:block;object-fit:contain;background:var(--bg);border:1px solid var(--line)}
+.ref-info{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+.ref-info span{overflow-wrap:anywhere}
+
+/* ===== CONSULTOR COTAÇÃO IA ===== */
+.right-col{display:grid;gap:16px;align-items:start;min-width:0}
+.ai-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;display:grid;gap:14px}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+.ai-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);border-radius:10px;font-size:19px}
+.ai-status{font-size:11px;padding:5px 8px;border-radius:20px;background:var(--bg);color:var(--muted);font-weight:700;white-space:nowrap}
+.ai-status.ready{background:#1f8a5b22;color:var(--ok)}
+.ai-image{min-height:95px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;padding:10px;text-align:center;color:var(--muted);font-size:12px;overflow:hidden}
+.ai-image img{max-width:100%;max-height:150px;object-fit:contain;border-radius:7px}
+.ai-section{border:1px solid var(--line);border-radius:9px;padding:11px;display:grid;gap:7px}
+.ai-section h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ai-result{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-cost{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px}
+.ai-cost strong{text-align:right}
+.ai-price{font-size:24px;font-weight:800;color:var(--brand)}
+.ai-placeholder{color:var(--muted);font-size:12px;text-align:center;padding:12px 4px}
+.ai-panel .btn{width:100%}
+.ai-panel .btn:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -139,7 +170,23 @@ label .inp{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)
       <section class="card">
         <h2>Itens</h2>
         <div class="stack" id="itens"></div>
-        <button class="btn" id="add" style="margin-top:12px">＋ Adicionar item</button>
+        <button class="btn" id="add" type="button" style="margin-top:12px">＋ Adicionar item</button>
+      </section>
+
+      <section class="card">
+        <h2>Imagem de referência</h2>
+        <label class="drop" id="refDrop">
+          <input type="file" id="refUpload" accept="image/png,image/jpeg,image/webp" hidden>
+          <strong>＋ Selecionar imagem de referência</strong>
+          <small>PNG, JPG ou WEBP de até 5 MB. Ela entra na última página do PDF do orçamento.</small>
+        </label>
+        <div class="ref-box" id="refBox">
+          <img id="refPreview" alt="Pré-visualização da imagem de referência">
+          <div class="ref-info">
+            <span class="muted" id="refNome"></span>
+            <button class="btn sm" id="refRemover" type="button">Remover imagem</button>
+          </div>
+        </div>
       </section>
 
       <section class="card">
@@ -149,23 +196,87 @@ label .inp{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)
       </section>
     </div>
 
-    <aside class="card sum">
-      <h2 style="margin:0">Resumo</h2>
-      <div class="ln"><span class="muted">Subtotal</span><b id="sub">R$ 0,00</b></div>
-      <label>Desconto (%)<input class="inp" id="desconto" type="number" min="0" max="100" step="0.5" value="0"></label>
-      <div class="ln"><span class="muted">Desconto</span><b id="dsc">− R$ 0,00</b></div>
-      <div class="ln tot"><span>Total</span><span id="fin">R$ 0,00</span></div>
-      <div class="g2">
-        <label>Status
-          <select class="inp" id="status">
-            <option value="Pendente">🟡 Pendente</option><option value="Aprovado">🟢 Aprovado</option>
-            <option value="Recusado">🔴 Recusado</option><option value="Expirado">⚫ Expirado</option>
-          </select>
-        </label>
-        <label>Válido até<input class="inp" id="validade" type="date"></label>
-      </div>
-      <button class="btn pri lg" id="salvar">Salvar e gerar PDF</button>
-      <button class="btn lg" id="novo" style="display:none">＋ Novo orçamento</button>
+    <aside class="right-col">
+
+      <!-- CONSULTOR COTAÇÃO IA -->
+      <section class="ai-panel">
+        <div class="ai-head">
+          <div class="ai-title"><span class="ai-icon">✦</span>CONSULTOR COTAÇÃO</div>
+          <span class="ai-status" id="iaStatus">NÃO CONFIGURADA</span>
+        </div>
+
+        <div class="muted" style="font-size:12px">
+          Analisa a imagem de referência e ajuda a definir materiais,
+          custos e preço do orçamento.
+        </div>
+
+        <div class="ai-image" id="iaImagem">
+          <div>
+            <div style="font-size:25px">▧</div>
+            Aguardando imagem de referência
+          </div>
+        </div>
+
+        <button class="btn pri" id="btnAnalisarIA" type="button" disabled>✦ Analisar referência</button>
+
+        <div class="ai-placeholder" id="iaMensagem">
+          A análise inteligente será ativada quando o Ollama local for conectado.
+        </div>
+
+        <div id="iaResultados" style="display:none">
+          <div class="ai-section">
+            <h3>Diagnóstico do projeto</h3>
+            <div class="ai-result" id="iaDiagnostico"></div>
+          </div>
+          <div class="ai-section">
+            <h3>Materiais recomendados</h3>
+            <div class="ai-result" id="iaMateriais"></div>
+          </div>
+          <div class="ai-section">
+            <h3>Estimativa de custos</h3>
+            <div id="iaCustos"></div>
+          </div>
+          <div class="ai-section">
+            <h3>Formação de preço</h3>
+            <div class="ai-cost">
+              <span>Custo estimado</span><strong id="iaCustoTotal">R$ 0,00</strong>
+              <span>Preço sugerido</span><strong class="ai-price" id="iaPreco">R$ 0,00</strong>
+              <span>Margem estimada</span><strong id="iaMargem">0%</strong>
+            </div>
+          </div>
+          <div class="ai-section">
+            <h3>Observações técnicas</h3>
+            <div class="ai-result" id="iaObservacoes"></div>
+          </div>
+          <div class="ai-section">
+            <h3>Dúvidas e informações necessárias</h3>
+            <div class="ai-result" id="iaDuvidas"></div>
+          </div>
+        </div>
+
+        <button class="btn" id="btnReanalisarIA" type="button" style="display:none" disabled>↻ Analisar novamente</button>
+      </section>
+
+      <!-- RESUMO -->
+      <aside class="card sum">
+        <h2 style="margin:0">Resumo</h2>
+        <div class="ln"><span class="muted">Subtotal</span><b id="sub">R$ 0,00</b></div>
+        <label>Desconto (%)<input class="inp" id="desconto" type="number" min="0" max="100" step="0.5" value="0"></label>
+        <div class="ln"><span class="muted">Desconto</span><b id="dsc">− R$ 0,00</b></div>
+        <div class="ln tot"><span>Total</span><span id="fin">R$ 0,00</span></div>
+        <div class="g2">
+          <label>Status
+            <select class="inp" id="status">
+              <option value="Pendente">🟡 Pendente</option><option value="Aprovado">🟢 Aprovado</option>
+              <option value="Recusado">🔴 Recusado</option><option value="Expirado">⚫ Expirado</option>
+            </select>
+          </label>
+          <label>Válido até<input class="inp" id="validade" type="date"></label>
+        </div>
+        <button class="btn pri lg" id="salvar">Salvar e gerar PDF</button>
+        <button class="btn lg" id="novo" style="display:none">＋ Novo orçamento</button>
+      </aside>
+
     </aside>
 
   </div>
@@ -304,6 +415,218 @@ $("modo").onchange = reaplicar;
 /* validade padrão: hoje + 3 dias */
 (() => { const d = new Date(); d.setDate(d.getDate() + 3); $("validade").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
 
+/* ===== IMAGEM DE REFERÊNCIA ===== */
+let refFile = null, refImg = null, refURL = null;
+const TIPOS_REF = ["image/png", "image/jpeg", "image/webp"];
+
+function limparRef() {
+  refFile = null; refImg = null;
+  if (refURL) { URL.revokeObjectURL(refURL); refURL = null; }
+  $("refUpload").value = "";
+  $("refBox").classList.remove("on");
+  $("refPreview").removeAttribute("src");
+  $("refNome").textContent = "";
+  atualizarImagemIA();
+}
+
+$("refUpload").addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+  if (!TIPOS_REF.includes(file.type)) { toast("Selecione uma imagem PNG, JPG ou WEBP."); this.value = ""; return; }
+  if (file.size > 5 * 1024 * 1024) { toast("A imagem excede o limite de 5 MB."); this.value = ""; return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    if (refURL) URL.revokeObjectURL(refURL);
+    refFile = file; refImg = img; refURL = url;
+    $("refPreview").src = url;
+    $("refNome").textContent = file.name;
+    $("refBox").classList.add("on");
+    atualizarImagemIA();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Não foi possível abrir a imagem."); $("refUpload").value = ""; };
+  img.src = url;
+});
+$("refRemover").onclick = limparRef;
+
+// Reduz a imagem e devolve um JPEG em base64 (fundo branco para PNG com transparência)
+function reduzirImagem(file, maxLado = 1800) {
+  return new Promise((ok, erro) => {
+    const img = new Image(), reader = new FileReader();
+    reader.onerror = erro;
+    reader.onload = e => {
+      img.onload = () => {
+        const k = Math.min(1, maxLado / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL("image/jpeg", 0.88));
+      };
+      img.onerror = erro; img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ===== CONSULTOR COTAÇÃO IA · OLLAMA LOCAL ===== */
+// Fica desligado até o servidor local e o modelo de visão serem configurados.
+const IA_LOCAL = {
+  habilitada: false,
+  endpoint: "",
+  modelo: "qwen2.5vl:3b"
+};
+
+function atualizarImagemIA() {
+  const painel = $("iaImagem");
+  painel.innerHTML = "";
+  if (!refURL || !refImg) {
+    painel.innerHTML = `<div><div style="font-size:25px">▧</div>Aguardando imagem de referência</div>`;
+    atualizarEstadoIA();
+    return;
+  }
+  const img = document.createElement("img");
+  img.src = refURL; img.alt = "Imagem de referência para análise da IA";
+  painel.appendChild(img);
+  atualizarEstadoIA();
+}
+
+function atualizarEstadoIA() {
+  const pronta = IA_LOCAL.habilitada && Boolean(IA_LOCAL.endpoint) && Boolean(refImg);
+
+  $("btnAnalisarIA").disabled = !pronta;
+  $("btnReanalisarIA").disabled = !pronta;
+
+  $("iaStatus").textContent =
+    !IA_LOCAL.habilitada ? "NÃO CONFIGURADA" :
+    !refImg ? "AGUARDANDO IMAGEM" :
+    pronta ? "PRONTA PARA ANÁLISE" : "CONFIGURAÇÃO PENDENTE";
+  $("iaStatus").classList.toggle("ready", pronta);
+
+  $("iaMensagem").textContent =
+    !IA_LOCAL.habilitada ? "O consultor será ativado quando o Ollama local for conectado." :
+    !refImg ? "Envie uma imagem de referência para iniciar a análise." :
+    "Referência pronta para análise.";
+}
+
+function itensParaPrompt() {
+  const lista = [...document.querySelectorAll(".item")].map(r => {
+    const m = r.querySelector(".material").value; if (!m) return null;
+    return `- ${r.querySelector(".qtd").value}x ${m} (${r.querySelector(".largura").value}x${r.querySelector(".altura").value} cm)`;
+  }).filter(Boolean);
+  return lista.length ? lista.join("\n") : "Nenhum item informado ainda.";
+}
+
+function montarPromptIA() {
+  return `
+Você é o consultor de cotação da ALPHA,
+especialista em comunicação visual e produção gráfica.
+
+Analise a imagem de referência enviada e ajude a montar o orçamento.
+
+ITENS JÁ INFORMADOS NO ORÇAMENTO:
+${itensParaPrompt()}
+
+AVALIE:
+
+1. Identifique o produto ou serviço representado.
+2. Identifique os materiais prováveis.
+3. Sugira dimensões somente quando forem informadas.
+4. Estime consumo de materiais e possíveis desperdícios.
+5. Avalie impressão, recorte, acabamento e montagem.
+6. Avalie estrutura metálica, suportes e fixação, se aplicável.
+7. Estime mão de obra e instalação.
+8. Calcule custo de produção.
+9. Sugira preço de venda e margem de lucro.
+10. Liste riscos, dificuldades e observações.
+11. Informe quais dados precisam ser confirmados com o cliente.
+
+REGRAS:
+
+- Não invente dimensões.
+- Não trate estimativas como preços confirmados.
+- Priorize os preços do catálogo ALPHA quando forem fornecidos.
+- Diferencie custo de produção de preço de venda.
+- Considere perdas de material.
+- Não altere os valores do orçamento.
+- Se faltarem informações, indique isso claramente.
+
+Retorne a resposta em português brasileiro,
+preferencialmente em JSON estruturado, com:
+
+{
+  "diagnostico": "",
+  "materiais": [],
+  "custos": [],
+  "custoTotal": 0,
+  "precoSugerido": 0,
+  "margem": 0,
+  "observacoes": [],
+  "duvidas": []
+}
+`;
+}
+
+// Ponto de integração futuro: o endpoint deve ser um intermediário no servidor, que encaminha a imagem ao Ollama.
+async function analisarComOllama() {
+  if (!IA_LOCAL.habilitada || !IA_LOCAL.endpoint || !refImg || !refFile) {
+    throw new Error("Integração ou imagem não disponível.");
+  }
+  const imagem = await reduzirImagem(refFile);
+  const resposta = await fetch(IA_LOCAL.endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ modelo: IA_LOCAL.modelo, prompt: montarPromptIA(), imagem: imagem.split(",")[1] })
+  });
+  if (!resposta.ok) throw new Error("Erro ao consultar o servidor de IA.");
+  return await resposta.json();
+}
+
+function mostrarResultadoIA(dados) {
+  $("iaResultados").style.display = "grid";
+  $("iaResultados").style.gap = "12px";
+
+  const texto = v => Array.isArray(v)
+    ? v.map(x => typeof x === "object" ? JSON.stringify(x) : String(x)).join("\n")
+    : String(v ?? "Não informado");
+
+  $("iaDiagnostico").textContent = texto(dados.diagnostico);
+  $("iaMateriais").textContent = texto(dados.materiais);
+  $("iaObservacoes").textContent = texto(dados.observacoes);
+  $("iaDuvidas").textContent = texto(dados.duvidas);
+
+  $("iaCustoTotal").textContent = brl(dados.custoTotal);
+  $("iaPreco").textContent = brl(dados.precoSugerido);
+  $("iaMargem").textContent = Number(dados.margem || 0) + "%";
+
+  const custos = $("iaCustos"); custos.innerHTML = "";
+  (dados.custos || []).forEach(item => {
+    const linha = document.createElement("div"); linha.className = "ai-cost";
+    const nome = document.createElement("span"); nome.textContent = item.descricao || item.nome || "Item";
+    const valor = document.createElement("strong"); valor.textContent = brl(item.valor);
+    linha.append(nome, valor); custos.appendChild(linha);
+  });
+
+  $("iaMensagem").textContent = "Análise concluída. Valores estimados para conferência.";
+  $("btnReanalisarIA").style.display = "block";
+}
+
+async function executarAnaliseIA() {
+  const btn = $("btnAnalisarIA");
+  if (btn.disabled) return;
+  btn.disabled = true; $("btnReanalisarIA").disabled = true;
+  $("iaMensagem").textContent = "Analisando imagem e calculando custos...";
+  try {
+    mostrarResultadoIA(await analisarComOllama());
+  } catch (erro) {
+    console.error("Consultor Cotação:", erro);
+    $("iaMensagem").textContent = "Não foi possível concluir a análise: " + erro.message;
+  } finally { atualizarEstadoIA(); }
+}
+$("btnAnalisarIA").onclick = executarAnaliseIA;
+$("btnReanalisarIA").onclick = executarAnaliseIA;
+atualizarEstadoIA();
+
 /* ===== SALVAR + PDF ===== */
 function coletar() {
   const itens = [...document.querySelectorAll(".item")].map(r => ({
@@ -359,10 +682,13 @@ async function salvarEGerar() {
     numeroOrcamento = j.orcamento != null ? String(j.orcamento) : "";
     $("num").textContent = numeroOrcamento ? "#" + numeroOrcamento : "";
     btn.textContent = "Gerando PDF…";
-    const comFundo = await gerarPDF(d);
-    toast(comFundo
-      ? "Orçamento " + (numeroOrcamento ? "#" + numeroOrcamento + " " : "") + "salvo e PDF gerado."
-      : "Orçamento salvo, mas o PDF saiu SEM o fundo (não achei Doc/MODELO ORÇAMENTO.jpg).");
+    const r = await gerarPDF(d);
+    const avisos = [];
+    if (!r.comFundo) avisos.push("o PDF saiu SEM o fundo (não achei Doc/MODELO ORÇAMENTO.jpg)");
+    if (!r.comReferencia) avisos.push("a imagem de referência não pôde ser anexada");
+    toast(avisos.length
+      ? "Orçamento salvo, mas " + avisos.join(" e ") + "."
+      : "Orçamento " + (numeroOrcamento ? "#" + numeroOrcamento + " " : "") + "salvo e PDF gerado" + (refImg ? " com a imagem de referência." : "."));
     btn.textContent = "✓ Salvo"; $("novo").style.display = "inline-flex";
   } catch (e) {
     console.error(e);
@@ -384,9 +710,23 @@ async function carregarFundo() {
   return fundoCache;
 }
 
+// Última página: imagem de referência centralizada, com o título e o número do orçamento
+async function paginaReferencia(pdf, d) {
+  const dataUrl = await reduzirImagem(refFile);
+  pdf.addPage();
+  pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 0); pdf.setFontSize(16);
+  pdf.text("Imagem de referência", 10, 18);
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(10); pdf.setTextColor(90, 90, 90);
+  pdf.text(`Orçamento${numeroOrcamento ? " nº " + numeroOrcamento : ""} · ${d.client}`, 10, 25);
+
+  const aX = 10, aY = 32, aW = 190, aH = 245;
+  const e = Math.min(aW / refImg.width, aH / refImg.height), w = refImg.width * e, h = refImg.height * e;
+  pdf.addImage(dataUrl, "JPEG", aX + (aW - w) / 2, aY + (aH - h) / 2, w, h);
+}
+
 async function gerarPDF(d) {
   const { jsPDF } = window.jspdf, pdf = new jsPDF({ compress: true });
-  let comFundo = true;
+  let comFundo = true, comReferencia = true;
   try { pdf.addImage(await carregarFundo(), "JPEG", 0, 0, 215, 270); }
   catch (e) { console.error("Fundo do PDF não carregou:", e); comFundo = false; }
 
@@ -407,9 +747,15 @@ async function gerarPDF(d) {
   pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 285);
   pdf.setFont("helvetica", "bold"); pdf.setFontSize(16); pdf.setTextColor(0, 102, 204);
   pdf.text(localStorage.getItem("name") || "", 40, 256);
+
+  if (refImg && refFile) {
+    try { await paginaReferencia(pdf, d); }
+    catch (e) { console.error("Imagem de referência não entrou no PDF:", e); comReferencia = false; }
+  }
+
   const limpo = d.client.replace(/[\\/:*?"<>|]+/g, "").trim();
   pdf.save(`ORCAMENTO_${numeroOrcamento}_${limpo}.pdf`);
-  return comFundo;
+  return { comFundo, comReferencia };
 }
 
 $("salvar").onclick = salvarEGerar;
