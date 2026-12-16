@@ -297,7 +297,7 @@ function abrir(id) {
       <div class="acts">
         ${fone ? `<button class="btn pri" id="wa">WhatsApp</button>` : ""}
         <button class="btn" id="cp">Copiar resumo</button>
-        <a class="btn" href="/html/os_nova.html">Criar O.S.</a>
+        <a class="btn" href="/html/os_nova.html?orc=${encodeURIComponent(o.id)}">Criar O.S.</a>
       </div>
     </div>`;
   $("modal").classList.add("on");

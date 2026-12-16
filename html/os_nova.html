@@ -1016,6 +1016,7 @@ async function salvarEGerar() {
 
       mostrarLoader("Salvando ordem de serviço…");
       osSalva = await salvarOS(itens);
+      if (ORC_ID) fetch(`${API}?action=updateOrcamento&id=${encodeURIComponent(ORC_ID)}&status=APROVADO`).catch(() => {});
       numeroOS = String(osSalva); $("osDisplay").textContent = "#" + numeroOS;
       travar();
     }
@@ -1030,10 +1031,75 @@ async function salvarEGerar() {
 $("btnGerar").onclick = salvarEGerar;
 $("btnNova").onclick = () => location.reload();
 
+
+/* ===== CARREGAR DADOS DE UM ORÇAMENTO (?orc=NUMERO) ===== */
+const ORC_ID = new URLSearchParams(location.search).get("orc");
+const normTxt = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+// "2x Banner 50x80" / "• 1x LONA (100x200)" -> { q, nome, l, a }
+function parseItensOrc(texto) {
+  return String(texto || "").split(/\n+/).map(l => l.replace(/^[\s•\-]+/, "").trim()).filter(Boolean).map(l => {
+    let q = 1, resto = l;
+    const mq = resto.match(/^(\d+)\s*x\s+(.*)$/i);
+    if (mq) { q = Number(mq[1]); resto = mq[2]; }
+    let larg = 100, alt = 100;
+    const mm = resto.match(/^(.*?)\s*\(?(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\)?$/i);
+    if (mm) { resto = mm[1]; larg = parseFloat(mm[2].replace(",", ".")); alt = parseFloat(mm[3].replace(",", ".")); }
+    return { q, nome: resto.trim(), l: larg, a: alt };
+  });
+}
+
+// Procura o material no catálogo: nome igual primeiro, depois nome parecido
+function acharMaterial(nome) {
+  const n = normTxt(nome); if (!n) return null;
+  return materiais.find(m => normTxt(m.nome) === n)
+      || materiais.find(m => normTxt(m.nome).includes(n) || n.includes(normTxt(m.nome)))
+      || null;
+}
+
+async function carregarOrcamento() {
+  if (!ORC_ID) return;
+  try {
+    const j = await json(API + "?action=getOrcamentos");
+    if (!j.success) throw new Error(j.message || "falha ao buscar orçamentos");
+    const o = (j.orcamentos || []).find(x => String(x.id) === String(ORC_ID));
+    if (!o) throw new Error("orçamento #" + ORC_ID + " não encontrado");
+
+    // Cliente (o evento "change" já escolhe a tabela de preço do cliente cadastrado)
+    $("client").value = o.cliente || "";
+    $("client").dispatchEvent(new Event("change"));
+    if (o.contato) { $("contact").value = o.contato; formatarContato($("contact")); }
+
+    // Itens
+    const itens = parseItensOrc(o.materiais);
+    const naoAchados = [];
+    $("itens").innerHTML = "";
+    (itens.length ? itens : [null]).forEach(it => {
+      const row = addItem();
+      if (!it) return;
+      row.querySelector(".largura").value = it.l;
+      row.querySelector(".altura").value = it.a;
+      row.querySelector(".qtd").value = it.q;
+      const m = acharMaterial(it.nome);
+      if (m) { const sel = row.querySelector(".material"); sel.value = m.id; aplicarValor(sel); }
+      else naoAchados.push(it.nome);
+    });
+    calcular();
+
+    // Avisos para conferência
+    const msgs = [`Dados carregados do orçamento #${o.id}. Confira antes de gerar.`];
+    if (naoAchados.length) msgs.push("Selecione o produto manualmente em: " + naoAchados.join("; ") + ".");
+    if (Math.abs(T.final - o.valor) > 0.01) msgs.push(`Total do orçamento: ${brl(o.valor)} · total calculado aqui: ${brl(T.final)}.`);
+    $("aviso").style.display = "block";
+    $("aviso").textContent = msgs.join(" ");
+  } catch (e) {
+    console.error(e);
+    toast("Não foi possível carregar o orçamento: " + e.message);
+  }
+}
 /* ===== INÍCIO ===== */
 addItem();
-Promise.all([carregarMateriais(), carregarClientes(), obterUltimoNumeroOS()]).then(calcular);
-// Atualiza só a lista de materiais a cada 15 min (sem recarregar a página, para não perder o que foi digitado)
+Promise.all([carregarMateriais(), carregarClientes(), obterUltimoNumeroOS()]).then(() => { calcular(); carregarOrcamento(); });// Atualiza só a lista de materiais a cada 15 min (sem recarregar a página, para não perder o que foi digitado)
 setInterval(() => carregarMateriais(true), 900000);
 </script>
 </body>
