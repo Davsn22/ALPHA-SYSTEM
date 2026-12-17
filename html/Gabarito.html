@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <title>Gabaritos – Gráfica e Comunicação Visual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f6f7f9;
+      --card: #fff;
+      --tx: #14181f;
+      --mut: #5b6472;
+      --bd: #dfe3ea;
+      --ac: #e5197d;
+      --cut: #1f2937;
+      --bleed: #e5197d;
+      --safe: #0ea5e9;
+      --paper: #f1f3f6
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1318;
+        --card: #181e26;
+        --tx: #eef1f5;
+        --mut: #9aa5b4;
+        --bd: #2a323d;
+        --ac: #ff4fa3;
+        --cut: #e5e7eb;
+        --bleed: #ff4fa3;
+        --safe: #38bdf8;
+        --paper: #222a35
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1318;
+      --card: #181e26;
+      --tx: #eef1f5;
+      --mut: #9aa5b4;
+      --bd: #2a323d;
+      --ac: #ff4fa3;
+      --cut: #e5e7eb;
+      --bleed: #ff4fa3;
+      --safe: #38bdf8;
+      --paper: #222a35
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45
+    }
+
+    header {
+      padding: 32px 20px 8px;
+      max-width: 1100px;
+      margin: auto
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 4vw, 2.3rem)
+    }
+
+    header p {
+      margin: 0;
+      color: var(--mut)
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 16px 0 0;
+      font-size: .85rem;
+      color: var(--mut)
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top: 2px solid;
+      vertical-align: middle;
+      margin-right: 6px
+    }
+
+    .bar {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center
+    }
+
+    .bar button {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .9rem
+    }
+
+    .bar button.on {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff
+    }
+
+    .bar input {
+      flex: 1;
+      min-width: 160px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font-size: .9rem
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 18px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.05rem
+    }
+
+    .tag {
+      font-size: .72rem;
+      color: var(--ac);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      font-weight: 600
+    }
+
+    .art {
+      background: var(--paper);
+      border-radius: 10px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px
+    }
+
+    .art svg {
+      max-width: 100%;
+      max-height: 100%
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      font-size: .85rem
+    }
+
+    dt {
+      color: var(--mut)
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      color: var(--mut);
+      padding: 40px
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      color: var(--mut);
+      font-size: .82rem
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Gabaritos de Gráfica e Comunicação Visual</h1>
+    <p>Medidas de arte para os produtos mais pedidos: formato final, sangria, margem de segurança e resolução.</p>
+    <div class="legend">
+      <span><i style="border-color:var(--bleed);border-top-style:dashed"></i>Sangria (arte vai até aqui)</span>
+      <span><i style="border-color:var(--cut)"></i>Corte (formato final)</span>
+      <span><i style="border-color:var(--safe);border-top-style:dashed"></i>Margem de segurança (textos aqui
+        dentro)</span>
+    </div>
+  </header>
+  <div class="bar" id="bar"></div>
+  <main id="grid"></main>
+  <footer>Medidas de referência. Confirme sempre com a sua gráfica, pois sangria e margens podem variar conforme o
+    equipamento e o acabamento. Use CMYK, fontes convertidas em curvas e resolução indicada em cada gabarito.</footer>
+
+  <script>
+    // [nome, categoria, largura mm, altura mm, sangria mm, segurança mm, dpi, observação]
+    var P = [
+      ["Cartão de visita", "Impressos", 90, 50, 3, 4, 300, "Papel couchê 300 g"],
+      ["Cartão de visita quadrado", "Impressos", 55, 55, 3, 4, 300, "Corte especial"],
+      ["Flyer A6", "Impressos", 105, 148, 3, 5, 300, "Couchê 115 g a 150 g"],
+      ["Flyer A5", "Impressos", 148, 210, 3, 5, 300, "Couchê 115 g a 150 g"],
+      ["Panfleto A4", "Impressos", 210, 297, 3, 6, 300, "Couchê 90 g a 150 g"],
+      ["Cartaz A3", "Impressos", 297, 420, 3, 8, 300, "Couchê ou offset"],
+      ["Cartão postal", "Impressos", 100, 150, 3, 5, 300, "Couchê 300 g"],
+      ["Cardápio A4", "Impressos", 210, 297, 3, 8, 300, "Pode ter laminação"],
+      ["Envelope ofício", "Impressos", 229, 114, 3, 6, 300, "Offset 90 g"],
+      ["Etiqueta redonda 50 mm", "Adesivos", 50, 50, 2, 4, 300, "Corte contorno"],
+      ["Adesivo vinil retangular", "Adesivos", 100, 60, 2, 4, 300, "Vinil brilho ou fosco"],
+      ["Adesivo de parede", "Adesivos", 600, 400, 10, 30, 150, "Recorte eletrônico"],
+      ["Banner 80 × 120 cm", "Lonas e banners", 800, 1200, 20, 50, 100, "Lona 440 g, bainha e ilhós"],
+      ["Banner 90 × 120 cm", "Lonas e banners", 900, 1200, 20, 50, 100, "Lona 440 g, bainha e ilhós"],
+      ["Faixa 300 × 100 cm", "Lonas e banners", 3000, 1000, 30, 80, 72, "Lona com ilhós a cada 50 cm"],
+      ["Backdrop 3 × 2 m", "Lonas e banners", 3000, 2000, 30, 100, 72, "Estrutura em tubo"],
+      ["Roll-up 85 × 200 cm", "Lonas e banners", 850, 2000, 20, 60, 100, "Deixe 15 cm de base livre"],
+      ["Placa PVC 30 × 40 cm", "Placas e fachadas", 300, 400, 5, 15, 150, "PVC expandido 2 mm a 5 mm"],
+      ["Placa A3 em PS", "Placas e fachadas", 297, 420, 3, 10, 150, "Poliestireno"],
+      ["Fachada em ACM 4 × 1 m", "Placas e fachadas", 4000, 1000, 20, 100, 72, "Vetorize o logotipo"],
+      ["Bandeira 90 × 128 cm", "Placas e fachadas", 900, 1280, 15, 40, 100, "Tecido, costura nas bordas"]
+    ];
+    var cats = ["Todos"].concat(P.map(function (p) { return p[1] }).filter(function (v, i, a) { return a.indexOf(v) === i }));
+    var cur = "Todos", q = "";
+    function size(mm) { return mm >= 300 ? (mm / 10).toString().replace(".", ",") + " cm" : mm + " mm" }
+    function svg(p) {
+      var w = p[2], h = p[3], b = p[4], s = p[5], W = w + 2 * b, H = h + 2 * b, m = Math.max(W, H) * 0.02;
+      var sw = Math.max(W, H) / 220;
+      return '<svg viewBox="' + (-m) + ' ' + (-m) + ' ' + (W + 2 * m) + ' ' + (H + 2 * m) + '" role="img" aria-label="Gabarito de ' + p[0] + '">'
+        + '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="var(--card)" stroke="var(--bleed)" stroke-width="' + sw + '" stroke-dasharray="' + sw * 4 + ' ' + sw * 3 + '"/>'
+        + '<rect x="' + b + '" y="' + b + '" width="' + w + '" height="' + h + '" fill="none" stroke="var(--cut)" stroke-width="' + sw * 1.2 + '"/>'
+        + '<rect x="' + (b + s) + '" y="' + (b + s) + '" width="' + (w - 2 * s) + '" height="' + (h - 2 * s) + '" fill="none" stroke="var(--safe)" stroke-width="' + sw + '" stroke-dasharray="' + sw * 4 + ' ' + sw * 3 + '"/>'
+        + '</svg>';
+    }
+    function bar() {
+      var el = document.getElementById("bar"); el.innerHTML = "";
+      cats.forEach(function (c) {
+        var b = document.createElement("button"); b.textContent = c; if (c === cur) b.className = "on";
+        b.onclick = function () { cur = c; bar(); draw() }; el.appendChild(b)
+      });
+      var i = document.createElement("input"); i.type = "search"; i.placeholder = "Buscar produto…"; i.value = q;
+      i.oninput = function () { q = i.value.toLowerCase(); draw() }; el.appendChild(i);
+      if (q) setTimeout(function () { i.focus() }, 0);
+    }
+    function draw() {
+      var g = document.getElementById("grid");
+      var list = P.filter(function (p) { return (cur === "Todos" || p[1] === cur) && p[0].toLowerCase().indexOf(q) > -1 });
+      if (!list.length) { g.innerHTML = '<div class="empty">Nenhum gabarito encontrado.</div>'; return }
+      g.innerHTML = list.map(function (p) {
+        return '<article class="card"><span class="tag">' + p[1] + '</span><h2>' + p[0] + '</h2><div class="art">' + svg(p) + '</div><dl>'
+          + '<dt>Formato final</dt><dd>' + size(p[2]) + ' × ' + size(p[3]) + '</dd>'
+          + '<dt>Arte com sangria</dt><dd>' + size(p[2] + 2 * p[4]) + ' × ' + size(p[3] + 2 * p[4]) + '</dd>'
+          + '<dt>Sangria</dt><dd>' + p[4] + ' mm por lado</dd>'
+          + '<dt>Margem segura</dt><dd>' + p[5] + ' mm</dd>'
+          + '<dt>Resolução</dt><dd>' + p[6] + ' dpi</dd>'
+          + '<dt>Obs.</dt><dd style="font-weight:400">' + p[7] + '</dd></dl></article>';
+      }).join("");
+    }
+    bar(); draw();
+  </script>
+</body>
+
+</html>

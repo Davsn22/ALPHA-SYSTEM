@@ -1,5 +1,16 @@
 {
   "dependencies": {
-    "cors": "^2.8.6"
-  }
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "name": "alpha-system-main",
+  "version": "1.0.0",
+  "main": "ollama-server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
 }

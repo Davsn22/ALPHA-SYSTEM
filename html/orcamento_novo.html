@@ -473,9 +473,10 @@ function reduzirImagem(file, maxLado = 1800) {
 /* ===== CONSULTOR COTAÇÃO IA · OLLAMA LOCAL ===== */
 // Fica desligado até o servidor local e o modelo de visão serem configurados.
 const IA_LOCAL = {
-  habilitada: false,
-  endpoint: "",
-  modelo: "qwen2.5vl:3b"
+  habilitada: true,
+  endpoint: "http://localhost:3001/api/ia/analisar",
+  modelo: "qwen2.5vl:3b",
+  timeout: 300000
 };
 
 function atualizarImagemIA() {
@@ -541,6 +542,12 @@ AVALIE:
 9. Sugira preço de venda e margem de lucro.
 10. Liste riscos, dificuldades e observações.
 11. Informe quais dados precisam ser confirmados com o cliente.
+12. Não invente preços de materiais, mão de obra ou instalação.
+13. Quando não houver custo real informado, retorne null.
+14. Não considere preço sugerido como preço confirmado.
+15. Informe a memória de cálculo utilizada nas estimativas.
+16. Nunca altere os valores dos itens já cadastrados no orçamento.
+17. Diferencie claramente dados identificados na imagem de hipóteses.
 
 REGRAS:
 
@@ -569,18 +576,41 @@ preferencialmente em JSON estruturado, com:
 }
 
 // Ponto de integração futuro: o endpoint deve ser um intermediário no servidor, que encaminha a imagem ao Ollama.
+
 async function analisarComOllama() {
-  if (!IA_LOCAL.habilitada || !IA_LOCAL.endpoint || !refImg || !refFile) {
+  if (!IA_LOCAL.habilitada || !refImg || !refFile) {
     throw new Error("Integração ou imagem não disponível.");
   }
+
   const imagem = await reduzirImagem(refFile);
+
   const resposta = await fetch(IA_LOCAL.endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ modelo: IA_LOCAL.modelo, prompt: montarPromptIA(), imagem: imagem.split(",")[1] })
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      prompt: montarPromptIA(),
+      imagem: imagem.split(",")[1]
+    }),
+    signal: AbortSignal.timeout(IA_LOCAL.timeout)
   });
-  if (!resposta.ok) throw new Error("Erro ao consultar o servidor de IA.");
-  return await resposta.json();
+
+  const dados = await resposta.json();
+
+  if (!resposta.ok || !dados.success) {
+    throw new Error(dados.message || "Erro na análise.");
+  }
+
+  let resultado;
+
+  try {
+    resultado = JSON.parse(dados.resultado);
+  } catch {
+    throw new Error("A IA retornou uma resposta fora do JSON esperado.");
+  }
+
+  return resultado;
 }
 
 function mostrarResultadoIA(dados) {
