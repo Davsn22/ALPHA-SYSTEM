@@ -382,6 +382,7 @@ function aplicarValor(sel) {
 }
 function reaplicar() { document.querySelectorAll("select.material").forEach(s => { if (s.value) aplicarValor(s); }); }
 
+const arred5 = v => Math.ceil(Math.round(v * 100) / 100 / 5) * 5;
 // Mesma conta do original: (largura/100) × (altura/100) × quantidade × valor
 function calcular() {
   let soma = 0;
@@ -395,7 +396,7 @@ function calcular() {
   });
   const pc = Math.min(100, Math.max(0, Number($("desconto").value) || 0));
   const desc = soma * pc / 100;
-  T.sub = soma; T.fin = soma - desc;
+  T.sub = soma; T.fin = arred5(soma - desc);
   $("sub").textContent = brl(soma);
   $("dsc").textContent = "− " + brl(desc);
   $("fin").textContent = brl(T.fin);
