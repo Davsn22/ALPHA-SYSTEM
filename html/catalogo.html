@@ -1,192 +1,267 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Tabela de Valores</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tabela de valores · Alpha</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background:#f5f5f5;
-  padding:20px;
+/* ===== ALPHA · AUTOATENDIMENTO ===== */
+:root{
+  --brand:#b3201f;--brand-dk:#8f1817;--brand-soft:#fbeaea;
+  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;
+  --ok:#1f8a5b;--r:18px;--sh:0 1px 2px rgba(20,20,30,.06),0 6px 20px rgba(20,20,30,.06);
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;user-select:none;-webkit-user-select:none;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
 
-.container {
-  max-width:1400px;
-  margin:auto;
-  background:#fff;
-  padding:20px;
-  border-radius:8px;
-  box-shadow:0 2px 4px rgba(0,0,0,.1);
-}
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.05em;font-size:22px;white-space:nowrap}
+.logo i{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal}
+.search{flex:1;position:relative;min-width:0}
+.search input{width:100%;height:54px;border:0;border-radius:99px;padding:0 20px 0 52px;background:#fff;color:var(--ink);outline:0}
+.search svg{position:absolute;left:18px;top:15px;width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.hbtn{height:54px;padding:0 22px;border-radius:99px;border:2px solid #ffffff88;background:transparent;color:#fff;font-weight:700;display:none;align-items:center;gap:8px;white-space:nowrap}
+.hbtn.on{display:inline-flex}
+.hbtn:active{background:#ffffff22}
 
-/* 🔹 Grid de categorias */
-.grid-categorias {
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap:20px;
-  margin:30px 0;
-}
+main{max-width:1200px;margin:0 auto;padding:26px 24px}
+.hello h1{font-size:30px;line-height:1.15}
+.hello p{color:var(--muted);margin:6px 0 22px}
 
-/* 🔹 Cards */
-.categoria-card {
-  border:2px solid #ddd;
-  border-radius:12px;
-  padding:20px;
-  text-align:center;
-  cursor:pointer;
-  transition:.3s;
-  background:#fff;
-}
+/* Categorias */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:26px 16px 22px;text-align:center;box-shadow:var(--sh);transition:transform .12s,border-color .12s}
+.cat:active{transform:scale(.97);border-color:var(--brand)}
+.tile{width:92px;height:92px;margin:0 auto 14px;border-radius:26px;background:var(--brand);display:grid;place-items:center;box-shadow:0 6px 14px rgba(179,32,31,.28)}
+.tile svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cat b{display:block;font-size:19px;letter-spacing:.02em}
+.cat small{color:var(--muted);font-size:15px}
 
-.categoria-card:hover {
-  border-color:#4f63e6;
-  box-shadow:0 4px 12px rgba(79,99,230,.2);
-  transform:translateY(-5px);
-}
+/* Lista */
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.bar h2{font-size:26px;flex:1}
+.bar .tile{width:52px;height:52px;margin:0;border-radius:15px;box-shadow:none}
+.bar .tile svg{width:30px;height:30px}
+.back{height:52px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.back:active{border-color:var(--brand)}
+.items{display:grid;gap:12px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--sh)}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-size:19px}
+.item .nm small{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.price{font-size:24px;font-weight:800;white-space:nowrap}
+.price.q{font-size:17px;color:var(--muted);font-weight:700}
+.add{height:54px;min-width:140px;border-radius:99px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:17px;padding:0 22px}
+.add:active{background:var(--brand-dk)}
+.add:disabled{background:var(--line);color:var(--muted)}
+.step{display:flex;align-items:center;gap:6px;background:var(--brand-soft);border-radius:99px;padding:4px}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:26px;font-weight:700;line-height:1}
+.step button:active{background:var(--brand-dk)}
+.step span{min-width:36px;text-align:center;font-weight:800;font-size:20px}
+.msg{text-align:center;color:var(--muted);padding:50px 10px}
+.msg button{margin-top:14px}
 
-.categoria-icon {
-  font-size:48px;
-  margin:10px 0;
-}
-@media (max-width:768px){.categoria-card{transform:scale(.9)}}
-.categoria-card h3 {
-  margin:10px 0 0;
-  font-size:16px;
-  color:#333;
-}
+/* Barra do orçamento */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:14px 24px;display:none;align-items:center;gap:18px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+.cartbar.on{display:flex}
+.cartbar .t{flex:1}
+.cartbar small{opacity:.7;display:block;font-size:14px}
+.cartbar b{font-size:26px}
+.cartbar .add{min-width:210px}
 
-/* 🔹 Detalhes */
-.categoria-details {
-  margin-top:30px;
-  padding:20px;
-  background:#f9f9f9;
-  border-radius:8px;
-  border-left:4px solid #4f63e6;
-}
-
-.fechar-details {
-  float:right;
-  cursor:pointer;
-  font-size:20px;
-  color:#666;
-}
-
-/* 🔹 Tabela */
-.categoria-details table {
-  width:100%;
-  border-collapse:collapse;
-  margin-top:15px;
-}
-
-.categoria-details th,
-.categoria-details td {
-  border:1px solid #eee;
-  padding:8px;
-  text-align:center;
-}
-
-.categoria-details th {
-  background:#4f63e6;
-  color:#fff;
-}
-
-@media (max-width:768px) {
-  .grid-categorias {
-    grid-template-columns:repeat(2,1fr);
-  }
-}
+/* Modal */
+.modal{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:24px;width:min(640px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet h2{padding:22px 24px 8px;font-size:26px}
+.sheet p{padding:0 24px 12px;color:var(--muted);font-size:16px}
+.lines{overflow-y:auto;padding:0 24px}
+.ln{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln span:last-child{font-weight:800;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:800;padding:16px 24px}
+.acts{display:flex;gap:10px;padding:0 24px 22px;flex-wrap:wrap}
+.acts button{flex:1;min-width:130px;height:54px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.acts .pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;z-index:90}
+@media(max-width:700px){header{flex-wrap:wrap;padding:12px 14px}.logo{font-size:18px}.search{order:3;flex-basis:100%}main{padding:18px 14px}.cats{grid-template-columns:repeat(2,1fr);gap:12px}.item{flex-wrap:wrap}.cartbar{padding:12px 14px}.cartbar .add{min-width:0;flex:1}}
 </style>
 </head>
-
 <body>
-<div class="container">
 
-<a href="../index.html">
-  <img src="../img/HEAD.png" style="display:block;margin:0 auto;max-width:100%;">
-</a>
+<header>
+    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Buscar produto ou serviço…" autocomplete="off">
+  </label>
+  <button class="hbtn" id="home">⌂ Início</button>
+</header>
 
-<h2 style="text-align:center;">Tabela de Valores</h2>
+<main id="app"></main>
 
-<div id="tabelasCategorias" class="grid-categorias"></div>
-<div id="detalhesCategoria"></div>
+<div class="cartbar" id="cartbar">
+  <div class="t"><small id="cn">0 itens</small><b id="ct">R$ 0,00</b></div>
+  <button class="add" id="ver">Ver meu orçamento</button>
+</div>
 
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h2>Meu orçamento</h2>
+    <p>Mostre esta lista ao atendente para confirmar o seu pedido.</p>
+    <div class="lines" id="lines"></div>
+    <div class="tot"><span>Total</span><span id="tt">R$ 0,00</span></div>
+    <div class="acts">
+      <button id="limpar">Limpar</button>
+      <button id="copiar">Copiar lista</button>
+      <button class="pri" id="fechar">Continuar vendo</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-const icones = {
-  "BOBINAS":"🧻",
-  "PAPELARIA":"📃",
-  "PLACAS":"🏆",
-  "SERRALHERIA":"🧑‍🏭",
-  "SERVICOS":"👷",
+/* ===== ÍCONES SVG (linha, branco) ===== */
+const P = {
+  todas: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+  bobinas: '<circle cx="10" cy="12" r="7"/><circle cx="10" cy="12" r="2.4"/><path d="M16.6 14.6l4.4.9v3.5H10"/>',
+  GRÁFICA: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  placas: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/>',
+  serralheria: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  servicos: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  padrao: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'
+};
+const icone = c => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[norm(c)] || P.padrao}</svg>`;
+
+/* ===== DADOS ===== */
+function pega(o, ...ks) { const m = {}; Object.keys(o).forEach(k => m[norm(k)] = o[k]); for (const k of ks) if (m[k] !== undefined && m[k] !== "") return m[k]; return ""; }
+function num(v) {
+  if (typeof v === "number") return v;
+  let s = String(v ?? "").replace(/[^\d,.-]/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  const n = parseFloat(s); return isNaN(n) ? 0 : n;
+}
+// Cliente só vê o valor final. O valor terceiro nunca é exibido aqui.
+const paraItem = o => ({
+  cat: String(pega(o, "categoria", "aba", "grupo") || "OUTROS"),
+  nome: String(pega(o, "nome", "descritivo", "descricao", "material", "produto")),
+  final: num(pega(o, "valorfinal", "final", "precofinal", "valor"))
+});
+
+let itens = [], cat = "", busca = "", cart = new Map();
+const chave = i => i.cat + "|" + i.nome;
+
+async function carregar() {
+  $("app").innerHTML = `<div class="msg">Carregando valores…</div>`;
+  try {
+    const texto = await (await fetch(API + "?action=getTodosMateriais")).text();
+    let j; try { j = JSON.parse(texto); } catch (e) { throw new Error("resposta inválida"); }
+    if (j.success === false) throw new Error(j.message || "erro");
+    const bruto = Array.isArray(j) ? j : (j.materiais || j.data || []);
+    itens = bruto.map(paraItem).filter(i => i.nome);
+    if (!itens.length) throw new Error("sem itens");
+    render();
+  } catch (e) {
+    $("app").innerHTML = `<div class="msg">Não foi possível carregar os valores agora.<br><button class="add" id="tent">Tentar novamente</button></div>`;
+    $("tent").onclick = carregar;
+  }
+}
+
+/* ===== TELAS ===== */
+function render() {
+  const emInicio = !cat && !busca;
+  $("home").classList.toggle("on", !emInicio);
+  if (emInicio) return telaInicial();
+  telaLista();
+  atualizaCarrinho();
+}
+
+function telaInicial() {
+  const cont = {}; itens.forEach(i => cont[i.cat] = (cont[i.cat] || 0) + 1);
+  $("app").innerHTML = `<div class="hello"><h1>Olá! O que você procura?</h1><p>Toque em uma categoria para ver os valores.</p></div>
+    <div class="cats">` + Object.keys(cont).sort().map(c =>
+      `<button class="cat" data-c="${esc(c)}"><div class="tile">${icone(c)}</div><b>${esc(c)}</b><small>${cont[c]} ${cont[c] === 1 ? "item" : "itens"}</small></button>`).join("") + `</div>`;
+  $("app").querySelectorAll(".cat").forEach(b => b.onclick = () => { cat = b.dataset.c; scrollTo(0, 0); render(); });
+  atualizaCarrinho();
+}
+
+function telaLista() {
+  const q = norm(busca);
+  const lista = itens.filter(i => (!cat || i.cat === cat) && (!q || norm(i.nome + i.cat).includes(q)))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  const titulo = busca ? `Resultados para “${esc(busca)}”` : esc(cat);
+  $("app").innerHTML = `<div class="bar">
+      ${busca ? "" : `<div class="tile">${icone(cat)}</div>`}<h2>${titulo}</h2>
+      <button class="back" id="voltar">← Voltar</button></div>
+    <div class="items">` + (lista.map((i, n) => {
+      const k = chave(i), qtd = cart.get(k)?.qtd || 0;
+      const acao = !i.final ? `<span class="price q">Consulte</span>` :
+        `<span class="price">${brl(i.final)}</span>` + (qtd
+          ? `<div class="step"><button data-m="${n}" aria-label="Diminuir">−</button><span>${qtd}</span><button data-p="${n}" aria-label="Aumentar">+</button></div>`
+          : `<button class="add" data-p="${n}">＋ Adicionar</button>`);
+      return `<div class="item"><div class="nm"><b>${esc(i.nome)}</b>${busca ? `<small>${esc(i.cat)}</small>` : ""}</div>${acao}</div>`;
+    }).join("") || `<div class="msg">Nada encontrado. Tente outra palavra.</div>`) + `</div>`;
+  $("voltar").onclick = () => { cat = ""; busca = ""; $("q").value = ""; scrollTo(0, 0); render(); };
+  $("app").querySelectorAll("[data-p]").forEach(b => b.onclick = () => mudar(lista[b.dataset.p], 1));
+  $("app").querySelectorAll("[data-m]").forEach(b => b.onclick = () => mudar(lista[b.dataset.m], -1));
+}
+
+function mudar(i, d) {
+  const k = chave(i), atual = cart.get(k)?.qtd || 0, novo = Math.max(0, Math.min(99, atual + d));
+  novo ? cart.set(k, { ...i, qtd: novo }) : cart.delete(k);
+  telaLista(); atualizaCarrinho();
+}
+
+/* ===== ORÇAMENTO ===== */
+const total = () => [...cart.values()].reduce((s, i) => s + i.final * i.qtd, 0);
+const qtdTotal = () => [...cart.values()].reduce((s, i) => s + i.qtd, 0);
+function atualizaCarrinho() {
+  $("cartbar").classList.toggle("on", cart.size > 0);
+  const n = qtdTotal();
+  $("cn").textContent = n + (n === 1 ? " item" : " itens");
+  $("ct").textContent = brl(total());
+}
+function abrirModal() {
+  $("lines").innerHTML = [...cart.values()].map(i =>
+    `<div class="ln"><span>${i.qtd}× ${esc(i.nome)}</span><span>${brl(i.final * i.qtd)}</span></div>`).join("");
+  $("tt").textContent = brl(total());
+  $("modal").classList.add("on");
+}
+function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2500); }
+
+$("ver").onclick = abrirModal;
+$("fechar").onclick = () => $("modal").classList.remove("on");
+$("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("on"); };
+$("limpar").onclick = () => { cart.clear(); $("modal").classList.remove("on"); render(); };
+$("copiar").onclick = () => {
+  const txt = [...cart.values()].map(i => `${i.qtd}x ${i.nome} - ${brl(i.final * i.qtd)}`).join("\n") + `\nTotal: ${brl(total())}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Lista copiada")).catch(() => toast("Não foi possível copiar"));
 };
 
-async function carregarTabelaValores() {
-  const res = await fetch(API_URL + "?action=getTodosMateriais");
-  const data = await res.json();
+/* ===== NAVEGAÇÃO / BUSCA ===== */
+$("home").onclick = () => { cat = ""; busca = ""; $("q").value = ""; scrollTo(0, 0); render(); };
+$("q").oninput = e => { busca = e.target.value.trim(); if (busca) cat = ""; render(); };
 
-  if (!data.success) {
-    alert("Erro ao carregar valores");
-    return;
-  }
-
-  const categorias = {};
-  data.materiais.forEach(m => {
-    if (!categorias[m.categoria]) categorias[m.categoria] = [];
-    categorias[m.categoria].push(m);
-  });
-
-  const container = document.getElementById("tabelasCategorias");
-  container.innerHTML = "";
-
-  Object.keys(categorias).forEach(cat => {
-    const card = document.createElement("div");
-    card.className = "categoria-card";
-    card.innerHTML = `
-      <div class="categoria-icon">${icones[cat] || "📦"}</div>
-      <h3>${cat}</h3>
-    `;
-    card.onclick = () => mostrarDetalhes(cat, categorias[cat]);
-    container.appendChild(card);
-  });
+/* ===== INATIVIDADE: volta ao início e limpa o orçamento ===== */
+const OCIOSO = 120000; let timer;
+function zera() {
+  clearTimeout(timer);
+  timer = setTimeout(() => { cat = ""; busca = ""; $("q").value = ""; cart.clear(); $("modal").classList.remove("on"); scrollTo(0, 0); render(); }, OCIOSO);
 }
+["pointerdown", "keydown", "scroll", "input"].forEach(ev => addEventListener(ev, zera, { passive: true }));
+zera();
 
-function mostrarDetalhes(categoria, materiais) {
-  const container = document.getElementById("detalhesCategoria");
-  container.innerHTML = `
-    <div class="categoria-details">
-      <span class="fechar-details" onclick="fecharDetalhes()">✕</span>
-      <h3>${categoria}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>DESCRITIVO</th>
-            <th>Valor Final</th>
-            <th>Valor Terceiro</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${materiais.map(m => `
-            <tr>
-              <td>${m.nome}</td>
-              <td>R$ ${Number(m.valorFinal).toFixed(2)}</td>
-              <td>R$ ${Number(m.valorTerceiro).toFixed(2)}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-}
-
-function fecharDetalhes() {
-  document.getElementById("detalhesCategoria").innerHTML = "";
-}
-
-carregarTabelaValores();
+carregar();
+setInterval(() => { if (!cat && !busca && !cart.size) carregar(); }, 10 * 60 * 1000); // atualiza preços sozinho
 </script>
 </body>
 </html>

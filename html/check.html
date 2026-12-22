@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-impressão | Alpha</title>
+
+<style>
+:root{
+  --brand:#b3201f;
+  --brand-soft:#fbeaea;
+  --ink:#202127;
+  --muted:#777b84;
+  --line:#e8e9ed;
+  --bg:#f5f6f8;
+  --white:#fff;
+  --green:#168653;
+  --red:#c53535;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+  font-size:13px;
+}
+
+button,input,textarea{font:inherit}
+
+.page{
+  max-width:1050px;
+  margin:auto;
+  padding:25px;
+}
+
+/* CABEÇALHO */
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+  gap:15px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-mark{
+  width:42px;
+  height:42px;
+  background:var(--brand);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  font-weight:900;
+  border-radius:4px;
+}
+
+.brand h1{
+  font-size:18px;
+  margin:0;
+  letter-spacing:-.5px;
+}
+
+.brand p{
+  color:var(--muted);
+  margin:4px 0 0;
+  font-size:11px;
+}
+
+.tag{
+  padding:9px 12px;
+  background:var(--brand-soft);
+  color:var(--brand);
+  font-weight:bold;
+  font-size:10px;
+  letter-spacing:.8px;
+  border-radius:3px;
+}
+
+/* INTRODUÇÃO */
+
+.intro{
+  background:white;
+  border:1px solid var(--line);
+  padding:19px;
+  margin-bottom:13px;
+}
+
+.intro h2{
+  font-size:17px;
+  margin:0 0 6px;
+}
+
+.intro p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0;
+}
+
+/* IDENTIFICAÇÃO */
+
+.job-info{
+  background:white;
+  border:1px solid var(--line);
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:13px;
+}
+
+.field label{
+  display:block;
+  font-size:10px;
+  font-weight:bold;
+  color:var(--muted);
+  margin-bottom:6px;
+  text-transform:uppercase;
+}
+
+.field input{
+  width:100%;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  outline:none;
+}
+
+.field input:focus,
+textarea:focus{
+  border-color:var(--brand);
+}
+
+/* PROGRESSO */
+
+.progress-box{
+  background:white;
+  border:1px solid var(--line);
+  padding:15px;
+  margin-bottom:13px;
+}
+
+.progress-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  font-weight:bold;
+}
+
+.progress-track{
+  height:7px;
+  background:#eceef1;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--green);
+  transition:width .25s;
+}
+
+.progress-info{
+  margin-top:8px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* CHECKLIST */
+
+.checklist{
+  background:white;
+  border:1px solid var(--line);
+}
+
+.check-header{
+  padding:14px 17px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.check-header strong{
+  font-size:12px;
+}
+
+.check-header span{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.check-item{
+  display:grid;
+  grid-template-columns:35px 1fr 28px;
+  gap:12px;
+  align-items:center;
+  padding:15px 17px;
+  border-bottom:1px solid #f0f0f2;
+  transition:background .15s;
+}
+
+.check-item:last-child{border-bottom:0}
+
+.check-item:hover{background:#fafafa}
+
+.number{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  background:#f1f2f4;
+  color:#666;
+  border-radius:4px;
+  font-weight:bold;
+  font-size:11px;
+}
+
+.item-content strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.item-content p{
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.check-item input{
+  width:19px;
+  height:19px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+
+.check-item.done{
+  background:#f5fbf7;
+}
+
+.check-item.done .number{
+  background:#e1f3e8;
+  color:var(--green);
+}
+
+.check-item.done .item-content strong{
+  color:var(--green);
+}
+
+/* OBSERVAÇÕES */
+
+.observations{
+  margin-top:13px;
+  background:white;
+  border:1px solid var(--line);
+  padding:16px;
+}
+
+.observations strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+.observations textarea{
+  width:100%;
+  min-height:75px;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  resize:vertical;
+  outline:none;
+}
+
+/* RODAPÉ */
+
+.footer{
+  margin-top:13px;
+  background:white;
+  border:1px solid var(--line);
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.status strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.status span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:0;
+  padding:11px 15px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-secondary{
+  background:#eff0f2;
+  color:#333;
+}
+
+.btn-primary{
+  background:var(--brand);
+  color:white;
+}
+
+.btn-primary:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.btn-success{
+  background:var(--green);
+  color:white;
+}
+
+.approval{
+  display:none;
+  margin-top:13px;
+  padding:17px;
+  background:#effaf3;
+  border:1px solid #b8dfca;
+  color:#176c42;
+}
+
+.approval h3{
+  font-size:14px;
+  margin:0 0 7px;
+}
+
+.approval p{
+  font-size:11px;
+  line-height:1.6;
+  margin:0;
+}
+
+.footer-note{
+  text-align:center;
+  padding:20px;
+  font-size:10px;
+  color:#999;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+  .page{padding:12px}
+
+  .job-info{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .check-item{
+    grid-template-columns:30px 1fr 25px;
+    gap:8px;
+    padding:13px 10px;
+  }
+
+  .footer{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .actions{width:100%}
+  .actions button{flex:1}
+
+  .tag{font-size:8px}
+}
+
+@media print{
+  body{background:white}
+  .page{padding:0;max-width:none}
+  .no-print{display:none!important}
+  .approval{display:block!important}
+  .check-item{break-inside:avoid}
+  .intro,.job-info,.progress-box,.checklist,
+  .observations,.footer{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div>
+      <h1>ALPHA / PRÉ-IMPRESSÃO</h1>
+      <p>Controle de qualidade e liberação de arquivos</p>
+    </div>
+  </div>
+  <div class="tag">CONTROLE DE PRODUÇÃO</div>
+</header>
+
+<section class="intro">
+  <h2>Checklist de fechamento de arquivo</h2>
+  <p>
+    Confira os 10 requisitos técnicos antes de liberar qualquer
+    material para impressão. Todos os itens devem ser verificados
+    para garantir qualidade e evitar retrabalho.
+  </p>
+</section>
+
+<section class="job-info">
+  <div class="field">
+    <label>Cliente</label>
+    <input id="cliente" placeholder="Nome do cliente">
+  </div>
+
+  <div class="field">
+    <label>Número da O.S.</label>
+    <input id="os" placeholder="Número da O.S.">
+  </div>
+
+  <div class="field">
+    <label>Responsável</label>
+    <input id="responsavel" placeholder="Nome do operador">
+  </div>
+
+  <div class="field">
+    <label>Material</label>
+    <input id="material" placeholder="Ex.: Banner, adesivo...">
+  </div>
+</section>
+
+<section class="progress-box">
+  <div class="progress-top">
+    <span>CONFERÊNCIA TÉCNICA</span>
+    <span id="percentual">0%</span>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="barra"></div>
+  </div>
+
+  <div class="progress-info" id="progresso">
+    0 de 10 requisitos conferidos
+  </div>
+</section>
+
+<section class="checklist">
+
+  <div class="check-header">
+    <strong>REQUISITOS OBRIGATÓRIOS</strong>
+    <span>10 ITENS</span>
+  </div>
+
+  <div class="check-item">
+    <div class="number">01</div>
+    <div class="item-content">
+      <strong>TAMANHO E FORMATO</strong>
+      <p>Dimensões finais, orientação, escala, proporção e quantidade de páginas conforme a solicitação.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir tamanho e formato">
+  </div>
+
+  <div class="check-item">
+    <div class="number">02</div>
+    <div class="item-content">
+      <strong>SANGRIA E MARGENS</strong>
+      <p>Sangria adequada ao material, fundos estendidos, margem de segurança e marcas de corte quando necessárias.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir sangria e margens">
+  </div>
+
+  <div class="check-item">
+    <div class="number">03</div>
+    <div class="item-content">
+      <strong>CORES E PERFIL DE IMPRESSÃO</strong>
+      <p>Modo CMYK quando aplicável, perfil ICC correto, preto adequado e identificação de cores especiais.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir cores">
+  </div>
+
+  <div class="check-item">
+    <div class="number">04</div>
+    <div class="item-content">
+      <strong>IMAGENS E RESOLUÇÃO</strong>
+      <p>Imagens com qualidade adequada à aplicação, sem pixelização, desfoque ou vínculos ausentes.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir imagens">
+  </div>
+
+  <div class="check-item">
+    <div class="number">05</div>
+    <div class="item-content">
+      <strong>TEXTOS E FONTES</strong>
+      <p>Ortografia, telefones, informações, legibilidade e fontes convertidas em curvas ou incorporadas.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir textos e fontes">
+  </div>
+
+  <div class="check-item">
+    <div class="number">06</div>
+    <div class="item-content">
+      <strong>ELEMENTOS GRÁFICOS</strong>
+      <p>Logotipos, vetores, transparências, sombras, efeitos e elementos posicionados corretamente.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir elementos gráficos">
+  </div>
+
+  <div class="check-item">
+    <div class="number">07</div>
+    <div class="item-content">
+      <strong>CORTE E ACABAMENTO</strong>
+      <p>Linhas de faca, contornos de recorte, furos, ilhós, dobras, soldas, bainhas e áreas de acabamento.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir corte e acabamento">
+  </div>
+
+  <div class="check-item">
+    <div class="number">08</div>
+    <div class="item-content">
+      <strong>EXPORTAÇÃO DO PDF</strong>
+      <p>Formato PDF adequado ao equipamento, páginas corretas, transparências e sobreimpressão conferidas.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir exportação">
+  </div>
+
+  <div class="check-item">
+    <div class="number">09</div>
+    <div class="item-content">
+      <strong>CONFERÊNCIA VISUAL FINAL</strong>
+      <p>PDF aberto e inspecionado, comparado com a arte aprovada, sem erros de exportação ou elementos faltando.</p>
+    </div>
+    <input type="checkbox" aria-label="Conferir visualmente">
+  </div>
+
+  <div class="check-item">
+    <div class="number">10</div>
+    <div class="item-content">
+      <strong>LIBERAÇÃO PARA PRODUÇÃO</strong>
+      <p>Material e equipamento definidos, arte aprovada, arquivo salvo na O.S. e responsável identificado.</p>
+    </div>
+    <input type="checkbox" aria-label="Liberar para produção">
+  </div>
+
+</section>
+
+<div class="observations">
+  <strong>OBSERVAÇÕES / CORREÇÕES</strong>
+  <textarea id="observacoes"
+    placeholder="Descreva problemas encontrados, ajustes realizados ou orientações para produção..."></textarea>
+</div>
+
+<div class="footer">
+  <div class="status">
+    <strong id="statusFinal">AGUARDANDO CONFERÊNCIA</strong>
+    <span id="statusDescricao">Existem requisitos pendentes.</span>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn btn-secondary" onclick="limpar()">
+      LIMPAR
+    </button>
+
+    <button class="btn btn-secondary" onclick="window.print()">
+      IMPRIMIR
+    </button>
+
+    <button class="btn btn-primary" id="aprovar"
+      disabled onclick="aprovarArquivo()">
+      APROVAR ARQUIVO
+    </button>
+  </div>
+</div>
+
+<div class="approval" id="aprovacao">
+  <h3>✓ APROVADO PARA PRODUÇÃO</h3>
+  <p id="dadosAprovacao"></p>
+</div>
+
+<div class="footer-note">
+  ALPHA · SISTEMA DE CONTROLE DE QUALIDADE · PRÉ-IMPRESSÃO
+</div>
+
+</main>
+
+<script>
+const checks = [...document.querySelectorAll('.check-item input')];
+
+function atualizar(){
+
+  const total = checks.length;
+  const feitos = checks.filter(c=>c.checked).length;
+  const percentual = Math.round(feitos/total*100);
+  const completo = feitos===total;
+
+  document.getElementById('percentual').textContent =
+    percentual+'%';
+
+  document.getElementById('barra').style.width =
+    percentual+'%';
+
+  document.getElementById('progresso').textContent =
+    `${feitos} de ${total} requisitos conferidos`;
+
+  checks.forEach(c=>{
+    c.closest('.check-item').classList.toggle('done',c.checked);
+  });
+
+  document.getElementById('aprovar').disabled=!completo;
+
+  document.getElementById('statusFinal').textContent =
+    completo ? 'CHECKLIST COMPLETO' : 'AGUARDANDO CONFERÊNCIA';
+
+  document.getElementById('statusDescricao').textContent =
+    completo
+      ? 'Todos os requisitos foram conferidos.'
+      : `${total-feitos} requisito(s) pendente(s).`;
+
+  if(!completo){
+    document.getElementById('aprovacao').style.display='none';
+  }
+}
+
+checks.forEach(c=>c.addEventListener('change',atualizar));
+
+function aprovarArquivo(){
+
+  if(checks.some(c=>!c.checked)){
+    alert('Existem requisitos pendentes.');
+    return;
+  }
+
+  const responsavel =
+    document.getElementById('responsavel').value.trim();
+
+  if(!responsavel){
+    alert('Informe o responsável pela conferência.');
+    document.getElementById('responsavel').focus();
+    return;
+  }
+
+  const cliente =
+    document.getElementById('cliente').value.trim() || 'Não informado';
+
+  const os =
+    document.getElementById('os').value.trim() || 'Não informada';
+
+  const material =
+    document.getElementById('material').value.trim() || 'Não informado';
+
+  const observacoes =
+    document.getElementById('observacoes').value.trim();
+
+  const data = new Date().toLocaleString('pt-BR');
+
+  document.getElementById('dadosAprovacao').textContent =
+    `Cliente: ${cliente} | O.S.: ${os} | Material: ${material} | Responsável: ${responsavel} | Data: ${data}` +
+    (observacoes ? ` | Observações: ${observacoes}` : '');
+
+  document.getElementById('aprovacao').style.display='block';
+
+  document.getElementById('statusFinal').textContent =
+    'APROVADO PARA PRODUÇÃO';
+
+  document.getElementById('statusDescricao').textContent =
+    `Conferido por ${responsavel} em ${data}.`;
+
+  document.getElementById('aprovacao').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+function limpar(){
+
+  if(!confirm('Deseja limpar toda a conferência?'))return;
+
+  checks.forEach(c=>c.checked=false);
+
+  ['cliente','os','responsavel','material','observacoes']
+    .forEach(id=>document.getElementById(id).value='');
+
+  document.getElementById('aprovacao').style.display='none';
+
+  atualizar();
+}
+
+atualizar();
+</script>
+
+</body>
+</html>

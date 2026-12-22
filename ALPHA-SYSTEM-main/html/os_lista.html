@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Ordens de Serviço</title>
+
+  <style>
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+      /* força scroll no celular */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #2c3e50;
+      color: #fff;
+      padding: 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+
+    .status {
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #fff;
+      text-align: center;
+    }
+
+    .status.CONCLUIDO {
+      background: #009c41;
+    }
+
+    .status.EMPROGRESSO {
+      background: #3847eb;
+      color: #fff;
+    }
+
+    .status.PENDENTE {
+      background: #fff700;
+      color: #000;
+    }
+
+    .status.CANCELADO {
+      background: #ff0000;
+      color: #000;
+    }
+
+    .status.ENTREGUE {
+      background: #47dc85;
+      color: #000;
+    }
+
+    .button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+    }
+
+    .os-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .os-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .os-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .os-body {
+      padding: 15px;
+    }
+
+    .os-body h3 {
+      margin-bottom: 10px;
+    }
+
+    .os-body p {
+      margin: 5px 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card-value {
+      font-size: 16px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    th {
+      cursor: pointer;
+    }
+
+    th:hover {
+      background: #1f2d3d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="../index.html">
+      <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+    <!-- 🔹 Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Concluído</h3>
+        <p class="card-value" id="totalConcluido"></p>
+      </div>
+      <div class="card">
+        <h3>Em Progresso</h3>
+        <p class="card-value" id="totalEmProgresso"></p>
+      </div>
+      <div class="card">
+        <h3>Pendente</h3>
+        <p class="card-value" id="totalPendente"></p>
+      </div>
+      <div class="card">
+        <h3>OS na Semana</h3>
+        <p class="card-value" id="totalSemana"></p>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <button class="button" onclick="window.location.href='os_nova.html'">➕ Nova OS</button>
+      <div class="search" style="text-align:center; margin-bottom:20px;">
+        <input type="text" id="searchInput" placeholder="🔍 Pesquisar..." onkeyup="filtrarTabela()"
+          style="padding:10px; width:80%; max-width:400px; border-radius:5px; border:1px solid #ccc;">
+      </div>
+
+      <div style="text-align:center; margin-bottom:20px; left: 20px;">
+        <button class="button" onclick="mostrarTabela()">📋 Tabela</button>
+        <button class="button" onclick="mostrarCards()">🗂️ Quadros</button>
+      </div>
+    </div>
+
+    <!-- 🔹 Tabela -->
+    <div id="viewTabela">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="ordenar('Date')">Data</th>
+              <th onclick="ordenar('OS')">OS</th>
+              <th onclick="ordenar('Name')">Responsável</th>
+              <th onclick="ordenar('Cliente')">Cliente</th>
+              <th onclick="ordenar('Material')">Material</th>
+              <th>Imagem</th>
+              <th onclick="ordenar('status')">Status</th>
+            </tr>
+          </thead>
+          <tbody id="osTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+    <div id="viewCards" style="display:none;">
+      <div id="cardsContainer" class="cards-grid"></div>
+    </div>
+
+    <div id="modalImg" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+  ">
+      <img id="imgPreview" style="max-width:90%; max-height:90%; border-radius:10px;">
+    </div>
+    <script>
+      function filtrarTabela() {
+        const input = document.getElementById("searchInput");
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById("osTable");
+        const tr = table.getElementsByTagName("tr");
+        const cards = document.querySelectorAll("#cardsContainer .os-card");
+
+        for (let i = 0; i < tr.length; i++) {
+          const tdArray = tr[i].getElementsByTagName("td");
+          let found = false;
+
+          for (let j = 0; j < tdArray.length; j++) {
+            const td = tdArray[j];
+            if (td) {
+              if (td.textContent.toLowerCase().indexOf(filter) > -1) {
+                found = true;
+                break;
+              }
+            }
+          }
+
+          tr[i].style.display = found ? "" : "none";
+        }
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = text.indexOf(filter) > -1 ? "" : "none";
+        });
+      }
+
+      function verImagem(url) {
+        const modal = document.getElementById("modalImg");
+        const img = document.getElementById("imgPreview");
+
+        img.src = url;
+        modal.style.display = "flex";
+      }
+
+      document.getElementById("modalImg").addEventListener("click", () => {
+        document.getElementById("modalImg").style.display = "none";
+      });
+
+      function converterLinkDrive(url) {
+        const match = url.match(/\/d\/(.*?)\//);
+        if (!match) return url;
+
+        const id = match[1];
+
+        // 🔥 use esse formato (mais confiável)
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+      }
+
+      function renderTabela(lista) {
+        const tbody = document.getElementById("osTable");
+        tbody.innerHTML = "";
+
+        lista.forEach(item => {
+
+          if (!item.Date) return;
+
+          const dataOS = item.Date ? new Date(item.Date) : null;
+          const statusClass = (item.status || "Pendente").replace(/\s/g, "");
+
+          let previewImagem = "-";
+
+          if (item["Imagem/Arquivo"]) {
+            const url = converterLinkDrive(item["Imagem/Arquivo"]);
+
+            previewImagem = `
+      <img src="${url}" 
+        onclick="verImagem('${url}')"
+        style="
+          width:50px;
+          height:80px;
+          object-fit:cover;
+          border-radius:6px;
+          cursor:pointer;
+          transition:0.2s;
+        "
+        onerror="this.style.display='none'"
+      >
+    `;
+          }
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+        <td>${dataOS ? dataOS.toLocaleDateString("pt-BR") : "-"}</td>
+        <td>${item.OS || "-"}</td>
+        <td>${item.Name || "-"}</td>
+        <td>${item.Cliente || "-"}</td>
+        <td>${item.Material || "-"}</td>
+        <td style="text-align:center;">${previewImagem}</td>
+        <td>
+          <select onchange="mudarStatus(${item.OS}, this.value); atualizarCorSelect(this)"
+          class="status ${statusClass}"
+    style="padding:5px;border-radius:5px;">
+
+    <option value="PENDENTE" ${item.status === "PENDENTE" ? "selected" : ""}>
+      PENDENTE
+    </option>
+
+    <option value="EM PROGRESSO" ${item.status === "EM PROGRESSO" ? "selected" : ""}>
+      EM PROGRESSO
+    </option>
+
+    <option value="CONCLUIDO" ${item.status === "CONCLUIDO" ? "selected" : ""}>
+      CONCLUIDO
+    </option>
+
+    <option value="ENTREGUE" ${item.status === "ENTREGUE" ? "selected" : ""}>
+      ENTREGUE
+    </option>
+
+    <option value="CANCELADO" ${item.status === "CANCELADO" ? "selected" : ""}>
+      CANCELADO
+    </option>
+
+  </select>
+</td>
+      `;
+
+          tbody.appendChild(tr);
+        });
+      }
+
+
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getListOS";
+
+
+      function mostrarTabela() {
+        document.getElementById("viewTabela").style.display = "block";
+        document.getElementById("viewCards").style.display = "none";
+      }
+
+      function mostrarCards() {
+        document.getElementById("viewTabela").style.display = "none";
+        document.getElementById("viewCards").style.display = "block";
+      }
+
+      function renderCards(lista) {
+
+        const container = document.getElementById("cardsContainer");
+
+        container.innerHTML = "";
+
+        lista.forEach(item => {
+
+          let img = "";
+
+          if (item["Imagem/Arquivo"]) {
+            img = converterLinkDrive(item["Imagem/Arquivo"]);
+          }
+          const statusClass = (item.status || "PENDENTE").replace(/\s/g, "");
+
+
+          container.innerHTML += `
+
+        <div class="os-card">
+
+            ${img ? `<img src="${img}" onclick="verImagem('${img}')">` : ""}
+
+            <div class="os-body">
+
+                <h3>OS ${item.OS}</h3>
+
+                <p><b>Cliente:</b> ${item.Cliente}</p>
+
+                <p><b>Responsável:</b> ${item.Name}</p>
+
+                <p><b>Material:</b> ${item.Material}</p>
+
+                <p><b>Data:</b> ${new Date(item.Date).toLocaleDateString("pt-BR")}</p>
+
+                <select
+    onchange="mudarStatus(${item.OS}, this.value); atualizarCorSelect(this)"
+    class="status ${statusClass}"
+    style="padding:5px;border-radius:5px;width:100%;">
+
+    <option value="PENDENTE" ${item.status === "PENDENTE" ? "selected" : ""}>
+        PENDENTE
+    </option>
+
+    <option value="EM PROGRESSO" ${item.status === "EM PROGRESSO" ? "selected" : ""}>
+        EM PROGRESSO
+    </option>
+
+    <option value="CONCLUIDO" ${item.status === "CONCLUIDO" ? "selected" : ""}>
+        CONCLUIDO
+    </option>
+
+    <option value="ENTREGUE" ${item.status === "ENTREGUE" ? "selected" : ""}>
+        ENTREGUE
+    </option>
+
+    <option value="CANCELADO" ${item.status === "CANCELADO" ? "selected" : ""}>
+        CANCELADO
+    </option>
+
+</select>
+
+            </div>
+
+        </div>
+
+        `;
+        });
+
+      }
+
+
+      async function carregarOS() {
+        try {
+          const res = await fetch(API_URL);
+          const json = await res.json();
+
+          console.log("JSON recebido:", json);
+
+          // ✅ CONVERSÃO CORRETA
+          const lista = Object.values(json);
+
+          const tbody = document.getElementById("osTable");
+          tbody.innerHTML = "";
+
+          const hoje = new Date();
+          const inicioSemana = new Date(hoje);
+          inicioSemana.setDate(hoje.getDate() - hoje.getDay());
+          inicioSemana.setHours(0, 0, 0, 0);
+
+          const fimSemana = new Date(inicioSemana);
+          fimSemana.setDate(inicioSemana.getDate() + 6);
+          fimSemana.setHours(23, 59, 59, 999);
+
+          const inicioHoje = new Date(hoje);
+          inicioHoje.setHours(0, 0, 0, 0);
+
+          const fimHoje = new Date(hoje);
+          fimHoje.setHours(23, 59, 59, 999);
+
+          let totalConcluido = 0;
+          let totalEmProgresso = 0;
+          let totalPendente = 0;
+          let totalSemana = 0;
+
+          lista.forEach(item => {
+            const dataOS = item.Date ? new Date(item.Date) : null;
+            const status = (item.status || "").toUpperCase();
+
+            if (dataOS >= inicioSemana) {
+              totalSemana += 1;
+            }
+
+            if (status == "CONCLUIDO") {
+              totalConcluido += 1;
+            } else if (status === "EM PROGRESSO") {
+              totalEmProgresso += 1;
+            } else if (status === "PENDENTE") {
+              totalPendente += 1;
+            }
+
+          });
+          document.getElementById("totalConcluido").textContent = totalConcluido;
+          document.getElementById("totalEmProgresso").textContent = totalEmProgresso;
+          document.getElementById("totalPendente").textContent = totalPendente;
+          document.getElementById("totalSemana").textContent = totalSemana;
+
+          listaOrdenavel = [...lista];
+
+          renderTabela(listaOrdenavel);
+          renderCards(listaOrdenavel);
+        } catch (e) {
+          console.error(e);
+          alert("Erro ao carregar OS");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarOS);
+
+      function atualizarCorSelect(select) {
+        select.classList.remove(
+          "PENDENTE",
+          "EMPROGRESSO",
+          "CONCLUIDO",
+          "ENTREGUE",
+          "CANCELADO"
+        );
+
+        select.classList.add(select.value.replace(/\s/g, ""));
+      }
+      async function removerOS(os) {
+        if (!confirm(`Confirma remoção da OS ${os}?`)) return;
+
+        try {
+          const url = `https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=deleteOS&os=${os}`;
+
+          const res = await fetch(url);
+          const json = await res.json();
+
+          if (!json.success) {
+            alert("Erro ao remover");
+            return;
+          }
+
+          alert("OS removida com sucesso");
+          carregarOS(); // recarrega lista
+
+        } catch (e) {
+          console.error(e);
+          alert("Erro na requisição");
+        }
+      }
+
+      async function mudarStatus(os, status) {
+        try {
+          const url = `https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=updateStatus&os=${os}&status=${encodeURIComponent(status)}`;
+
+          const res = await fetch(url);
+          const json = await res.json();
+
+          if (!json.success) {
+            alert("Erro ao atualizar");
+            return;
+          }
+
+          // 🔥 atualização visual sem recarregar
+          console.log(`OS ${os} → ${status}`);
+          carregarOS();
+
+        } catch (e) {
+          console.error(e);
+          alert("Erro na requisição");
+        }
+      }
+
+
+      async function carregarOSPorParametro() {
+        const params = new URLSearchParams(window.location.search);
+        const osNumero = params.get("os");
+        if (!osNumero) return; // não veio parâmetro
+
+        console.log("📌 Carregando OS:", osNumero);
+
+        const res = await fetch(
+          "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getListOS"
+        );
+        const json = await res.json();
+
+        const lista = Object.values(json);
+        const os = lista.find(o => String(o.OS) === String(osNumero));
+
+        if (!os) {
+          alert("OS não encontrada");
+          return;
+        }
+
+        // 🔹 Preenche dados principais
+        document.getElementById("client").value = os.Cliente || "";
+        document.getElementById("contact").value = os.Contato || "";
+        document.getElementById("totalOS").value = os.Total || "0.00";
+        numeroOS = os.OS;
+
+        // 🔹 Limpa itens existentes
+        document.getElementById("itensTable").innerHTML = "";
+
+        // 🔹 Recria itens (1 item simples — pode evoluir depois)
+        addItem();
+        const linha = document.querySelector(".item:last-child");
+
+        linha.querySelector(".material").value = os.Material || "";
+        linha.querySelector(".Quantidade").value = 1;
+        linha.querySelector(".valor").value = os.Total || 0;
+
+        calcular();
+
+        console.log("✅ OS carregada com sucesso");
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarOSPorParametro);
+
+      let ordemAtual = {};
+      let listaOrdenavel = [];
+
+      function ordenar(campo) {
+        if (!listaOrdenavel.length) return;
+
+        ordemAtual[campo] = ordemAtual[campo] === "asc" ? "desc" : "asc";
+        const direcao = ordemAtual[campo];
+
+        listaOrdenavel.sort((a, b) => {
+          let v1 = a[campo] ?? "";
+          let v2 = b[campo] ?? "";
+
+          if (campo === "Date") {
+            return direcao === "asc"
+              ? new Date(v1) - new Date(v2)
+              : new Date(v2) - new Date(v1);
+          }
+
+          if (!isNaN(v1) && !isNaN(v2)) {
+            return direcao === "asc"
+              ? Number(v1) - Number(v2)
+              : Number(v2) - Number(v1);
+          }
+
+          return direcao === "asc"
+            ? String(v1).localeCompare(String(v2), "pt-BR")
+            : String(v2).localeCompare(String(v1), "pt-BR");
+        });
+
+        renderTabela(listaOrdenavel);
+        renderCards(listaOrdenavel);
+      }
+
+      setInterval(carregarOS, 30000);
+
+    </script>
+</body>
+
+</html>

@@ -1,235 +1,337 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Orçamentos</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        th {
-            background-color: #007bff;
-            color: white;
-            padding: 15px;
-            text-align: left;
-            font-weight: bold;
-        }
-        td {
-            padding: 12px 15px;
-            border-bottom: 1px solid #ddd;
-            cursor: pointer;
-        }
-        tr:hover {
-            background-color: #f9f9f9;
-        }
-        .status {
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .status.aprovado {
-            background-color: #28a745;
-            color: white;
-        }
-        .status.pendente {
-            background-color: #ffc107;
-            color: black;
-        }
-        .status.rejeitado {
-            background-color: #dc3545;
-            color: white;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            z-index: 1000;
-        }
-        .modal-content {
-            background-color: white;
-            margin: 5% auto;
-            padding: 20px;
-            width: 90%;
-            max-width: 900px;
-            border-radius: 8px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .close:hover {
-            color: #000;
-        }
-        .materiais-section {
-            margin-top: 20px;
-        }
-        .materiais-section h3 {
-            margin-bottom: 10px;
-            color: #333;
-        }
-        .materiais-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-        }
-        .materiais-table th,
-        .materiais-table td {
-            padding: 10px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
-        .materiais-table th {
-            background-color: #007bff;
-            color: white;
-        }
-        .layout-image {
-            max-width: 100%;
-            border: 1px solid #ddd;
-            margin-top: 20px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamentos · Alpha</title>
+<style>
+/* ===== ALPHA · DESIGN SYSTEM ===== */
+:root{
+  --brand:#b3201f;--brand-ink:#fff;--brand-soft:#fbeaea;
+  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
+  --ok:#1f8a5b;--warn:#b86e00;--bad:#c0262d;
+  --r:12px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05);
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
+:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:50;transition:transform .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;letter-spacing:.04em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-style:normal}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin:16px 10px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--side-ink)}
+.nav a:hover{background:#ffffff12;color:#fff}
+.nav a.on{background:var(--brand);color:#fff}
+.top{position:sticky;top:0;z-index:40;margin-left:240px;display:flex;align-items:center;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;font-weight:700;margin-right:auto}
+.main{margin-left:240px;padding:24px 28px 48px}
+.burger{display:none}
+@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.top,.main{margin-left:0;padding-left:16px;padding-right:16px}.burger{display:inline-flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.inp{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);min-width:0;width:100%}
+.inp:focus,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--line);color:var(--muted);white-space:nowrap}
+.chip.ok{background:#1f8a5b22;color:var(--ok)}.chip.warn{background:#b86e0022;color:var(--warn)}.chip.bad{background:#c0262d22;color:var(--bad)}
+.row{display:flex;align-items:center;gap:10px}
+.muted{color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:95;box-shadow:var(--sh);max-width:92vw;text-align:center}
+
+/* ===== Específico: Orçamentos ===== */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.kpi span{color:var(--muted);font-size:12px}
+.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools .inp{width:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:9px 13px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--brand);color:#fff}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--brand-soft)}
+.num{font-weight:800;color:var(--brand)}
+.empty{text-align:center;padding:40px 12px;color:var(--muted)}
+.guia{background:#b86e0018;border:1px solid #b86e0044;border-radius:var(--r);padding:16px;margin-bottom:16px}
+.guia code{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;white-space:pre-wrap;font-size:12px}
+@media(max-width:700px){.hide-m{display:none}}
+
+/* Detalhe */
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:90;padding:14px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:16px;width:min(680px,100%);max-height:92vh;overflow-y:auto;box-shadow:var(--sh)}
+.sh-h{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.sh-h h2{font-size:18px;margin-right:auto}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.sh-b{padding:18px 20px;display:grid;gap:16px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kv span{font-weight:600;word-break:break-word}
+.mt{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mt table td,.mt table th{padding:9px 12px}
+.mt table tbody tr{cursor:default}
+.mt table tbody tr:hover td{background:none}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800;color:var(--ok)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:130px}
+label.st{display:grid;gap:5px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+label.st select{text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}
+@media(max-width:520px){.kv{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <div class="container">
-    <a href="../index.html">
-        <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
-    </a>
-        <h1 style="text-align: center; margin-top: 20px;">Lista de Orçamentos</h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>Responsável</th>
-                    <th>Cliente</th>
-                    <th>Contato</th>
-                    <th>Valor</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="orcamentosTable">
-            </tbody>
-        </table>
+
+<aside class="side" id="side">
+      <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
+  <nav class="nav">
+    <div class="grp">Visão geral</div>
+    <a href="/index.html"><span>◧</span>Dashboard</a>
+    <div class="grp">Comercial</div>
+    <a href="/html/clientes.html"><span>☺</span>Clientes</a>
+    <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
+    <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
+    <a href="/html/orcamentos_lista.html" class="on"><span>≡</span>Orçamentos</a>
+    <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
+    <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
+    <div class="grp">Design</div>
+    <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
+    <a href="/html/server.html"><span>⎙</span>Impressão</a>
+    <a href="/html/check.html"><span>✔</span>Checagem</a>
+    <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
+    <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
+    <a href="/html/Color.html"><span>◍</span>Cores</a>
+    <div class="grp">Produção</div>
+    <a href="/html/producao.html"><span>▦</span>Painel de produção</a>
+    <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
+    <a href="/html/estoque.html"><span>▣</span>Estoque</a>
+    <div class="grp">Administração</div>
+    <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
+    <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
+    <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
+    <div class="grp">Loja</div>
+    <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
+    <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
+  </nav>
+</aside>
+
+<header class="top">
+  <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
+  <h1>Orçamentos</h1>
+  <a class="btn pri sm" href="/html/orcamento_novo.html">＋ Novo orçamento</a>
+  <button class="btn sm" id="rf">↻</button>
+  <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
+  <span class="muted" id="user"></span>
+  <button class="btn sm" id="lo">Sair</button>
+</header>
+
+<main class="main">
+  <div id="guia"></div>
+
+  <div class="kpis">
+    <div class="card kpi"><b id="kT">0</b><span>Orçamentos</span></div>
+    <div class="card kpi warn"><b id="kP">0</b><span>Pendentes</span></div>
+    <div class="card kpi ok"><b id="kA">0</b><span>Aprovados</span></div>
+    <div class="card kpi"><b id="kV">R$ 0,00</b><span>Valor em aberto (pendentes)</span></div>
+  </div>
+
+  <div class="tools">
+    <input class="inp" id="q" type="search" placeholder="Buscar por nº, cliente, contato, responsável ou material…" style="flex:1;min-width:220px">
+    <div class="seg" id="seg">
+      <button data-s="" class="on">Todos</button>
+      <button data-s="PENDENTE">Pendentes</button>
+      <button data-s="APROVADO">Aprovados</button>
+      <button data-s="RECUSADO">Recusados</button>
+      <button data-s="EXPIRADO">Expirados</button>
     </div>
+    <span class="muted" id="info"></span>
+  </div>
 
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2 id="modalTitle">Detalhes do Orçamento</h2>
-            <div id="modalBody"></div>
-        </div>
-    </div>
+  <div class="card" style="padding:6px 10px;overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>Nº</th><th class="hide-m">Data</th><th>Cliente</th><th class="hide-m">Responsável</th>
+        <th class="n">Valor</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">Nenhum orçamento encontrado</div>
+  </div>
+</main>
 
-    <script>
-      const API_URL = "https://script.google.com/macros/s/SEU_DEPLOY/exec?action=getOrcamentos";
-let dados = [];
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
-async function carregarOrcamentos() {
-  const res = await fetch(API_URL);
-  const json = await res.json();
+<script>
+/* ===== LOGIN / SHELL ===== */
+if (!localStorage.getItem("token")) location.href = "/html/login.html";
+const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 4000); }
 
-  if (!json.success) {
-    alert("Erro ao carregar orçamentos");
-    return;
+const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+$("user").textContent = localStorage.getItem("name") || "Usuário";
+$("bg").onclick = () => $("side").classList.toggle("open");
+$("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+$("th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("alpha_theme", d.dataset.theme); };
+
+/* ===== DADOS ===== */
+const STATUS = ["PENDENTE", "APROVADO", "RECUSADO", "EXPIRADO"];
+const COR = { PENDENTE: "warn", APROVADO: "ok", RECUSADO: "bad", EXPIRADO: "" };
+let lista = [], fStatus = "";
+const up = s => String(s || "").trim().toUpperCase();
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const dt = v => { const d = new Date(v); return isNaN(d) ? null : d; };
+const dataBR = v => { const d = dt(v); return d ? d.toLocaleDateString("pt-BR") : "—"; };
+const vencido = o => { if (up(o.status) !== "PENDENTE" || !o.validade) return false; const v = dt(o.validade + "T23:59:59"); return !!v && v < new Date(); };
+
+async function carregar() {
+  $("tb").innerHTML = `<tr><td colspan="6" class="muted" style="padding:20px">Carregando…</td></tr>`;
+  try {
+    const t = await (await fetch(API + "?action=getOrcamentos")).text();
+    let j; try { j = JSON.parse(t); } catch (e) { throw new Error("resposta inválida"); }
+    if (!j.success) { mostraGuia(j.message); lista = []; return render(); }
+    $("guia").innerHTML = "";
+    lista = (j.orcamentos || []).map(o => ({
+      id: o.id, data: o.data, responsavel: o.responsavel || "", cliente: o.cliente || "",
+      contato: String(o.contato || ""), validade: o.validade || "", materiais: String(o.materiais || ""),
+      valor: Number(o.valor) || 0, status: up(o.status) || "PENDENTE"
+    })).sort((a, b) => Number(b.id) - Number(a.id));
+    render();
+  } catch (e) {
+    console.error(e);
+    $("tb").innerHTML = `<tr><td colspan="6" class="muted" style="padding:20px">Não foi possível carregar os orçamentos. <button class="btn sm" onclick="carregar()">Tentar de novo</button></td></tr>`;
   }
-
-  dados = json.orcamentos;
-  renderOrcamentos();
 }
 
+function mostraGuia(msg) {
+  $("guia").innerHTML = `<div class="guia"><b>O Apps Script ainda não tem a ação "getOrcamentos"</b> (resposta: ${esc(msg || "—")}).<br>
+    Adicione as funções <code>getOrcamentos</code> e <code>atualizarOrcamento</code> no script e publique uma nova versão em
+    <b>Implantar → Gerenciar implantações → Editar → Nova versão</b>.</div>`;
+}
 
-        function renderOrcamentos() {
-            const tbody = document.getElementById("orcamentosTable");
-            tbody.innerHTML = dados.map(orcamento => `
-                <tr onclick="openModal(${orcamento.id})">
-                    <td>${orcamento.responsavel}</td>
-                    <td>${orcamento.cliente}</td>
-                    <td>${orcamento.contato}</td>
-                    <td>${orcamento.valor}</td>
-                    <td><span class="status ${orcamento.status}">${orcamento.status.toUpperCase()}</span></td>
-                </tr>
-            `).join("");
-        }
+/* ===== LISTA ===== */
+function filtrada() {
+  const q = norm($("q").value.trim());
+  return lista.filter(o => (!fStatus || o.status === fStatus) &&
+    (!q || norm([o.id, o.cliente, o.contato, o.responsavel, o.materiais].join(" ")).includes(q)));
+}
 
-        function openModal(id) {
-            const orcamento = dados.find(o => o.id === id);
-            const modalBody = document.getElementById("modalBody");
-            const materiais = orcamento.materiais.map((m, idx) => `
-                <tr>
-                    <td>${m.item}</td>
-                    <td>${m.descricao}</td>
-                    <td>${m.quantidade}</td>
-                    <td>${m.unitario}</td>
-                </tr>
-            `).join("");
+function render() {
+  const pend = lista.filter(o => o.status === "PENDENTE");
+  $("kT").textContent = lista.length;
+  $("kP").textContent = pend.length;
+  $("kA").textContent = lista.filter(o => o.status === "APROVADO").length;
+  $("kV").textContent = brl(pend.reduce((s, o) => s + o.valor, 0));
 
-            modalBody.innerHTML = `
-                <p><strong>Responsável:</strong> ${orcamento.responsavel}</p>
-                <p><strong>Cliente:</strong> ${orcamento.cliente}</p>
-                <p><strong>Contato:</strong> ${orcamento.contato}</p>
-                <p><strong>Valor:</strong> ${orcamento.valor}</p>
-                <div class="materiais-section">
-                    <h3>Materiais</h3>
-                    <table class="materiais-table">
-                        <thead>
-                            <tr>
-                                <th>Item</th>
-                                <th>Descrição</th>
-                                <th>Quantidade</th>
-                                <th>Valor Unitário</th>
-                            </tr>
-                        </thead>
-                        <tbody>${materiais}</tbody>
-                    </table>
-                </div>
-                <h3>Layout de Impressão</h3>
-                <img src="${orcamento.layoutImage}" alt="Layout" class="layout-image">
-            `;
-            document.getElementById("modal").style.display = "block";
-        }
+  const l = filtrada();
+  $("info").textContent = `${l.length} de ${lista.length}`;
+  $("empty").style.display = l.length ? "none" : "block";
+  $("tb").innerHTML = l.map(o => `<tr data-id="${esc(o.id)}">
+    <td class="num">#${esc(o.id)}</td>
+    <td class="hide-m muted">${dataBR(o.data)}</td>
+    <td><b>${esc(o.cliente)}</b><br><small class="muted">${esc(o.contato)}</small></td>
+    <td class="hide-m">${esc(o.responsavel)}</td>
+    <td class="n"><b>${brl(o.valor)}</b></td>
+    <td><span class="chip ${COR[o.status] ?? ""}">${esc(o.status)}</span>${vencido(o) ? ` <span class="chip bad">Vencido</span>` : ""}</td>
+  </tr>`).join("");
+  $("tb").querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = () => abrir(tr.dataset.id));
+}
 
-        document.querySelector(".close").onclick = () => {
-            document.getElementById("modal").style.display = "none";
-        };
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
+  fStatus = b.dataset.s;
+  document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+$("q").oninput = render;
+$("rf").onclick = carregar;
 
-        window.onclick = (event) => {
-            const modal = document.getElementById("modal");
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        };
+/* ===== DETALHE ===== */
+// "1x LONA 100x200" / "• 2x Banner 50x50" -> { q, nome, medida }
+function itens(texto) {
+  return String(texto).split(/\n+/).map(l => l.replace(/^[\s•\-]+/, "").trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(\d+)\s*x\s+(.*?)\s+\(?(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\)?$/i);
+    return m ? { q: m[1], nome: m[2], medida: `${m[3]} × ${m[4]} cm` } : { q: "", nome: l, medida: "" };
+  });
+}
+const achar = id => lista.find(o => String(o.id) === String(id));
 
-        renderOrcamentos();
-    </script>
+function abrir(id) {
+  const o = achar(id); if (!o) return;
+  const it = itens(o.materiais);
+  const fone = o.contato.replace(/\D/g, "");
+  $("sheet").innerHTML = `
+    <div class="sh-h"><h2>Orçamento <span class="num">#${esc(o.id)}</span></h2>
+      <span class="chip ${COR[o.status] ?? ""}">${esc(o.status)}</span>${vencido(o) ? `<span class="chip bad">Vencido</span>` : ""}
+      <button class="x" id="fx" aria-label="Fechar">×</button></div>
+    <div class="sh-b">
+      <div class="kv">
+        <div><small>Cliente</small><span>${esc(o.cliente)}</span></div>
+        <div><small>Contato</small><span>${esc(o.contato || "—")}</span></div>
+        <div><small>Responsável</small><span>${esc(o.responsavel || "—")}</span></div>
+        <div><small>Criado em · Válido até</small><span>${dataBR(o.data)} · ${o.validade ? dataBR(o.validade + "T12:00:00") : "—"}</span></div>
+      </div>
+      <div class="mt"><table>
+        <thead><tr><th>Qtd.</th><th>Produto / serviço</th><th>Medida</th></tr></thead>
+        <tbody>${it.map(i => `<tr><td>${esc(i.q || "—")}</td><td>${esc(i.nome)}</td><td class="muted">${esc(i.medida || "—")}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">Sem itens</td></tr>`}</tbody>
+      </table></div>
+      <div class="tot"><span>Total</span><span>${brl(o.valor)}</span></div>
+      <label class="st">Status
+        <select class="inp" id="st">${STATUS.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select>
+      </label>
+      <div class="acts">
+        ${fone ? `<button class="btn pri" id="wa">WhatsApp</button>` : ""}
+        <button class="btn" id="cp">Copiar resumo</button>
+        <a class="btn" href="/html/os_nova.html?orc=${encodeURIComponent(o.id)}">Criar O.S.</a>
+      </div>
+    </div>`;
+  $("modal").classList.add("on");
+  $("fx").onclick = fechar;
+  $("st").onchange = e => mudarStatus(o, e.target.value);
+  $("cp").onclick = () => copiar(resumo(o, it));
+  if (fone) $("wa").onclick = () => window.open(`https://wa.me/${fone.length <= 11 ? "55" + fone : fone}?text=${encodeURIComponent(resumo(o, it))}`, "_blank", "noopener");
+}
+function fechar() { $("modal").classList.remove("on"); }
+$("modal").onclick = e => { if (e.target.id === "modal") fechar(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+function resumo(o, it) {
+  return `Olá, ${o.cliente}! Segue o seu orçamento nº ${o.id}:\n\n` +
+    it.map(i => `• ${i.q ? i.q + "x " : ""}${i.nome}${i.medida ? " (" + i.medida + ")" : ""}`).join("\n") +
+    `\n\nTotal: ${brl(o.valor)}` + (o.validade ? `\nVálido até ${dataBR(o.validade + "T12:00:00")}` : "") + `\n\nAlpha`;
+}
+function copiar(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Resumo copiado")).catch(() => toast("Não foi possível copiar")); }
+
+/* ===== MUDAR STATUS (atualiza na hora; volta atrás se o servidor recusar) ===== */
+async function mudarStatus(o, novo) {
+  const antigo = o.status; o.status = novo; render();
+  try {
+    const j = await (await fetch(`${API}?action=updateOrcamento&id=${encodeURIComponent(o.id)}&status=${encodeURIComponent(novo)}`)).json();
+    if (!j.success) throw new Error(j.message || "falhou");
+    toast(`Orçamento #${o.id} → ${novo}`);
+    abrir(o.id);
+  } catch (e) {
+    o.status = antigo; render(); abrir(o.id);
+    toast("Não foi possível alterar o status: " + (e.message || "erro"));
+  }
+}
+
+carregar();
+</script>
 </body>
 </html>

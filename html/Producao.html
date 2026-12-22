@@ -2,525 +2,1474 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.7">
-
-    <title>Alpha Designer</title>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Painel de Produção · Alpha</title>
     <style>
+        :root {
+            --brand: #b3201f;
+            --brand-soft: #fbeaea;
+            --ink: #16181d;
+            --muted: #737782;
+            --bg: #f5f3ef;
+            --card: #fff;
+            --line: #e7e2db;
+            --side: #16181d;
+            --side-ink: #c9ccd3;
+            --ok: #1f8a5b;
+            --warn: #b86e00;
+            --bad: #c0262d;
+            --info: #2563b0;
+            --r: 12px;
+            --sh: 0 2px 8px rgba(20, 20, 30, .06);
+            --f: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --ink: #eef0f4;
+                --muted: #9aa0ab;
+                --bg: #101216;
+                --card: #181b21;
+                --line: #292d35;
+                --side: #0b0c0f;
+                --brand-soft: #2a1514;
+                --sh: 0 2px 8px #0005;
+            }
+        }
+
+        :root[data-theme=dark] {
+            --ink: #eef0f4;
+            --muted: #9aa0ab;
+            --bg: #101216;
+            --card: #181b21;
+            --line: #292d35;
+            --side: #0b0c0f;
+            --brand-soft: #2a1514;
+            --sh: 0 2px 8px #0005;
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0f172a;
-            color: white;
-            overflow: hidden;
+            font-family: var(--f);
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.45
         }
 
-        .topbar {
-            height: 70px;
-            background: #111827;
-            border-bottom: 1px solid #1e293b;
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
+        button,
+        input {
+            font: inherit;
+            color: inherit
         }
 
-        .topbar h1 {
-            font-size: 28px;
+        button {
+            cursor: pointer
         }
 
-        .kanban-board {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-            padding: 8px;
-            height: calc(100vh - 70px);
-        }
-
-        .kanban-column {
-            background: #111827;
-            border: 1px solid #1e293b;
-            border-radius: 14px;
-            overflow: hidden;
+        .side {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 240px;
+            background: var(--side);
+            color: var(--side-ink);
             display: flex;
             flex-direction: column;
-        }
-
-        .column-header {
-            background: #1e293b;
-            padding: 10px;
-            text-align: center;
-            font-size: 12px;
-            font-weight: bold;
-            border-bottom: 1px solid #334155;
-        }
-
-        .kanban-items {
-            flex: 1;
+            padding: 16px 12px;
             overflow-y: auto;
-            padding: 6px;
+            z-index: 50;
+            transition: transform .2s
         }
 
-        .kanban-items.drag-over {
-            background: rgba(59, 130, 246, .15);
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 8px 18px;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-decoration: none
         }
 
-        .kanban-card {
-            background: #1e293b;
-            border: 1px solid #334155;
+        .brand i {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--brand);
+            display: grid;
+            place-items: center;
+            font-style: normal
+        }
+
+        .grp {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            opacity: .55;
+            margin: 16px 10px 6px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: var(--side-ink);
+            text-decoration: none
+        }
+
+        .nav a:hover {
+            background: #ffffff12;
+            color: #fff
+        }
+
+        .nav a.on {
+            background: var(--brand);
+            color: #fff
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            margin-left: 240px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .top h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-right: auto
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 20px 28px 28px
+        }
+
+        .burger {
+            display: none
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .btn:hover {
+            border-color: var(--muted)
+        }
+
+        .btn.sm {
+            padding: 4px 9px;
+            font-size: 12px
+        }
+
+        .btn.ok {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .inp {
+            padding: 9px 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--card);
+            min-width: 0
+        }
+
+        .inp:focus,
+        .btn:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 1px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--ok);
+            display: inline-block
+        }
+
+        .dot.err {
+            background: var(--bad)
+        }
+
+        .tools {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px
+        }
+
+        .tools label {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        /* Quadro */
+        .board {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 3px 3px 14px;
+            align-items: stretch;
+            scroll-behavior: smooth
+        }
+
+        .col {
+            flex: 1 0 270px;
+            max-width: 350px;
+            min-width: 250px;
+            background: color-mix(in srgb, var(--line) 40%, transparent);
+            border-radius: var(--r);
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 190px);
+            border-top: 3px solid var(--acc, var(--brand));
+            transition: outline .2s
+        }
+
+        .col.over {
+            outline: 2px dashed var(--brand)
+        }
+
+        .col h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            font-size: 12px;
+            letter-spacing: .07em;
+            flex-shrink: 0
+        }
+
+        .col h3 .n {
+            margin-left: auto;
+            background: var(--card);
+            border-radius: 99px;
+            padding: 2px 9px;
+            font-size: 12px
+        }
+
+        .etapa-icon {
+            width: 19px;
+            height: 19px;
+            min-width: 19px;
+            stroke: var(--acc, var(--brand));
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0
+        }
+
+        .items {
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0 8px 8px;
+            flex: 1;
+            min-height: 70px;
+            scrollbar-width: thin
+        }
+
+        /* Cards */
+        .card {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--line);
             border-radius: 10px;
-            padding: 8px;
-            margin-bottom: 6px;
+            padding: 11px;
+            margin-bottom: 9px;
             cursor: grab;
-            transition: .2s;
+            box-shadow: var(--sh);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+            overflow: hidden
         }
 
-        .kanban-card:hover {
-            transform: scale(1.02);
+        .card:hover {
+            border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+            box-shadow: 0 5px 18px rgba(20, 20, 30, .10);
+            z-index: 2
         }
 
-        .kanban-card.dragging {
-            opacity: .5;
+        .card.late {
+            border-left-color: var(--bad)
         }
 
-        .card-title {
-            font-size: 11px;
-            font-weight: bold;
-            margin-bottom: 5px;
-            line-height: 1.4;
+        .card.today {
+            border-left-color: var(--warn)
         }
 
-        .card-material {
+        .card.tomorrow {
+            border-left-color: var(--info)
+        }
+
+        .card:active {
+            cursor: grabbing
+        }
+
+        .card.flash {
+            animation: flash 3s ease-out
+        }
+
+        @keyframes flash {
+            0% {
+                box-shadow: 0 0 0 3px var(--brand)
+            }
+
+            100% {
+                box-shadow: var(--sh)
+            }
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .numero {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            line-height: 1.2;
+            margin-right: auto
+        }
+
+        .star {
+            background: none;
+            border: 0;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--muted);
+            line-height: 1;
+            padding: 2px
+        }
+
+        .star.on {
+            color: #e0a100
+        }
+
+        .cli {
+            font-weight: 750;
+            font-size: 13px;
+            line-height: 1.35;
+            overflow-wrap: anywhere
+        }
+
+        /* Materiais ficam sempre totalmente visíveis */
+        .mat {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.5;
+            max-height: none;
+            overflow: visible
+        }
+
+        /* Prazo */
+        .prazo {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            padding: 4px 9px;
+            border-radius: 6px;
             font-size: 10px;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-            line-height: 1.4;
+            font-weight: 850;
+            letter-spacing: .045em;
+            line-height: 1.25
         }
 
-        .card-status {
-            display: inline-block;
-            font-size: 9px;
-            padding: 3px 7px;
-            border-radius: 999px;
-            background: #2563eb;
+        .prazo.late {
+            background: #c0262d18;
+            color: var(--bad)
         }
 
-        .empty-state {
+        .prazo.today {
+            background: #b86e001b;
+            color: var(--warn)
+        }
+
+        .prazo.tomorrow {
+            background: #2563b018;
+            color: var(--info)
+        }
+
+        .prazo.future,
+        .prazo.none {
+            background: var(--line);
+            color: var(--muted)
+        }
+
+        /* Imagem: expande verticalmente dentro do card/coluna, sem position:absolute */
+        .preview {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-8px);
+            transition: max-height .42s ease, opacity .3s ease, transform .35s ease, margin .3s ease;
+            margin: 0
+        }
+
+        .card:hover .preview,
+        .card.expanded .preview,
+        .card:focus-within .preview {
+            max-height: 330px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 3px
+        }
+
+        .preview img {
+            display: block;
+            width: 100%;
+            max-height: 270px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 7px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            margin-top: 3px;
+            cursor: zoom-in
+        }
+
+        .preview-label {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em
+        }
+
+        /* Rodapé: prazo + ações na mesma linha */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+            padding-top: 7px;
+            border-top: 1px solid var(--line)
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0
+        }
+
+        .icon-action {
+            width: 33px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            transition: background .2s, transform .2s, border-color .2s
+        }
+
+        a.icon-action {
+            text-decoration: none
+        }
+
+        .icon-action:hover {
+            transform: scale(1.05)
+        }
+
+        .icon-action svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .cancelar {
+            border-color: #c0262d30;
+            background: #c0262d0c;
+            color: var(--bad)
+        }
+
+        .cancelar:hover {
+            background: #c0262d20
+        }
+
+        .concluir {
+            border-color: #1f8a5b35;
+            background: #1f8a5b10;
+            color: var(--ok)
+        }
+
+        .concluir:hover {
+            background: #1f8a5b25
+        }
+
+        .icon-action:disabled,
+        .entregar:disabled {
+            opacity: .5;
+            cursor: wait;
+            transform: none
+        }
+
+        /* WhatsApp: avisar o cliente que o pedido está pronto */
+        .whats {
+            border-color: #25d36645;
+            background: #25d36612;
+            color: #128c4a
+        }
+
+        .whats:hover {
+            background: #25d36628
+        }
+
+        .whats.ok {
+            background: #25d366;
+            border-color: #25d366;
+            color: #fff
+        }
+
+        .whats:disabled {
             opacity: .4;
-            text-align: center;
-            padding: 20px 5px;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .entregar {
+            border: 0;
+            background: var(--ok);
+            color: white;
+            padding: 7px 10px;
+            border-radius: 7px;
             font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap
         }
 
-        .loading {
-            padding: 40px;
+        .entregar:hover {
+            filter: brightness(.92)
+        }
+
+        .vazio {
             text-align: center;
+            color: var(--muted);
+            opacity: .7;
+            padding: 18px 4px;
+            font-size: 12px
         }
 
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--bg);
+            padding: 11px 17px;
+            border-radius: 10px;
+            z-index: 95;
+            box-shadow: var(--sh);
+            max-width: 92vw;
+            display: flex;
+            align-items: center;
+            gap: 12px
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 999px;
+        .toast button {
+            background: none;
+            border: 0;
+            color: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 4px
         }
 
-        @media(max-width:1400px) {
+        .tvx {
+            display: none
+        }
 
-            body {
-                overflow-x: auto;
+        /* Modal de imagem */
+        dialog {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            max-width: 100vw;
+            max-height: 100vh;
+            margin: auto
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .9)
+        }
+
+        #imgPreview {
+            max-width: 94vw;
+            max-height: 92vh;
+            border-radius: 12px;
+            display: block;
+            object-fit: contain
+        }
+
+        /* Modo tela cheia: 14 etapas em 2 fileiras de 7 colunas */
+        body.tv {
+            height: 100vh;
+            overflow: hidden
+        }
+
+        body.tv .side,
+        body.tv .top {
+            display: none
+        }
+
+        body.tv .main {
+            margin: 0;
+            padding: 42px 10px 10px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden
+        }
+
+        body.tv .tools {
+            flex: 0 0 auto;
+            flex-wrap: nowrap;
+            gap: 8px;
+            margin: 0;
+            min-height: 30px
+        }
+
+        body.tv .tools .inp {
+            padding: 6px 9px;
+            font-size: 11px;
+            min-width: 140px !important
+        }
+
+        body.tv .tools label {
+            font-size: 10px;
+            white-space: nowrap;
+            gap: 4px
+        }
+
+        body.tv #sum {
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+        body.tv .board {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            flex: 1;
+            min-height: 0;
+            height: auto;
+            overflow: hidden;
+            padding: 0;
+            align-items: stretch
+        }
+
+        body.tv .col {
+            width: auto;
+            min-width: 0;
+            max-width: none;
+            min-height: 0;
+            max-height: none;
+            flex: none;
+            border-radius: 8px;
+            border-top-width: 3px
+        }
+
+        body.tv .col h3 {
+            padding: 5px 6px;
+            gap: 5px;
+            font-size: 9px;
+            letter-spacing: 0;
+            white-space: nowrap;
+            overflow: hidden
+        }
+
+        body.tv .etapa-icon {
+            width: 14px;
+            height: 14px;
+            min-width: 14px;
+            stroke-width: 2
+        }
+
+        body.tv .col h3 .n {
+            padding: 1px 5px;
+            font-size: 9px
+        }
+
+        body.tv .items {
+            padding: 0 4px 4px;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain
+        }
+
+        body.tv .card {
+            padding: 6px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            border-left-width: 3px;
+            gap: 4px;
+            cursor: grab
+        }
+
+        body.tv .numero {
+            font-size: 13px;
+            letter-spacing: 0
+        }
+
+        body.tv .star {
+            font-size: 14px;
+            padding: 0
+        }
+
+        body.tv .cli {
+            font-size: 9px;
+            line-height: 1.2
+        }
+
+        body.tv .mat {
+            font-size: 8px;
+            line-height: 1.25;
+            overflow-wrap: anywhere
+        }
+
+        body.tv .prazo {
+            font-size: 7px;
+            padding: 3px 4px;
+            letter-spacing: 0;
+            white-space: normal
+        }
+
+        body.tv .card-footer {
+            gap: 3px;
+            padding-top: 4px
+        }
+
+        body.tv .card-actions {
+            gap: 3px
+        }
+
+        body.tv .icon-action {
+            width: 23px;
+            height: 22px;
+            border-radius: 5px
+        }
+
+        body.tv .icon-action svg {
+            width: 13px;
+            height: 13px
+        }
+
+        body.tv .entregar {
+            font-size: 8px;
+            padding: 4px 5px
+        }
+
+        body.tv .preview {
+            transition: max-height .35s ease, opacity .25s ease, transform .3s ease;
+            margin: 0
+        }
+
+        body.tv .card:hover .preview,
+        body.tv .card.expanded .preview,
+        body.tv .card:focus-within .preview {
+            max-height: 105px;
+            margin-top: 2px
+        }
+
+        body.tv .preview-label {
+            font-size: 7px;
+            margin-bottom: 2px
+        }
+
+        body.tv .preview img {
+            max-height: 82px;
+            margin-top: 2px;
+            border-radius: 4px
+        }
+
+        body.tv .tvx {
+            display: inline-flex;
+            position: fixed;
+            top: 7px;
+            right: 10px;
+            z-index: 120;
+            padding: 5px 9px;
+            font-size: 11px;
+            box-shadow: var(--sh)
+        }
+
+        /* Mobile */
+        @media(max-width:900px) {
+            .side {
+                transform: translateX(-100%)
             }
 
-            .kanban-board {
-                width: 1800px;
+            .side.open {
+                transform: none
             }
 
+            .top,
+            .main {
+                margin-left: 0;
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .burger {
+                display: inline-flex
+            }
+        }
+
+        @media(max-width:600px) {
+            .col {
+                flex-basis: 84vw;
+                min-width: 84vw;
+                max-width: 84vw;
+                max-height: calc(100vh - 180px)
+            }
+
+            .tools input[type=search] {
+                min-width: 100% !important
+            }
+
+            .numero {
+                font-size: 21px
+            }
+
+            .card {
+                padding: 12px
+            }
+
+            .card.expanded .preview {
+                max-height: 330px
+            }
+
+            .top h1 {
+                font-size: 15px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="topbar">
-        <h1>🖨️ Alpha Designer</h1>
-    </div>
+    <aside class="side" id="side">
+        <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
+        <nav class="nav">
+            <div class="grp">Visão geral</div>
+            <a href="/index.html"><span>◧</span>Dashboard</a>
+            <div class="grp">Comercial</div>
+            <a href="/html/clientes.html"><span>☺</span>Clientes</a>
+            <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
+            <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
+            <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
+            <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
+            <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
+            <div class="grp">Design</div>
+            <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
+            <a href="/html/server.html"><span>⎙</span>Impressão</a>
+            <a href="/html/check.html"><span>✔</span>Checagem</a>
+            <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
+            <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
+            <a href="/html/Color.html"><span>◍</span>Cores</a>
+            <div class="grp">Produção</div>
+            <a href="/html/producao.html" class="on"><span>▦</span>Painel de produção</a>
+            <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
+            <a href="/html/estoque.html"><span>▣</span>Estoque</a>
+            <div class="grp">Administração</div>
+            <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
+            <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
+            <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
+            <div class="grp">Loja</div>
+            <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
+            <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
+        </nav>
+    </aside>
 
-    <div id="loading" class="loading">
-        Carregando produção...
-    </div>
+    <header class="top">
+        <button class="btn sm burger" id="bg" aria-label="Abrir menu">☰</button>
+        <h1>Painel de produção</h1>
+        <span class="muted"><span class="dot" id="dot"></span> <span id="upd">Carregando...</span></span>
+        <button class="btn sm" id="rf" title="Atualizar">↻</button>
+        <button class="btn sm" id="tv">⛶ Tela cheia</button>
+        <button class="btn sm" id="th">◐</button>
+        <button class="btn sm" id="lo">Sair</button>
+    </header>
 
-    <div class="kanban-board" id="kanbanBoard"></div>
+    <main class="main">
+        <div class="tools">
+            <input class="inp" id="q" type="search" placeholder="Buscar número, cliente ou material..."
+                style="flex:1;min-width:220px">
+            <label><input type="checkbox" id="soAlerta"> Só atrasadas / prioridade</label>
+            <label><input type="checkbox" id="ocultar"> Ocultar etapas vazias</label>
+            <span class="muted" id="sum"></span>
+        </div>
+        <div class="board" id="board">
+            <div class="vazio" style="width:100%">Carregando produção...</div>
+        </div>
+    </main>
+
+    <button class="btn tvx" id="sairtv">✕ Sair da tela cheia</button>
+    <dialog id="dlg"><img id="imgPreview" alt="Imagem ampliada da ordem de serviço"></dialog>
 
     <script>
+        /* =========================================
+           ALPHA — PAINEL DE PRODUÇÃO
+           Imagens lidas da mesma coluna usada em os_lista:
+           "Imagem/Arquivo" (Google Drive) e campos equivalentes.
+        ========================================= */
 
-        // ==========================
-        // PROCESSOS
-        // ==========================
+        const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+        const TOKEN = localStorage.getItem("token");
+        if (!TOKEN) { location.href = "/html/login.html"; }
 
-        const processos = [
-            'IMPRESSÃO',
-            'PAPELARIA',
-            'RECORTE',
-            'APLICAÇÃO',
-            'SERRALHERIA',
-            'ROUTER',
-            'LASER',
-            'PINTURA',
-            'ACABAMENTO',
-            'MONTAGEM',
-            'INSTALAÇÃO',
-            'ENTREGA'
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const SEM = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+        const NK = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+
+        /* =========================================
+           CONFIGURAÇÕES
+        ========================================= */
+        // Ordem visual: 7 colunas na primeira fileira e 7 na segunda em tela cheia.
+        const ETAPAS = [
+            "DESIGNER", "IMPRESSÃO", "GRÁFICA", "RECORTE", "APLICAÇÃO", "SERRALHERIA", "ROUTER",
+            "LASER", "PINTURA", "ACABAMENTO", "EMBALAGEM", "MONTAGEM", "INSTALAÇÃO", "ENTREGA"
         ];
+        const COR = {
+            "DESIGNER": "#7c3aed", "IMPRESSÃO": "#2563b0", "GRÁFICA": "#2563b0", "RECORTE": "#2563b0",
+            "APLICAÇÃO": "#1f8a5b", "ACABAMENTO": "#1f8a5b", "EMBALAGEM": "#0f766e", "MONTAGEM": "#1f8a5b",
+            "SERRALHERIA": "#b86e00", "ROUTER": "#b86e00", "LASER": "#b86e00", "PINTURA": "#b86e00",
+            "INSTALAÇÃO": "#b3201f", "ENTREGA": "#b3201f"
+        };
+        const ABERTOS = ["PENDENTE", "EM PROGRESSO"];
+        const POLL_MS = 15000;
+        const GRACA_MS = 20000;
+        const DDD_PADRAO = "98";   // usado quando o contato vem sem DDD (8 ou 9 dígitos)
+        const MAPA = [
+            ["DESIGN", "DESIGNER"], ["IMPRESS", "IMPRESSÃO"], ["GRÁFICA", "GRÁFICA"], ["RECORTE", "RECORTE"],
+            ["APLIC", "APLICAÇÃO"], ["SERR", "SERRALHERIA"], ["ROUTER", "ROUTER"], ["LASER", "LASER"],
+            ["PINT", "PINTURA"], ["ACAB", "ACABAMENTO"], ["EMBALAG", "EMBALAGEM"], ["MONT", "MONTAGEM"],
+            ["INST", "INSTALAÇÃO"], ["ENTR", "ENTREGA"]
+        ];
+        const ICONES_ETAPA = {
+            DESIGNER: `<path d="M12 19l7-7 2-5-4-4-5 2-7 7-2 7z"/><path d="M14 5l5 5M5 14l5 5M3 22l5-2"/>`,
+            IMPRESSAO: `<circle cx="7" cy="6" r="3"/><path d="M10 6h7a3 3 0 0 1 3 3v8H8a4 4 0 0 1-4-4v-3M8 17v3h11v-3M12 11h5M12 14h5"/>`,
+            GRÁFICA: `<path d="M6 3h9l5 5v13H6zM15 3v5h5M9 12h8M9 16h8M9 8h2"/>`,
+            RECORTE: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/>`,
+            APLICACAO: `<path d="M4 4l16 4-2 5-16-4zM8 10l-3 10M17 13l-2 7M3 20h16"/>`,
+            SERRALHERIA: `<path d="M7 8h10l2 3v5H5v-5zM9 8V5h6v3M8 16v3h8v-3M3 4l2 2M19 4l2-2M12 1v3M3 12H1M23 12h-2"/>`,
+            ROUTER: `<path d="M3 4h18v3H3zM6 7v12M18 7v12M12 7v7M10 14h4l-2 4zM4 20h16M9 4V2h6v2"/>`,
+            LASER: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5V2M12 2l-2 3h4zM12 8v7M9 15l3 3 3-3M7 19v2M17 19v2"/>`,
+            PINTURA: `<path d="M4 4h13v6H4zM17 7h3v3a3 3 0 0 1-3 3h-2M10 10v7M7 17h6v4H7z"/>`,
+            ACABAMENTO: `<path d="M4 17l10-10 5 5-10 10H4zM14 7l3-3 5 5-3 3M7 18l3 3M17 3l1-2M21 7l2-1"/>`,
+            EMBALAGEM: `<path d="M3 8l9-5 9 5-9 5zM3 8v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5"/>`,
+            MONTAGEM: `<path d="M14 6l4-4 4 4-4 4M18 10l-8 8M7 15l4 4M4 18l2-2 4 4-2 2zM3 7h6M6 4v6"/>`,
+            INSTALACAO: `<path d="M14 3a5 5 0 0 0-6 6L3 14l7 7 5-5a5 5 0 0 0 6-6l-4 3-4-4zM14 7l3 3"/>`,
+            ENTREGA: `<path d="M2 6h12v12H2zM14 10h5l3 4v4h-8z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M16 10v4h6"/>`
+        };
+        const ICONE_WHATS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.3 2.7 6 6 6l1.4-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg>`;
+        function iconeEtapa(etapa) {
+            const chave = SEM(etapa).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]/g, "");
+            const desenho = ICONES_ETAPA[chave] || `<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/>`;
+            return `<svg class="etapa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${desenho}</svg>`;
+        }
+        function etapaDe(v) {
+            const s = SEM(v);
+            for (const [k, e] of MAPA) { if (s.includes(k)) return e; }
+            return "DESIGNER";
+        }
 
-        let dados = {};
+        /* =========================================
+           WHATSAPP — avisar que o pedido está pronto
+        ========================================= */
+        function foneWhats(v) {
+            let d = String(v || "").replace(/\D/g, "").replace(/^0+/, "");
+            if (d.length === 8 || d.length === 9) d = DDD_PADRAO + d;           // sem DDD
+            if (d.length === 10 || d.length === 11) d = "55" + d;               // DDD + número
+            return (d.length >= 12 && d.length <= 13 && d.startsWith("55")) ? d : "";
+        }
+        function msgPronto(o) {
+            const nome = String(o.cliente || "").trim().split(/\s+/)[0];
+            return `Olá${nome ? ", " + nome : ""}! Seu pedido (OS ${o.os}) já está pronto. Qualquer dúvida, é só chamar. — Alpha`;
+        }
 
-        processos.forEach(p => {
-            dados[p] = [];
+        /* =========================================
+           ESTADO
+        ========================================= */
+        let lista = [];
+        let prio = [];
+        try { prio = JSON.parse(localStorage.getItem("alpha_prio") || "[]"); if (!Array.isArray(prio)) prio = []; }
+        catch (e) { prio = []; }
+        let avisados = [];   // OS cujo cliente já foi avisado por WhatsApp (guardado neste navegador)
+        try { avisados = JSON.parse(localStorage.getItem("alpha_avisados") || "[]"); if (!Array.isArray(avisados)) avisados = []; }
+        catch (e) { avisados = []; }
+        let arrastando = false;
+        let pend = 0;
+        let primeira = true;
+        const movidos = {};
+        const piscar = new Set();
+
+        /* =========================================
+           TEMA / LOGIN / MENU
+        ========================================= */
+        const tema = localStorage.getItem("alpha_theme");
+        if (tema) document.documentElement.dataset.theme = tema;
+        $("bg").onclick = () => $("side").classList.toggle("open");
+        $("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+        $("th").onclick = () => {
+            const d = document.documentElement;
+            d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+            localStorage.setItem("alpha_theme", d.dataset.theme);
+        };
+
+        /* =========================================
+           TOAST
+        ========================================= */
+        function toast(m, undo) {
+            document.querySelector(".toast")?.remove();
+            const t = document.createElement("div"); t.className = "toast";
+            const msg = document.createElement("span"); msg.textContent = m; t.append(msg);
+            if (undo) {
+                const b = document.createElement("button"); b.textContent = "Desfazer";
+                b.onclick = () => { t.remove(); undo(); }; t.append(b);
+            }
+            document.body.append(t); setTimeout(() => t.remove(), 6500);
+        }
+
+        /* =========================================
+           CAMPOS / IMAGENS (aproveitado da OS_LIST)
+        ========================================= */
+        function pegaCampo(obj, ...nomes) {
+            const campos = {};
+            Object.keys(obj || {}).forEach(k => { campos[NK(k)] = obj[k]; });
+            for (const nome of nomes) {
+                const chave = NK(nome);
+                if (campos[chave] !== undefined && campos[chave] !== null && campos[chave] !== "") return campos[chave];
+            }
+            return "";
+        }
+        function imgDrive(url) {
+            url = String(url || "").trim();
+            if (!url) return "";
+            if (url.includes("drive.google.com/thumbnail")) return url;
+            const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : url;
+        }
+        function obterImagem(o) {
+            // O nome exato da coluna usada pela os_lista é "Imagem/Arquivo".
+            const valor = pegaCampo(o,
+                "Imagem/Arquivo", "Imagem", "IMAGEM", "imagem", "Layout", "LAYOUT", "Link Imagem",
+                "Arquivo", "ARQUIVO", "Foto", "FOTO", "URL Imagem", "Imagem URL", "Anexo"
+            );
+            return imgDrive(valor);
+        }
+
+        /* =========================================
+           DATA E PRAZO
+        ========================================= */
+        function dt(v) {
+            if (!v) return null;
+            if (v instanceof Date) return isNaN(v.getTime()) ? null : new Date(v.getTime());
+            const s = String(v).trim();
+            // Aceita dd/MM/yyyy HH:mm, caso o endpoint devolva data formatada.
+            const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+            if (br) {
+                const d = new Date(Number(br[3]), Number(br[2]) - 1, Number(br[1]), Number(br[4] || 0), Number(br[5] || 0));
+                return isNaN(d.getTime()) ? null : d;
+            }
+            const d = new Date(s);
+            return isNaN(d.getTime()) ? null : d;
+        }
+        function inicioDia(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+        function mesmoDia(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+        function prazoInfo(o) {
+            const p = dt(o.prazo);
+            if (!p) return { tipo: "none", texto: "SEM PRAZO", data: null, vencido: false, ordem: Infinity };
+            const agora = new Date(), hoje = inicioDia(agora), amanha = new Date(hoje);
+            amanha.setDate(amanha.getDate() + 1);
+            if (p.getTime() < agora.getTime()) return { tipo: "late", texto: "ATRASADO", data: p, vencido: true, ordem: p.getTime() };
+            if (mesmoDia(p, hoje)) return { tipo: "today", texto: "ENTREGAR HOJE", data: p, vencido: false, ordem: p.getTime() };
+            if (mesmoDia(p, amanha)) return { tipo: "tomorrow", texto: "ENTREGAR AMANHÃ", data: p, vencido: false, ordem: p.getTime() };
+            const texto = p.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "") + " · " + p.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            return { tipo: "future", texto, data: p, vencido: false, ordem: p.getTime() };
+        }
+
+        /* =========================================
+           API — envia o token da sessão, quando exigido
+        ========================================= */
+        function urlAPI(params) {
+            const p = new URLSearchParams(params);
+            const token = localStorage.getItem("token");
+            if (token) p.set("token", token);
+            p.set("_", String(Date.now()));
+            return API + "?" + p.toString();
+        }
+        async function chamar(params) {
+            const r = await fetch(urlAPI(params), { cache: "no-store" });
+            const t = await r.text();
+            let j;
+            try { j = JSON.parse(t); } catch (e) { throw new Error("Resposta inválida do servidor."); }
+            if (j && j.success === false) throw new Error(j.message || "Operação não realizada.");
+            return j;
+        }
+        function extrairRegistros(j) {
+            if (Array.isArray(j)) return j;
+            if (j && Array.isArray(j.lista)) return j.lista;
+            if (j && Array.isArray(j.dados)) return j.dados;
+            if (j && Array.isArray(j.os)) return j.os;
+            // getListOS pode devolver success/message e itens do array nas chaves "0", "1", "2"...
+            if (j && typeof j === "object") return Object.values(j).filter(x => x && typeof x === "object" && !Array.isArray(x));
+            return [];
+        }
+
+        /* =========================================
+           CARREGAR PRODUÇÃO
+        ========================================= */
+        async function carregar(silencioso) {
+            if (silencioso && (arrastando || pend > 0)) return;
+            try {
+                const j = await chamar({ action: "getListOS" });
+                const registros = extrairRegistros(j);
+                const novas = registros.map(o => ({
+                    os: String(pegaCampo(o, "OS", "Número OS", "Numero OS", "Número", "Numero") || ""),
+                    cliente: String(pegaCampo(o, "Cliente", "Nome Cliente") || ""),
+                    contato: String(pegaCampo(o, "Contato", "Telefone", "WhatsApp", "Fone", "Celular") || ""),
+                    mat: String(pegaCampo(o, "Material", "Materiais", "Descrição", "Descricao") || ""),
+                    data: pegaCampo(o, "Date", "Data"),
+                    status: SEM(pegaCampo(o, "STATUS", "Status") || "PENDENTE"),
+                    etapa: etapaDe(pegaCampo(o, "ETAPA", "Etapa", "Setor", "Fase")),
+                    prazo: pegaCampo(o, "PRAZO", "Prazo", "Data Prazo", "Vencimento"),
+                    imagem: obterImagem(o)
+                })).filter(o => o.os !== "" && ABERTOS.includes(o.status));
+
+                const agora = Date.now();
+                novas.forEach(o => {
+                    const m = movidos[o.os];
+                    if (m && agora - m.ts < GRACA_MS) o.etapa = m.etapa;
+                    else delete movidos[o.os];
+                });
+
+                if (!primeira) {
+                    const antes = new Map(lista.map(x => [x.os, x.etapa]));
+                    const mudou = [];
+                    novas.forEach(o => {
+                        if (antes.has(o.os) && antes.get(o.os) !== o.etapa) { piscar.add(o.os); mudou.push(o); }
+                    });
+                    if (mudou.length) {
+                        setTimeout(() => mudou.forEach(o => piscar.delete(o.os)), 3500);
+                        toast(mudou.length <= 2 ? mudou.map(o => `${o.os} → ${o.etapa}`).join(" · ") : `${mudou.length} OS atualizadas`);
+                    }
+                }
+                primeira = false;
+                lista = novas;
+                $("dot").classList.remove("err");
+                $("upd").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
+                render();
+            } catch (e) {
+                console.error(e);
+                $("dot").classList.add("err");
+                $("upd").textContent = "Sem conexão — últimos dados";
+                if (primeira) {
+                    $("board").innerHTML = `<div class="vazio" style="width:100%">Não foi possível carregar a produção.<br><br><button class="btn" id="tentarNovamente">Tentar novamente</button><div style="margin-top:8px">${esc(e.message)}</div></div>`;
+                    $("tentarNovamente")?.addEventListener("click", () => carregar());
+                } else toast("Falha ao atualizar. Mostrando os últimos dados.");
+            }
+        }
+
+        /* =========================================
+           FILTROS / PRIORIDADES
+        ========================================= */
+        function visiveis() {
+            const q = SEM($("q").value), so = $("soAlerta").checked;
+            return lista.filter(o => {
+                const texto = SEM([o.os, o.cliente, o.mat, o.etapa].join(" "));
+                const pi = prazoInfo(o);
+                return (!q || texto.includes(q)) && (!so || pi.vencido || pi.tipo === "today" || pi.tipo === "tomorrow" || prio.includes(o.os));
+            });
+        }
+        function ordemPrazo(a, b) {
+            const pa = prazoInfo(a).ordem, pb = prazoInfo(b).ordem;
+            if (pa !== pb) return pa - pb;
+            const prioridade = Number(prio.includes(b.os)) - Number(prio.includes(a.os));
+            if (prioridade !== 0) return prioridade;
+            return (Number(a.os) || 0) - (Number(b.os) || 0);
+        }
+
+        /* =========================================
+           CARD
+        ========================================= */
+        function botaoWhats(o) {
+            const fone = foneWhats(o.contato);
+            if (!fone) {
+                return `<button class="icon-action whats" disabled title="Esta OS não tem contato válido cadastrado" aria-label="Sem contato para avisar a OS ${esc(o.os)}" draggable="false">${ICONE_WHATS}</button>`;
+            }
+            const jaAvisou = avisados.includes(o.os);
+            const href = `whatsapp://send?phone=${fone}&text=${encodeURIComponent(msgPronto(o))}`;
+const titulo = jaAvisou ? "Cliente já avisado — clique para avisar de novo" : "Avisar o cliente no WhatsApp que o pedido está pronto";
+return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}" data-avisar="${esc(o.os)}" title="${titulo}" aria-label="Avisar o cliente da OS ${esc(o.os)} pelo WhatsApp" draggable="false">${ICONE_WHATS}</a>`;        }
+
+        function card(o) {
+            const favorita = prio.includes(o.os), pi = prazoInfo(o);
+            const imagem = o.imagem;
+            const naEntrega = o.etapa === "ENTREGA";
+            const classe = pi.tipo === "late" ? "late" : pi.tipo === "today" ? "today" : pi.tipo === "tomorrow" ? "tomorrow" : "";
+            return `
+  <article class="card ${classe} ${piscar.has(o.os) ? "flash" : ""}" draggable="true" data-os="${esc(o.os)}">
+    <div class="card-head">
+      <b class="numero">${esc(o.os)}</b>
+      <button class="star ${favorita ? "on" : ""}" data-s="${esc(o.os)}" aria-label="Marcar prioridade" title="Prioridade" draggable="false">★</button>
+    </div>
+    <div class="cli">${esc(o.cliente) || "Cliente não informado"}</div>
+    <div class="mat">${esc(o.mat) || "Sem material"}</div>
+    ${imagem ? `
+      <div class="preview">
+        <div class="preview-label">Imagem anexada</div>
+        <img src="${esc(imagem)}" alt="Imagem da OS ${esc(o.os)}" loading="lazy" draggable="false" data-zoom="${esc(imagem)}" onerror="this.closest('.preview').remove()">
+      </div>`: ""}
+    <div class="card-footer">
+      <span class="prazo ${pi.tipo}" title="${pi.data ? esc(pi.data.toLocaleString("pt-BR")) : "Sem prazo cadastrado"}">${esc(pi.texto)}</span>
+      <div class="card-actions">
+        ${naEntrega ? botaoWhats(o) : `<button class="icon-action cancelar" data-cancel="${esc(o.os)}" title="Cancelar ordem de serviço" aria-label="Cancelar OS ${esc(o.os)}" draggable="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
+        </button>`}
+        ${!naEntrega ? `<button class="icon-action concluir" data-concluir="${esc(o.os)}" title="Concluir etapa e enviar para ENTREGA" aria-label="Enviar OS ${esc(o.os)} para ENTREGA" draggable="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </button>`: ""}
+        ${naEntrega ? `<button class="entregar" data-ent="${esc(o.os)}" draggable="false">✓ Entregue</button>` : ""}
+      </div>
+    </div>
+  </article>`;
+        }
+
+        /* =========================================
+           RENDERIZAR QUADRO
+        ========================================= */
+        function render() {
+            const vis = visiveis(), ocultar = $("ocultar").checked, scroll = {};
+            document.querySelectorAll(".col").forEach(c => { scroll[c.dataset.e] = c.querySelector(".items")?.scrollTop || 0; });
+            $("board").innerHTML = ETAPAS.filter(e => !ocultar || vis.some(o => o.etapa === e)).map(e => {
+                const os = vis.filter(o => o.etapa === e).sort(ordemPrazo);
+                return `<section class="col" data-e="${esc(e)}" style="--acc:${COR[e] || "var(--brand)"}">
+      <h3>${iconeEtapa(e)}<span>${esc(e)}</span><span class="n">${os.length}</span></h3>
+      <div class="items">${os.map(card).join("") || `<div class="vazio">Nenhuma OS nesta etapa</div>`}</div>
+    </section>`;
+            }).join("");
+            document.querySelectorAll(".col").forEach(c => { c.querySelector(".items").scrollTop = scroll[c.dataset.e] || 0; });
+            const atrasadas = lista.filter(o => prazoInfo(o).tipo === "late").length;
+            $("sum").textContent = `${lista.length} em produção · ${atrasadas} atrasadas · ${lista.filter(o => prio.includes(o.os)).length} prioridades`;
+        }
+
+        /* =========================================
+           MOVER ETAPA (arrastar e soltar)
+        ========================================= */
+        async function mover(os, etapa, semUndo) {
+            const o = lista.find(x => x.os === String(os));
+            if (!o || o.etapa === etapa) return;
+            const de = o.etapa, st = o.status;
+            o.etapa = etapa; o.status = "EM PROGRESSO"; movidos[o.os] = { etapa, ts: Date.now() }; pend++; render();
+            try {
+                await chamar({ action: "updateEtapa", os: o.os, etapa, status: "EM PROGRESSO" });
+                toast(`${o.os} → ${etapa}`, semUndo ? null : () => mover(o.os, de, true));
+            } catch (e) {
+                o.etapa = de; o.status = st; delete movidos[o.os]; toast(`Não foi possível mover a OS ${o.os}: ${e.message}`);
+            } finally { pend--; render(); }
+        }
+
+        /* =========================================
+           CONCLUIR / ENTREGAR / CANCELAR
+        ========================================= */
+        async function mudarStatusFinal(os, status, rotulo) {
+            const o = lista.find(x => x.os === String(os));
+            if (!o) return;
+            const mensagem = status === "CANCELADO" ? `Deseja realmente cancelar a OS ${o.os}?` : status === "CONCLUIDO" ? `Deseja marcar a OS ${o.os} como concluída?` : `Confirmar ${rotulo.toLowerCase()} da OS ${o.os}?`;
+            if (!confirm(mensagem)) return;
+            const idx = lista.indexOf(o), statusAnterior = o.status;
+            lista.splice(idx, 1); pend++; render();
+            try {
+                await chamar({ action: "updateStatus", os: o.os, status });
+                toast(`OS ${o.os}: ${rotulo}.`, status === "CANCELADO" ? null : async () => {
+                    try { await chamar({ action: "updateStatus", os: o.os, status: statusAnterior }); await carregar(true); }
+                    catch (e) { toast("Não foi possível desfazer: " + e.message); }
+                });
+            } catch (e) {
+                lista.splice(Math.min(idx, lista.length), 0, o);
+                toast(`Não foi possível atualizar a OS ${o.os}: ${e.message}`);
+            } finally { pend--; render(); }
+        }
+        function concluir(os) { return mover(os, "ENTREGA"); }
+        async function cancelar(os) {
+            const o = lista.find(x => x.os === String(os));
+            if (!o) return;
+            const idx = lista.indexOf(o), statusAnterior = o.status;
+            lista.splice(idx, 1); pend++; render();
+            try {
+                await chamar({ action: "updateStatus", os: o.os, status: "CANCELADO" });
+                toast(`OS ${o.os}: CANCELADA.`);
+            } catch (e) {
+                lista.splice(Math.min(idx, lista.length), 0, o);
+                toast(`Não foi possível cancelar a OS ${o.os}: ${e.message}`);
+            } finally { pend--; render(); }
+        }
+        async function entregar(os) {
+            const o = lista.find(x => x.os === String(os));
+            if (!o) return;
+            const idx = lista.indexOf(o), statusAnterior = o.status;
+            if (!confirm(`Confirmar a entrega da OS ${o.os}?`)) return;
+            lista.splice(idx, 1); pend++; render();
+            try {
+                await chamar({ action: "updateStatus", os: o.os, status: "ENTREGUE" });
+                toast(`${o.os} entregue.`, async () => {
+                    try { await chamar({ action: "updateStatus", os: o.os, status: statusAnterior }); await carregar(true); }
+                    catch (e) { toast("Não foi possível desfazer: " + e.message); }
+                });
+            } catch (e) { lista.splice(Math.min(idx, lista.length), 0, o); toast(`Não foi possível entregar a OS ${o.os}: ${e.message}`); }
+            finally { pend--; render(); }
+        }
+
+        /* Marca a OS como "cliente avisado" (o link do WhatsApp abre normalmente em outra aba) */
+        function marcarAvisado(os) {
+            if (!avisados.includes(os)) {
+                avisados.push(os);
+                localStorage.setItem("alpha_avisados", JSON.stringify(avisados.slice(-300)));
+            }
+            setTimeout(render, 400);   // atualiza o botão depois que o link já abriu
+        }
+
+        /* =========================================
+           EVENTOS DO QUADRO
+        ========================================= */
+        const board = $("board");
+        board.addEventListener("dragstart", e => {
+            const c = e.target.closest(".card");
+            if (!c || e.target.closest("button") || e.target.closest("a") || e.target.closest("img")) { e.preventDefault(); return; }
+            arrastando = true; e.dataTransfer.setData("text/plain", c.dataset.os); e.dataTransfer.effectAllowed = "move";
+        });
+        board.addEventListener("dragend", () => { arrastando = false; board.querySelectorAll(".col.over").forEach(c => c.classList.remove("over")); });
+        board.addEventListener("dragover", e => { const c = e.target.closest(".col"); if (!c) return; e.preventDefault(); c.classList.add("over"); });
+        board.addEventListener("dragleave", e => { const c = e.target.closest(".col"); if (c && !c.contains(e.relatedTarget)) c.classList.remove("over"); });
+        board.addEventListener("drop", e => {
+            const c = e.target.closest(".col"); if (!c) return; e.preventDefault(); c.classList.remove("over"); arrastando = false;
+            mover(e.dataTransfer.getData("text/plain"), c.dataset.e);
+        });
+        board.addEventListener("click", e => {
+            const avisar = e.target.closest("[data-avisar]");
+            if (avisar) { marcarAvisado(avisar.dataset.avisar); return; }
+            const estrela = e.target.closest("[data-s]");
+            if (estrela) {
+                const id = estrela.dataset.s;
+                prio = prio.includes(id) ? prio.filter(x => x !== id) : [...prio, id];
+                localStorage.setItem("alpha_prio", JSON.stringify(prio)); render(); return;
+            }
+            const zoom = e.target.closest("[data-zoom]");
+            if (zoom) { e.preventDefault(); e.stopPropagation(); verImagem(zoom.dataset.zoom); return; }
+            const cancelarBtn = e.target.closest("[data-cancel]"); if (cancelarBtn) { cancelar(cancelarBtn.dataset.cancel); return; }
+            const concluirBtn = e.target.closest("[data-concluir]"); if (concluirBtn) { concluir(concluirBtn.dataset.concluir); return; }
+            const entregarBtn = e.target.closest("[data-ent]"); if (entregarBtn) { entregar(entregarBtn.dataset.ent); return; }
+            if (e.target.closest("button, a")) return;
+            // Em telas touch, o toque expande/recolhe a imagem do cartão.
+            if (window.matchMedia("(max-width:600px)").matches) {
+                const c = e.target.closest(".card");
+                if (c) { const estava = c.classList.contains("expanded"); board.querySelectorAll(".card.expanded").forEach(x => x.classList.remove("expanded")); if (!estava) c.classList.add("expanded"); }
+            }
         });
 
-        // ==========================
-        // API
-        // ==========================
-
-        const SCRIPT_URL =
-            "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
-
-        // ==========================
-        // CARREGAR KANBAN
-        // ==========================
-
-        async function carregarKanban() {
-
-            try {
-
-                const req = await fetch(
-                    `${SCRIPT_URL}?action=getKanban`
-                );
-
-                const lista = await req.json();
-
-                processos.forEach(p => {
-                    dados[p] = [];
-                });
-
-                lista.forEach(item => {
-
-                    let status = String(item.ETAPA || "IMPRESSÃO")
-                        .toUpperCase()
-                        .trim();
-
-                    // NORMALIZA
-                    if (status.includes("IMPRESS")) status = "IMPRESSÃO";
-                    else if (status.includes("PAPELARIA")) status = "PAPELARIA";
-                    else if (status.includes("RECORTE")) status = "RECORTE";
-                    else if (status.includes("APLIC")) status = "APLICAÇÃO";
-                    else if (status.includes("SERR")) status = "SERRALHERIA";
-                    else if (status.includes("ROUTER")) status = "ROUTER";
-                    else if (status.includes("LASER")) status = "LASER";
-                    else if (status.includes("PINT")) status = "PINTURA";
-                    else if (status.includes("ACAB")) status = "ACABAMENTO";
-                    else if (status.includes("MONT")) status = "MONTAGEM";
-                    else if (status.includes("INST")) status = "INSTALAÇÃO";
-                    else if (status.includes("ENTR")) status = "ENTREGA";
-                    else status = "IMPRESSÃO";
-
-                    const card = {
-
-                        id:
-                            item.OS ||
-                            item.os,
-
-                        title:
-                            `OS ${item.OS || item.os} - ${item.CLIENTE ||
-                            item.Cliente ||
-                            item.cliente ||
-                            ""
-                            }`,
-
-                        material:
-                            item.MATERIAL ||
-                            item.Material ||
-                            item.material ||
-                            "Sem material",
-
-                        status
-                    };
-
-                    if (!dados[status]) {
-                        dados[status] = [];
-                    }
-
-                    dados[status].push(card);
-
-                });
-
-                renderBoard();
-
-                document.getElementById("loading")
-                    .style.display = "none";
-
-            } catch (err) {
-
-                console.log(err);
-
-                document.getElementById("loading")
-                    .innerText = "Erro ao carregar produção";
-
-            }
-
-        }
-        
-
-        // ==========================
-        // RENDER
-        // ==========================
-
-        function renderBoard() {
-
-            const board =
-                document.getElementById("kanbanBoard");
-
-            board.innerHTML = "";
-
-            processos.forEach(processo => {
-
-                const coluna =
-                    document.createElement("div");
-
-                coluna.className =
-                    "kanban-column";
-
-                coluna.innerHTML = `
-                    <div class="column-header">
-                        ${processo}
-                    </div>
-                `;
-
-                const items =
-                    document.createElement("div");
-
-                items.className =
-                    "kanban-items";
-
-                items.addEventListener(
-                    "dragover",
-                    handleDragOver
-                );
-
-                items.addEventListener(
-                    "drop",
-                    (e) => handleDrop(e, processo)
-                );
-
-                const lista =
-                    dados[processo] || [];
-
-                if (lista.length === 0) {
-
-                    items.innerHTML = `
-                        <div class="empty-state">
-                            vazio
-                        </div>
-                    `;
-
-                } else {
-
-                    lista.forEach(card => {
-
-                        items.appendChild(
-                            createCard(card)
-                        );
-
-                    });
-
-                }
-
-                coluna.appendChild(items);
-
-                board.appendChild(coluna);
-
-            });
-
-        }
-
-        // ==========================
-        // CARD
-        // ==========================
-
-        function createCard(card) {
-
-            const div =
-                document.createElement("div");
-
-            div.className =
-                "kanban-card";
-
-            div.draggable = true;
-
-            div.id =
-                `card-${card.id}`;
-
-            div.innerHTML = `
-                <div class="card-title">
-                    ${card.title}
-                </div>
-
-                <div class="card-material">
-                    📦 ${card.material}
-                </div>
-
-                <span class="card-status">
-                    ${card.status}
-                </span>
-            `;
-
-            div.addEventListener(
-                "dragstart",
-                handleDragStart
-            );
-
-            div.addEventListener(
-                "dragend",
-                handleDragEnd
-            );
-
-            return div;
-
-        }
-
-        // ==========================
-        // DRAG
-        // ==========================
-
-        let draggedCard = null;
-
-        function handleDragStart(e) {
-
-            draggedCard =
-                e.target.closest(".kanban-card");
-
-            draggedCard.classList.add("dragging");
-
-        }
-
-        function handleDragEnd() {
-
-            if (draggedCard) {
-                draggedCard.classList.remove("dragging");
-            }
-
-            document
-                .querySelectorAll(".kanban-items")
-                .forEach(el => {
-                    el.classList.remove("drag-over");
-                });
-
-        }
-
-        function handleDragOver(e) {
-
-            e.preventDefault();
-
-            e.currentTarget
-                .classList.add("drag-over");
-
-        }
-
-        async function handleDrop(e, novoStatus) {
-
-            e.preventDefault();
-
-            e.currentTarget
-                .classList.remove("drag-over");
-
-            if (!draggedCard) return;
-
-            const cardId =
-                draggedCard.id.replace("card-", "");
-
-            let card = null;
-
-            // remove do antigo
-            for (const processo of processos) {
-
-                const index =
-                    dados[processo]
-                        .findIndex(c =>
-                            String(c.id) === String(cardId)
-                        );
-
-                if (index !== -1) {
-
-                    card =
-                        dados[processo][index];
-
-                    dados[processo]
-                        .splice(index, 1);
-
-                    break;
-
-                }
-
-            }
-
-            if (!card) return;
-
-            card.status = novoStatus;
-
-            dados[novoStatus].push(card);
-
-            renderBoard();
-
-            atualizarStatusAPI(
-                card.id,
-                novoStatus
-            );
-
-        }
-
-        // ==========================
-        // UPDATE STATUS
-        // ==========================
-
-        async function atualizarStatusAPI(os, status) {
-
-            try {
-
-                await fetch(
-                    `${SCRIPT_URL}?action=updateStatus&os=${os}&status=${encodeURIComponent(status)}`
-                );
-
-                console.log(
-                    "Atualizado:",
-                    os,
-                    status
-                );
-
-            } catch (err) {
-
-                console.log(err);
-
-            }
-
-        }
-
-        // ==========================
-        // AUTO UPDATE
-        // ==========================
-
-        carregarKanban();
-
-    
-
+        /* =========================================
+           FILTROS / ATUALIZAÇÃO
+        ========================================= */
+        ["q", "soAlerta", "ocultar"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", render));
+        $("rf").onclick = () => carregar();
+
+        /* =========================================
+           AMPLIAR IMAGEM
+        ========================================= */
+        const dlg = $("dlg");
+        function verImagem(url) { if (!url) return; $("imgPreview").src = url; if (typeof dlg.showModal === "function") dlg.showModal(); else window.open(url, "_blank", "noopener"); }
+        dlg.addEventListener("click", () => dlg.close());
+        dlg.addEventListener("close", () => $("imgPreview").src = "");
+
+        /* =========================================
+           TELA CHEIA
+        ========================================= */
+        $("tv").onclick = () => { document.body.classList.add("tv"); document.documentElement.requestFullscreen?.().catch(() => { }); };
+        function sairTV() { document.body.classList.remove("tv"); if (document.fullscreenElement) document.exitFullscreen(); }
+        $("sairtv").onclick = sairTV;
+        document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("tv"); });
+
+        /* =========================================
+           ATUALIZAÇÃO AUTOMÁTICA
+        ========================================= */
+        setInterval(() => { if (!document.hidden) carregar(true); }, POLL_MS);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(true); });
+        carregar();
     </script>
-
 </body>
 
 </html>

@@ -1,1424 +1,1106 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ordem de Serviço</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      padding: 20px;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    h2 {
-      color: #333;
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 28px;
-      border-bottom: 3px solid #667eea;
-      padding-bottom: 15px;
-    }
-
-    .row-3 {
-      display: flex;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .row-3 input {
-      width: 400px;
-      height: 60px;
-      border-radius: 5px;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .row input {
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 14px;
-      transition: border-color 0.3s;
-    }
-
-    select.material {
-      width: 100%;
-      padding: 10px 38px 10px 12px;
-      font-size: 14px;
-      border-radius: 8px;
-      border: 1px solid #d0d5ff;
-      background-color: #f7f8ff;
-      color: #333;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      transition: all 0.25s ease;
-    }
-
-    select.material:hover {
-      border-color: #667eea;
-    }
-
-    select.material:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, .25);
-    }
-
-
-    .row input:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-    }
-
-    th {
-      background: #667eea;
-      color: white;
-      padding: 12px;
-      text-align: left;
-      font-weight: 600;
-    }
-
-    td {
-      border: 1px solid #eee;
-      padding: 10px;
-    }
-
-    td input {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      box-sizing: border-box;
-    }
-
-    td input:focus {
-      outline: none;
-      border-color: #667eea;
-    }
-
-    #itens {
-      width: 100%;
-      table-layout: fixed;
-      /* ESSENCIAL */
-    }
-
-    /* 1️⃣ Descritivo (MAIOR) */
-    #itens th:nth-child(1),
-    #itens td:nth-child(1) {
-      width: 38%;
-    }
-
-    .upload-box {
-      display: inline-block;
-      cursor: pointer;
-    }
-
-    .upload-content {
-      border: 2px dashed #4f46e5;
-      border-radius: 12px;
-      padding: 20px 30px;
-      text-align: center;
-      color: #4f46e5;
-      font-weight: 600;
-      transition: 0.2s;
-      background: #f8f9ff;
-
-    }
-
-    .upload-content:hover {
-      background: #eef0ff;
-      transform: scale(1.02);
-
-    }
-
-    #preview {
-      margin-top: 15px;
-      flex: 1;
-
-    }
-
-    #preview img {
-      max-height: 300px;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 15);
-      margin-bottom: 20px;
-      flex: 1;
-
-    }
-
-    /* 2️⃣ Tamanho */
-    #itens th:nth-child(2),
-    #itens td:nth-child(2) {
-      width: 18%;
-    }
-
-    /* 3️⃣ Quantidade (MENOR) */
-    #itens th:nth-child(3),
-    #itens td:nth-child(3) {
-      width: 8%;
-      text-align: center;
-    }
-
-    /* 4️⃣ Valor Unit */
-    #itens th:nth-child(4),
-    #itens td:nth-child(4) {
-      width: 12%;
-    }
-
-    /* 5️⃣ Total */
-    #itens th:nth-child(5),
-    #itens td:nth-child(5) {
-      width: 12%;
-    }
-
-    /* 6️⃣ Ação (botão remover) */
-    #itens th:nth-child(6),
-    #itens td:nth-child(6) {
-      width: 4%;
-      text-align: center;
-    }
-
-
-    button {
-      padding: 10px 18px;
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: all 0.3s;
-      margin-top: 15px;
-    }
-
-    button:nth-of-type(1) {
-      background: #667eea;
-      color: white;
-    }
-
-    button:nth-of-type(1):hover {
-      background: #5568d3;
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-    }
-
-    button:nth-of-type(2) {
-      background: #28a745;
-      color: white;
-      width: 100%;
-      font-size: 16px;
-      padding: 12px;
-    }
-
-    button:nth-of-type(2):hover {
-      background: #218838;
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
-    }
-
-    td button {
-      background: #dc3545;
-      color: white;
-      padding: 6px 10px;
-      font-size: 12px;
-      width: auto;
-    }
-
-    td button:hover {
-      background: #c82333;
-    }
-
-    #totalOS {
-      padding: 10px;
-      border: 2px solid #667eea;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 16px;
-    }
-
-    b {
-      color: #333;
-      font-size: 16px;
-    }
-
-    @media (max-width: 768px) {
-
-      body {
-        padding: 10px;
-      }
-
-      .container {
-        padding: 15px;
-        border-radius: 10px;
-      }
-
-      h2 {
-        font-size: 20px;
-        margin-bottom: 20px;
-      }
-
-
-
-      /* 🔹 ROW vira coluna */
-
-
-      .row-3 {
-        flex-direction: column;
-        gap: 10px;
-        margin: 0 50px;
-      }
-
-      .row-3 input {
-        width: 100%;
-        height: 48px;
-      }
-
-      .row3 .row {
-        display: flex;
-        gap: 10px;
-        width: 100%;
-        align-items: center;
-      }
-
-      .row3 .row input {
-        flex: 1;
-        min-width: 0;
-      }
-
-      /* 🔹 Tabela vira scroll horizontal */
-      table {
-        display: grid;
-        grid-template-columns: repeat();
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-
-      #itens {
-        min-width: 700px;
-      }
-
-      th,
-      td {
-        padding: 8px;
-        font-size: 16px;
-      }
-
-      td input {
-        font-size: 14px;
-      }
-
-      /* 🔹 Botões full width */
-      button {
-        width: 100%;
-        font-size: 15px;
-      }
-
-      td button {
-        width: 100%;
-        font-size: 12px;
-      }
-
-      /* 🔹 Upload mais amigável */
-      .upload-content {
-        padding: 15px;
-        font-size: 14px;
-      }
-
-      #preview img {
-        max-height: 200px;
-        width: 100%;
-      }
-
-      /* 🔹 Total OS mais visível */
-      #totalOS {
-        width: 100%;
-        font-size: 16px;
-      }
-
-      .row3 {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-      }
-
-      .row3 .row {
-        display: flex;
-        gap: 10px;
-        width: 100%;
-        align-items: center;
-      }
-
-      .row3 .row input {
-        flex: 1;
-        min-width: 0;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div id="reciboFundo" style="
-  display:none;
-  position:fixed;
-  top:0; left:0;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova O.S. · Alpha</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ===== ALPHA · DESIGN SYSTEM ===== */
+:root{
+  --brand:#b3201f;--brand-ink:#fff;--brand-soft:#fbeaea;
+  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
+  --ok:#1f8a5b;--warn:#b86e00;--bad:#c0262d;
+  --r:12px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05);
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
+:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:50;transition:transform .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;letter-spacing:.04em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;font-style:normal}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin:16px 10px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--side-ink)}
+.nav a:hover{background:#ffffff12;color:#fff}
+.nav a.on{background:var(--brand);color:#fff}
+.top{position:sticky;top:0;z-index:40;margin-left:240px;display:flex;align-items:center;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;font-weight:700;margin-right:auto}
+.main{margin-left:240px;padding:24px 28px 48px}
+.burger{display:none}
+@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.top,.main{margin-left:0;padding-left:16px;padding-right:16px}.burger{display:inline-flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.lg{padding:13px 18px;font-size:15px;width:100%}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.inp{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);min-width:0;width:100%}
+.inp:focus,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.inp:disabled{opacity:.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:12px}
+.muted{color:var(--muted)}
+label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+label .inp{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:1200;box-shadow:var(--sh);max-width:92vw;text-align:center}
+
+/* ===== Específico: Nova O.S. ===== */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;min-width:0}
+.stack{display:grid;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.item{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.item .mat{grid-column:span 12;padding-right:40px}
+.item .la,.item .al,.item .qt{grid-column:span 2}
+.item .vu,.item .tt{grid-column:span 3}
+@media(max-width:600px){.item .la,.item .al{grid-column:span 6}.item .qt,.item .vu,.item .tt{grid-column:span 4}}
+.rm{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--bad);cursor:pointer;font-weight:800}
+.rm:hover:not(:disabled){background:var(--bad);color:#fff;border-color:var(--bad)}
+.tt .inp{font-weight:800;background:var(--brand-soft);border-color:transparent}
+.area{font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px}
+.drop:hover{border-color:var(--brand)}
+.drop strong{display:block;margin-bottom:4px}
+.drop small{color:var(--muted);font-weight:400}
+#preview img{max-width:100%;max-height:240px;border-radius:10px;margin-top:12px;display:block}
+.sum{position:sticky;top:76px;display:grid;gap:12px}
+.ln.tot{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.big{font-size:30px;font-weight:800;color:var(--brand);line-height:1.1}
+.num{font-weight:800;color:var(--brand)}
+.nota{font-size:12px;color:var(--muted)}
+.flag{background:#1f8a5b22;color:var(--ok);padding:9px 12px;border-radius:9px;font-weight:600;font-size:13px}
+.warn{background:#b86e0022;color:var(--warn);padding:10px 12px;border-radius:9px;font-weight:600}
+
+/* Loader */
+#loader{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.loader-box{background:var(--card);color:var(--ink);padding:26px 34px;border-radius:14px;text-align:center}
+.spinner{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Recibo */
+#reciboFundo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1100;align-items:center;justify-content:center;padding:15px}
+.recibo{width:600px;max-width:100%;max-height:94vh;overflow-y:auto;background:#fff;color:#222;padding:25px;border-radius:10px;font-family:Arial,sans-serif}
+.recibo img{max-width:100%}
+.recibo h2{text-align:center;margin:15px 0 25px;color:#222;font-size:22px;text-transform:none;letter-spacing:0}
+.recibo p{line-height:2}
+.recibo-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-top:40px}
+.recibo .acts{display:flex;gap:10px;margin-top:22px}
+@media(max-width:600px){.recibo-footer{flex-direction:column;align-items:flex-start}}
+@media print{
+  body *{visibility:hidden}
+  #reciboFundo,#reciboFundo *{visibility:visible}
+  #reciboFundo{display:block!important;position:absolute;inset:0;background:#fff}
+  .recibo{width:100%;box-shadow:none;max-height:none}
+  .no-print{display:none!important}
+}
+
+/* ===== CONSULTOR ALPHA IA ===== */
+.right-col{
+  display:grid;
+  gap:16px;
+  align-items:start;
+  min-width:0;
+}
+
+.ai-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--sh);
+  padding:16px;
+  display:grid;
+  gap:14px;
+}
+
+.ai-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.ai-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  font-size:14px;
+}
+
+.ai-icon{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:var(--brand-soft);
+  color:var(--brand);
+  border-radius:10px;
+  font-size:19px;
+}
+
+.ai-status{
+  font-size:11px;
+  padding:5px 8px;
+  border-radius:20px;
+  background:var(--bg);
+  color:var(--muted);
+  font-weight:700;
+}
+
+.ai-status.ready{
+  background:#1f8a5b22;
+  color:var(--ok);
+}
+
+.ai-image{
+  min-height:95px;
+  border:1px dashed var(--line);
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  padding:10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  overflow:hidden;
+}
+
+.ai-image img{
+  max-width:100%;
+  max-height:150px;
+  object-fit:contain;
+  border-radius:7px;
+}
+
+.ai-section{
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px;
+  display:grid;
+  gap:7px;
+}
+
+.ai-section h3{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+.ai-result{
+  font-size:12px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.ai-cost{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:7px;
+  font-size:12px;
+}
+
+.ai-cost strong{
+  text-align:right;
+}
+
+.ai-price{
+  font-size:24px;
+  font-weight:800;
+  color:var(--brand);
+}
+
+.ai-placeholder{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:12px 4px;
+}
+
+.ai-panel .btn{
   width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.6);
-  z-index:999;
-">
+}
 
-    <div style="
-    background:#fff;
-    width:600px;
-    padding:20px;
-    border-radius:8px;
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%, -50%);
-    font-family:Arial;
-  ">
+.ai-panel .btn:disabled{
+  opacity:.5;
+}
 
-      <!-- Cabeçalho -->
-      <div style="text-align:center; margin-bottom:10px;">
-        <img src="../img/HEAD.png" style="max-width:100%;">
-        <h2>RECIBO</h2>
+@media(max-width:1100px){
+  .right-col{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<aside class="side" id="side">
+      <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
+  <nav class="nav">
+    <div class="grp">Visão geral</div>
+    <a href="/index.html"><span>◧</span>Dashboard</a>
+    <div class="grp">Comercial</div>
+    <a href="/html/clientes.html"><span>☺</span>Clientes</a>
+    <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
+    <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
+    <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
+    <a href="/html/os_nova.html" class="on"><span>＋</span>Nova O.S.</a>
+    <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
+    <div class="grp">Design</div>
+    <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
+    <a href="/html/server.html"><span>⎙</span>Impressão</a>
+    <a href="/html/check.html"><span>✔</span>Checagem</a>
+    <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
+    <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
+    <a href="/html/Color.html"><span>◍</span>Cores</a>
+    <div class="grp">Produção</div>
+    <a href="/html/producao.html"><span>▦</span>Painel de produção</a>
+    <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
+    <a href="/html/estoque.html"><span>▣</span>Estoque</a>
+    <div class="grp">Administração</div>
+    <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
+    <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
+    <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
+    <div class="grp">Loja</div>
+    <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
+    <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
+  </nav>
+</aside>
+
+<header class="top">
+  <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
+  <h1>Nova ordem de serviço <span class="num" id="osDisplay"></span></h1>
+  <span class="muted" id="dataHora"></span>
+  <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
+  <span class="muted" id="user"></span>
+  <button class="btn sm" id="lo">Sair</button>
+</header>
+
+<main class="main">
+  <div class="wrap">
+
+    <fieldset id="trava" class="stack">
+      <div class="warn" id="aviso" style="display:none"></div>
+
+      <section class="card">
+        <h2>01 · Cliente e prazo</h2>
+        <div class="g2">
+          <label>Cliente *<input class="inp" id="client" list="listaClientes" placeholder="Digite ou selecione o cliente" autocomplete="off"></label>
+          <label>Contato *<input class="inp" id="contact" type="tel" placeholder="(98) 99999-9999"></label>
+          <label>Prazo de entrega (opcional)<input class="inp" id="prazo" type="datetime-local"></label>
+          <label>Tabela de preço
+            <select class="inp" id="modoPreco"><option value="final">Preço final</option><option value="terceiro">Preço de terceiro</option></select>
+          </label>
+        </div>
+        <datalist id="listaClientes"></datalist>
+      </section>
+
+      <section class="card">
+        <h2>02 · Materiais e serviços</h2>
+        <div class="stack" id="itens"></div>
+        <button class="btn" id="add" type="button" style="margin-top:12px">＋ Adicionar item</button>
+      </section>
+
+      <section class="card">
+        <h2>03 · Arquivo de layout (PNG)</h2>
+        <label class="drop">
+          <input type="file" id="layoutUpload" accept="image/png" hidden>
+          <strong>＋ Selecionar arquivo PNG</strong>
+          <small>Imagem PNG de até 5 MB</small>
+        </label>
+        <div id="preview"></div>
+        <div class="muted" id="arquivoNome" style="margin-top:8px;font-size:12px"></div>
+      </section>
+    </fieldset>
+
+<aside class="right-col">
+
+  <!-- CONSULTOR ALPHA IA -->
+  <section class="ai-panel">
+
+    <div class="ai-head">
+      <div class="ai-title">
+        <span class="ai-icon">✦</span>
+        CONSULTOR ALPHA IA
+      </div>
+      <span class="ai-status" id="iaStatus">
+        NÃO CONFIGURADA
+      </span>
+    </div>
+
+    <div class="muted" style="font-size:12px">
+      Especialista em comunicação visual, fabricação,
+      custos e formação de preços.
+    </div>
+
+    <!-- IMAGEM PARA ANÁLISE -->
+    <div class="ai-image" id="iaImagem">
+      <div>
+        <div style="font-size:25px">▧</div>
+        Aguardando imagem PNG do layout
+      </div>
+    </div>
+
+    <button class="btn pri" id="btnAnalisarIA"
+      type="button" disabled>
+      ✦ Analisar projeto
+    </button>
+
+    <div class="ai-placeholder" id="iaMensagem">
+      A análise inteligente será ativada quando
+      o Ollama local for conectado.
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="iaResultados" style="display:none">
+
+      <div class="ai-section">
+        <h3>01 · Diagnóstico do projeto</h3>
+        <div class="ai-result" id="iaDiagnostico"></div>
       </div>
 
-      <p>
-        Recebi do(a) Sr.(a) <strong id="rClient"></strong><br><br>
-        A importância de <strong>R$ <span id="rTotalOS"></span></strong><br><br>
-        Referente a(o): <strong id="rDescritivo"></strong>
-      </p>
+      <div class="ai-section">
+        <h3>02 · Materiais recomendados</h3>
+        <div class="ai-result" id="iaMateriais"></div>
+      </div>
 
-      <br><br>
+      <div class="ai-section">
+        <h3>03 · Estimativa de custos</h3>
+        <div id="iaCustos"></div>
+      </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
-        <div>
-          Santa Inês-MA <span id="rData"></span>
-        </div>
+      <div class="ai-section">
+        <h3>04 · Formação de preço</h3>
+        <div class="ai-cost">
+          <span>Custo estimado</span>
+          <strong id="iaCustoTotal">R$ 0,00</strong>
 
-        <div style="text-align:center;">
-          _____________________________<br>
-          Assinatura / Carimbo
+          <span>Preço sugerido</span>
+          <strong class="ai-price" id="iaPreco">R$ 0,00</strong>
+
+          <span>Margem estimada</span>
+          <strong id="iaMargem">0%</strong>
         </div>
       </div>
 
-      <br>
-      <button onclick="window.print()">Imprimir</button>
-      <button onclick="fecharRecibo()">Fechar</button>
+      <div class="ai-section">
+        <h3>05 · Observações técnicas</h3>
+        <div class="ai-result" id="iaObservacoes"></div>
+      </div>
 
+      <div class="ai-section">
+        <h3>06 · Dúvidas e informações necessárias</h3>
+        <div class="ai-result" id="iaDuvidas"></div>
+      </div>
+
+    </div>
+
+    <button class="btn" id="btnReanalisarIA"
+      type="button" style="display:none" disabled>
+      ↻ Analisar novamente
+    </button>
+
+  </section>
+
+  <!-- RESUMO DA ORDEM -->
+  <aside class="card sum">
+
+    <h2 style="margin:0">04 · Resumo</h2>
+
+    <div>
+      <div class="ln tot">Valor total da ordem</div>
+      <div class="big" id="totalVisual">R$ 0,00</div>
+      <div class="nota">
+        Arredondado para cima, em múltiplos de R$ 5,00.
+      </div>
+    </div>
+
+    <div class="flag" id="salvaFlag" style="display:none"></div>
+
+    <button class="btn lg" id="btnRecibo" type="button">
+      Gerar recibo
+    </button>
+
+    <button class="btn pri lg" id="btnGerar" type="button">
+      Gerar PDF e imprimir
+    </button>
+
+    <a class="btn lg" id="verProducao"
+      href="/html/producao.html" style="display:none">
+      ▦ Ver no painel de produção
+    </a>
+
+    <button class="btn lg" id="btnNova"
+      type="button" style="display:none">
+      ＋ Nova O.S.
+    </button>
+
+  </aside>
+
+</aside>
+
+
+  </div>
+</main>
+
+<div id="loader"><div class="loader-box"><div class="spinner"></div><strong id="loaderText">Processando…</strong><p class="muted" style="margin-top:6px;font-size:12px">Aguarde um momento.</p></div></div>
+
+<div id="reciboFundo">
+  <div class="recibo">
+    <div style="text-align:center"><img src="/img/HEAD.png" alt="Alpha"></div>
+    <h2>RECIBO</h2>
+    <p>
+      Recebi do(a) Sr.(a) <strong id="rClient"></strong><br>
+      A importância de <strong id="rTotalOS"></strong><br>
+      Referente a(o): <strong id="rDescritivo"></strong>
+    </p>
+    <div class="recibo-footer">
+      <div>Santa Inês-MA <span id="rData"></span></div>
+      <div style="text-align:center">___________________________<br>Assinatura / Carimbo</div>
+    </div>
+    <div class="acts no-print">
+      <button class="btn pri" id="rPrint" type="button">Imprimir recibo</button>
+      <button class="btn" id="rFechar" type="button">Fechar</button>
     </div>
   </div>
-  <script>
-    let materiaisCache = [];
+</div>
 
-    // Carrega a lista de materiais do servidor e preenche os selects de materiais.
-    async function carregarMateriais() {
-      const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getTodosMateriais";
+<script>
+/* ===== LOGIN / SHELL ===== */
+if (!localStorage.getItem("token")) location.href = "/html/login.html";
 
-      const res = await fetch(url);
-      const data = await res.json();
+const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+const URL_IMPRESSORA = "https://10.0.1.230:3000/print";
+const NOME_IMPRESSORA = "FRENTE";
+const URL_QR_BASE = "https://quodlibetical-nonaddicted-devorah.ngrok-free.dev";   // se trocar o domínio do ngrok, mude aqui
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const semNbsp = s => String(s).replace(/\u00a0/g, " ");
+function toast(m, ms = 6500) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), ms); }
+
+const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+$("user").textContent = localStorage.getItem("name") || "Usuário";
+$("bg").onclick = () => $("side").classList.toggle("open");
+$("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+$("th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("alpha_theme", d.dataset.theme); };
+const relogio = () => $("dataHora").textContent = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+relogio(); setInterval(relogio, 30000);
+
+const mostrarLoader = t => { $("loaderText").textContent = t || "Processando…"; $("loader").style.display = "flex"; };
+const esconderLoader = () => { $("loader").style.display = "none"; };
+
+/* ===== ESTADO ===== */
+let materiais = [], clientes = [], numeroOS = "", layoutImg = null, layoutURL = null;
+let osSalva = null;                       // número da OS depois de gravada (evita gravar duas vezes)
+let optHtml = `<option value="">Produto / serviço…</option>`;
+const T = { final: 0 };
+
+async function json(url) { const t = await (await fetch(url)).text(); try { return JSON.parse(t); } catch (e) { throw new Error("resposta inválida"); } }
+
+/* ===== NÚMERO DA OS ===== */
+async function obterUltimoNumeroOS() {
+  try {
+    const j = await json(API + "?action=getLastOS");
+    if (j.success && !osSalva) { numeroOS = j.numero || ""; $("osDisplay").textContent = numeroOS ? "#" + numeroOS : ""; }
+  } catch (e) { console.error("Erro ao obter número da OS:", e); }
+}
+
+/* ===== MATERIAIS ===== */
+function montaOpcoes() {
+  const grupos = {};
+  materiais.forEach(m => (grupos[m.categoria || "OUTROS"] = grupos[m.categoria || "OUTROS"] || []).push(m));
+  optHtml = `<option value="">Produto / serviço…</option>` + Object.keys(grupos).sort().map(c =>
+    `<optgroup label="${esc(c)}">` + grupos[c].map(m =>
+      `<option value="${esc(m.id)}" data-nome="${esc(m.nome)}" data-v="${Number(m.valorFinal) || 0}" data-t="${Number(m.valorTerceiro) || 0}">${esc(m.nome)}</option>`).join("") + `</optgroup>`).join("");
+}
+async function carregarMateriais(silencioso) {
+  try {
+    const j = await json(API + "?action=getTodosMateriais");
+    if (!j.success || !Array.isArray(j.materiais)) throw new Error("Materiais não retornados pelo servidor.");
+    materiais = j.materiais; montaOpcoes();
+    document.querySelectorAll("select.material").forEach(s => { const v = s.value; s.innerHTML = optHtml; s.value = v; });
+    $("aviso").style.display = "none";
+  } catch (e) {
+    console.error(e);
+    if (silencioso) return;
+    $("aviso").style.display = "block";
+    $("aviso").innerHTML = `Não foi possível carregar a lista de materiais. <button class="btn sm" type="button" id="tent">Tentar de novo</button>`;
+    $("tent").onclick = () => carregarMateriais();
+  }
+}
+
+/* ===== CLIENTES ===== */
+async function carregarClientes() {
+  try {
+    const j = await json(API + "?action=getClientes");
+    clientes = (j.clientes || []).filter(c => c.nome);
+    $("listaClientes").innerHTML = clientes.map(c => `<option value="${esc(c.nome)}"></option>`).join("");
+  } catch (e) { console.error("Erro ao carregar clientes:", e); }
+}
+function formatarContato(input) {
+  let v = input.value.replace(/\D/g, "").substring(0, 11);
+  v = v.length <= 10 ? v.replace(/^(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3") : v.replace(/^(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+  input.value = v;
+}
+$("contact").addEventListener("input", e => formatarContato(e.target));
+
+// Cliente cadastrado: preenche o contato e usa a tabela de preço do tipo dele
+$("client").addEventListener("change", () => {
+  const nome = $("client").value.trim().toLowerCase();
+  const c = clientes.find(x => String(x.nome).trim().toLowerCase() === nome);
+  if (!c) return;
+  $("contact").value = c.contato || ""; formatarContato($("contact"));
+  const modo = String(c.tipo || "").toLowerCase().startsWith("terceir") ? "terceiro" : "final";
+  if ($("modoPreco").value !== modo) { $("modoPreco").value = modo; atualizarPrecos(); toast("Tabela de preço: " + (modo === "terceiro" ? "terceirizado" : "preço final"), 3500); }
+});
+
+/* ===== ITENS ===== */
+function addItem() {
+  const d = document.createElement("div"); d.className = "item";
+  d.innerHTML = `
+    <label class="mat">Produto / serviço<select class="inp material">${optHtml}</select></label>
+    <label class="la">Largura (cm)<input class="inp largura" type="number" min="0" step="any" value="100"></label>
+    <label class="al">Altura (cm)<input class="inp altura" type="number" min="0" step="any" value="100"></label>
+    <label class="qt">Quant.<input class="inp qtd" type="number" min="1" step="1" value="1"></label>
+    <label class="vu">Valor un. (R$)<input class="inp valor" type="number" min="0" step="0.01" value="0"></label>
+    <label class="tt">Total <span class="area"></span><input class="inp total" readonly></label>
+    <button class="rm" type="button" aria-label="Remover item">✕</button>`;
+  $("itens").append(d); calcular();
+  return d;
+}
+function aplicarValor(sel) {
+  const row = sel.closest(".item"), opt = sel.selectedOptions[0];
+  const v = opt && opt.value ? Number($("modoPreco").value === "terceiro" ? opt.dataset.t : opt.dataset.v) || 0 : 0;
+  row.querySelector(".valor").value = v.toFixed(2);
+  calcular();
+}
+function atualizarPrecos() { document.querySelectorAll("select.material").forEach(s => { if (s.value) aplicarValor(s); }); }
+
+/* ===== CÁLCULO (mesma conta: área em m² × quantidade × valor; total em múltiplos de R$ 5) ===== */
+const arred5 = v => Math.ceil(Math.round(v * 100) / 100 / 5) * 5;
+function calcular() {
+  let soma = 0;
+  document.querySelectorAll(".item").forEach(r => {
+    const l = +r.querySelector(".largura").value || 0, a = +r.querySelector(".altura").value || 0;
+    const q = +r.querySelector(".qtd").value || 0, v = +r.querySelector(".valor").value || 0;
+    const area = (l / 100) * (a / 100), tot = area * q * v;
+    r.querySelector(".total").value = brl(tot);
+    r.querySelector(".area").textContent = area ? `(${area.toFixed(2)} m²)` : "";
+    soma += tot;
+  });
+  T.final = arred5(soma);
+  $("totalVisual").textContent = brl(T.final);
+}
+function coletarItens() {
+  return [...document.querySelectorAll(".item")].map(r => {
+    const sel = r.querySelector(".material"); if (!sel.value) return null;
+    const largura = Number(r.querySelector(".largura").value) || 0, altura = Number(r.querySelector(".altura").value) || 0;
+    const quantidade = Number(r.querySelector(".qtd").value) || 0, valor = Number(r.querySelector(".valor").value) || 0;
+    return {
+      materialId: Number(sel.value), materialNome: sel.selectedOptions[0]?.dataset.nome || sel.selectedOptions[0]?.textContent || "",
+      largura, altura, quantidade, valor, total: quantidade * valor * (largura / 100) * (altura / 100)
+    };
+  }).filter(Boolean);
+}
+
+$("itens").addEventListener("change", e => { if (e.target.classList.contains("material")) aplicarValor(e.target); });
+$("itens").addEventListener("input", calcular);
+$("itens").addEventListener("click", e => {
+  const b = e.target.closest(".rm"); if (!b) return;
+  if (document.querySelectorAll(".item").length === 1) return toast("A ordem precisa ter pelo menos um item.", 3500);
+  b.closest(".item").remove(); calcular();
+});
+$("add").onclick = () => addItem().querySelector("select").focus();
+$("modoPreco").onchange = atualizarPrecos;
+
+/* ===== UPLOAD DO LAYOUT ===== */
+$("layoutUpload").addEventListener("change", function () {
+  const file = this.files[0];
+  $("preview").innerHTML = ""; $("arquivoNome").textContent = ""; layoutImg = null;
+  if (layoutURL) { URL.revokeObjectURL(layoutURL); layoutURL = null; }
+  if (!file) return;
+  if (file.type !== "image/png") { toast("Selecione somente arquivos PNG.", 4000); this.value = ""; return; }
+  if (file.size > 5 * 1024 * 1024) { toast("O arquivo excede o limite de 5 MB.", 4000); this.value = ""; return; }
+  layoutURL = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    layoutImg = img;
+    const p = document.createElement("img"); p.src = layoutURL; p.alt = "Pré-visualização do layout"; $("preview").appendChild(p);
+    $("arquivoNome").textContent = file.name;
+  };
+  img.onerror = () => { toast("Não foi possível abrir a imagem.", 4000); this.value = ""; };
+  img.src = layoutURL;
+});
 
 
-      if (!data.success || !Array.isArray(data.materiais)) {
-        console.error("Materiais não retornados");
-        return;
-      }
-      // Agrupar por categoria
-      const categorias = {};
+/* ===== CONSULTOR ALPHA IA · OLLAMA LOCAL ===== */
 
-      data.materiais.forEach(item => {
-        if (!categorias[item.categoria]) {
-          categorias[item.categoria] = [];
-        }
-        categorias[item.categoria].push(item);
-      });
+// A integração ficará desligada até configurarmos
+// o servidor local e o modelo de visão.
+const IA_LOCAL = {
+  habilitada: false,
+  endpoint: "",
+  modelo: "qwen2.5vl:3b"
+};
 
-      materiaisCache = data.materiais;
+// Atualiza a imagem do painel lateral
+function atualizarImagemIA() {
+  const painel = $("iaImagem");
+  painel.innerHTML = "";
+
+  if (!layoutURL || !layoutImg) {
+    painel.textContent = "Aguardando imagem PNG do layout";
+    atualizarEstadoIA();
+    return;
+  }
+
+  const img = document.createElement("img");
+  img.src = layoutURL;
+  img.alt = "Layout para análise da IA";
+
+  painel.appendChild(img);
+  atualizarEstadoIA();
+}
+
+// Estado da integração
+function atualizarEstadoIA() {
+  const pronta = IA_LOCAL.habilitada &&
+                 Boolean(IA_LOCAL.endpoint) &&
+                 Boolean(layoutImg);
+
+  $("btnAnalisarIA").disabled = !pronta;
+  $("btnReanalisarIA").disabled = !pronta;
+
+  $("iaStatus").textContent =
+    !IA_LOCAL.habilitada ? "NÃO CONFIGURADA" :
+    !layoutImg ? "AGUARDANDO IMAGEM" :
+    pronta ? "PRONTA PARA ANÁLISE" : "CONFIGURAÇÃO PENDENTE";
+
+  $("iaStatus").classList.toggle("ready", pronta);
+
+  $("iaMensagem").textContent =
+    !IA_LOCAL.habilitada
+      ? "O consultor será ativado quando o Ollama local for conectado."
+      : !layoutImg
+        ? "Envie uma imagem PNG para iniciar a análise."
+        : "Projeto pronto para análise.";
+}
+
+// Estrutura de instruções que será enviada ao modelo
+function montarPromptIA() {
+  return `
+Você é o consultor técnico e comercial da ALPHA,
+especialista em comunicação visual e produção gráfica.
+
+Analise a imagem enviada e produza uma avaliação profissional.
+
+AVALIE:
+
+1. Identifique o produto ou serviço representado.
+2. Identifique os materiais prováveis.
+3. Sugira dimensões somente quando forem informadas.
+4. Estime consumo de materiais e possíveis desperdícios.
+5. Avalie impressão, recorte, acabamento e montagem.
+6. Avalie estrutura metálica, suportes e fixação, se aplicável.
+7. Estime mão de obra e instalação.
+8. Calcule custo de produção.
+9. Sugira preço de venda e margem de lucro.
+10. Liste riscos, dificuldades e observações.
+11. Informe quais dados precisam ser confirmados.
+
+REGRAS:
+
+- Não invente dimensões.
+- Não trate estimativas como preços confirmados.
+- Priorize os preços do catálogo ALPHA quando forem fornecidos.
+- Diferencie custo de produção de preço de venda.
+- Considere perdas de material.
+- Não altere os valores da ordem de serviço.
+- Se faltarem informações, indique isso claramente.
+
+Retorne a resposta em português brasileiro,
+preferencialmente em JSON estruturado, com:
+
+{
+  "diagnostico": "",
+  "materiais": [],
+  "custos": [],
+  "custoTotal": 0,
+  "precoSugerido": 0,
+  "margem": 0,
+  "observacoes": [],
+  "duvidas": []
+}
+`;
+}
+
+// Ponto de integração futuro.
+// O endpoint deverá ser um intermediário no servidor,
+// que encaminhará a imagem ao Ollama.
+async function analisarComOllama() {
+  if (!IA_LOCAL.habilitada || !IA_LOCAL.endpoint || !layoutImg) {
+    throw new Error("Integração ou imagem não disponível.");
+  }
+
+  const file = $("layoutUpload").files[0];
+  if (!file) throw new Error("Selecione uma imagem PNG.");
+
+  const imagem = await reduzirImagem(file);
+
+  const resposta = await fetch(IA_LOCAL.endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      modelo: IA_LOCAL.modelo,
+      prompt: montarPromptIA(),
+      imagem: imagem.split(",")[1]
+    })
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Erro ao consultar o servidor de IA.");
+  }
+
+  return await resposta.json();
+}
+
+// Apresentação dos resultados
+function mostrarResultadoIA(dados) {
+  $("iaResultados").style.display = "grid";
+  $("iaResultados").style.gap = "12px";
+
+  const texto = v => Array.isArray(v)
+    ? v.map(x => typeof x === "object"
+        ? JSON.stringify(x)
+        : String(x)).join("\n")
+    : String(v ?? "Não informado");
+
+  $("iaDiagnostico").textContent = texto(dados.diagnostico);
+  $("iaMateriais").textContent = texto(dados.materiais);
+  $("iaObservacoes").textContent = texto(dados.observacoes);
+  $("iaDuvidas").textContent = texto(dados.duvidas);
+
+  $("iaCustoTotal").textContent = brl(dados.custoTotal);
+  $("iaPreco").textContent = brl(dados.precoSugerido);
+  $("iaMargem").textContent = Number(dados.margem || 0) + "%";
+
+  const custos = $("iaCustos");
+  custos.innerHTML = "";
+
+  (dados.custos || []).forEach(item => {
+    const linha = document.createElement("div");
+    linha.className = "ai-cost";
+
+    const nome = document.createElement("span");
+    nome.textContent = item.descricao || item.nome || "Item";
+
+    const valor = document.createElement("strong");
+    valor.textContent = brl(item.valor);
+
+    linha.append(nome, valor);
+    custos.appendChild(linha);
+  });
+
+  $("iaMensagem").textContent =
+    "Análise concluída. Valores estimados para conferência.";
+
+  $("btnReanalisarIA").style.display = "block";
+}
+
+// Executar análise
+async function executarAnaliseIA() {
+  const btn = $("btnAnalisarIA");
+
+  if (btn.disabled) return;
+
+  btn.disabled = true;
+  $("btnReanalisarIA").disabled = true;
+  $("iaMensagem").textContent = "Analisando imagem e calculando custos...";
+
+  try {
+    const dados = await analisarComOllama();
+    mostrarResultadoIA(dados);
+  } catch (erro) {
+    console.error("Consultor Alpha IA:", erro);
+    $("iaMensagem").textContent =
+      "Não foi possível concluir a análise: " + erro.message;
+  } finally {
+    atualizarEstadoIA();
+  }
+}
+
+$("btnAnalisarIA").onclick = executarAnaliseIA;
+$("btnReanalisarIA").onclick = executarAnaliseIA;
+
+// Inicialização
+atualizarEstadoIA();
 
 
+/* ===== RECIBO ===== */
+const descritivo = itens => itens.map(i => `${i.quantidade}x ${i.materialNome} (${i.largura}x${i.altura} cm)`).join("; ");
+function abrirRecibo() {
+  const cliente = $("client").value.trim();
+  if (!cliente) return toast("Informe o cliente antes de gerar o recibo.", 4000);
+  $("rClient").textContent = cliente;
+  $("rTotalOS").textContent = $("totalVisual").textContent;
+  $("rDescritivo").textContent = descritivo(coletarItens());
+  $("rData").textContent = new Date().toLocaleDateString("pt-BR");
+  $("reciboFundo").style.display = "flex";
+}
+$("btnRecibo").onclick = abrirRecibo;
+$("rFechar").onclick = () => $("reciboFundo").style.display = "none";
+$("rPrint").onclick = () => window.print();
 
-      function preencherTodosSelects() {
-        document.querySelectorAll("select.material").forEach(select => {
-          // evita preencher duas vezes
-          if (select.dataset.carregado) return;
-
-          select.innerHTML = `<option value=".id">Produtos/Serviços</option>`;
-
-          Object.keys(categorias).forEach(cat => {
-            const optgroup = document.createElement("optgroup");
-            optgroup.label = cat;
-
-
-            categorias[cat].forEach(mat => {
-              const opt = document.createElement("option");
-
-              opt.value = mat.id;
-              opt.dataset.nome = mat.nome;
-              opt.textContent = mat.nome;
-              opt.dataset.valor = mat.valorFinal;
-              opt.dataset.valorTerceiro = mat.valorTerceiro;
-
-              // NOVO: armazena a medida do material
-              opt.dataset.tam = mat.TAM || "";
-
-              optgroup.appendChild(opt);
-            });
-
-
-            select.appendChild(optgroup);
-          });
-
-          select.dataset.carregado = "1"; // 👈 marca como preenchido
-        });
-      }
-      preencherTodosSelects();
-    }
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      window.location.href = "login.html";
-    }
-    carregarMateriais();
-
-    // Atualiza o relógio do cabeçalho exibindo data e hora formatadas.
-    function atualizarDataHora() {
-      const el = document.getElementById('dataHora');
-      if (!el) return; // evita erro
-
-      const agora = new Date();
-      const opcoes = {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
+/* ===== SALVAR ===== */
+async function reduzirImagem(file) {
+  return new Promise((ok, erro) => {
+    const img = new Image(), reader = new FileReader();
+    reader.onerror = erro;
+    reader.onload = e => {
+      img.onload = () => {
+        const c = document.createElement("canvas"), esc_ = Math.min(1, 1800 / img.width);
+        c.width = Math.round(img.width * esc_); c.height = Math.round(img.height * esc_);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL("image/png"));
       };
+      img.onerror = erro; img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
-      el.innerText = agora.toLocaleString('pt-BR', opcoes);
+async function salvarOS(itens) {
+  const file = $("layoutUpload").files[0];
+  const payload = {
+    action: "salvarOS",
+    token: localStorage.getItem("token") || "",
+    name: localStorage.getItem("name") || "",
+    client: $("client").value.trim(),
+    contact: $("contact").value.trim(),
+    total: T.final,
+    layoutFileName: file.name,
+    layoutBase64: await reduzirImagem(file),
+    materiais: itens.map(i => ({ quantidade: i.quantidade, materialId: i.materialId, materialNome: i.materialNome, largura: i.largura, altura: i.altura }))
+  };
+  if ($("prazo").value) payload.prazo = $("prazo").value;     // o script grava na coluna PRAZO (yyyy-MM-ddTHH:mm)
+
+  const r = await fetch(API, { method: "POST", body: JSON.stringify(payload) });
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch (e) { throw new Error("O servidor respondeu algo inesperado."); }
+  if (!j.success) throw new Error(j.message || "Erro ao salvar a ordem de serviço.");
+  return j.os;
+}
+
+/* ===== PDF ===== */
+function gerarQRCodeCanvas(texto, size = 120) {
+  return new Promise((ok, erro) => {
+    const div = document.createElement("div");
+    new QRCode(div, { text: texto, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+    setTimeout(() => { const c = div.querySelector("canvas"); c ? ok(c) : erro(new Error("Não foi possível gerar o QR Code.")); }, 100);
+  });
+}
+function carregarImagem(url) {
+  return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não foi possível carregar a imagem: " + url)); i.src = url; });
+}
+function rotacionarImagem(img0) {
+  return new Promise(ok => {
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = img0.height; c.height = img0.width;
+    x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(img0, 0, 0);
+    const n = new Image(); n.onload = () => ok(n); n.src = c.toDataURL("image/png");
+  });
+}
+function desenharImagem01(pdf) {
+  let w = 70 * (layoutImg.width / layoutImg.height), h = 70;
+  if (w > 170) { h *= 170 / w; w = 170; }
+  if (w < 20) { w = 20; h = w * (layoutImg.height / layoutImg.width); }
+  pdf.addImage(layoutImg, "PNG", (210 - w) / 2, 196, w, h);
+}
+async function desenharImagem02(pdf) {
+  const aX = 10, aY = 15, aW = 100, aH = 220;
+  let img = layoutImg;
+  if (img.width >= img.height) img = await rotacionarImagem(img);
+  const e = Math.min(aW / img.width, aH / img.height), w = img.width * e, h = img.height * e;
+  pdf.addImage(img, "PNG", aX + (aW - w) / 2, aY + (aH - h) / 2, w, h);
+}
+
+async function enviarParaImpressao(blob) {
+  const fd = new FormData();
+  fd.append("file", blob, `OS_${numeroOS}.pdf`); fd.append("printer", NOME_IMPRESSORA); fd.append("copies", 1);
+  const r = await fetch(URL_IMPRESSORA, { method: "POST", body: fd });
+  if (!r.ok) throw new Error("O servidor de impressão retornou erro.");
+}
+
+// Devolve true se foi enviado para a impressora; false se só o PDF foi baixado
+async function gerarPDF(itens) {
+  const { jsPDF } = window.jspdf;
+  if (!jsPDF) throw new Error("Biblioteca jsPDF não carregada.");
+  const pdf = new jsPDF({ compress: true });
+  const [modelo1, modelo2] = await Promise.all([carregarImagem("/Doc/MODELO02.jpg"), carregarImagem("/Doc/LAYOUT02.jpg")]);
+
+  /* PÁGINA 1 */
+  pdf.addImage(modelo1, "JPEG", 0, 0, 215, 297);
+  pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(12);
+  pdf.text($("client").value, 45, 88);
+  pdf.text($("contact").value, 35, 95);
+  let y = 119;
+  itens.forEach(i => {
+    if (y > 165) return;
+    pdf.text(`${i.materialNome} ${i.largura}x${i.altura}`, 13, y);
+    pdf.text(String(i.quantidade).padStart(2, "0"), 163, y);
+    pdf.text("R$ " + i.valor.toFixed(2), 134, y);
+    pdf.text("R$ " + i.total.toFixed(2), 181, y);
+    y += 7;
+  });
+  pdf.setFontSize(12); pdf.text(semNbsp($("totalVisual").textContent), 179, 174);
+  pdf.setFontSize(14); pdf.text(String(numeroOS), 23, 75); pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75);
+  pdf.setFontSize(10); pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289);
+  pdf.setFontSize(16); pdf.text(localStorage.getItem("name") || "", 40, 282);
+  desenharImagem01(pdf);
+
+  /* PÁGINA 2 */
+  const urlQR = `${URL_QR_BASE}/html/impressor.html?os=${numeroOS}`;
+  pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297);
+  pdf.rect(10, 20, 125, 240);
+  pdf.addImage(await gerarQRCodeCanvas(urlQR, 120), "PNG", 147, 180, 31, 31);
+  pdf.setFontSize(10); pdf.text("Pedido pronto", 150, 279);
+  pdf.setFontSize(14);
+  pdf.text($("client").value, 166, 55, { angle: 270 });
+  pdf.text($("contact").value, 155, 42, { angle: 270 });
+  pdf.text(String(numeroOS), 188, 24, { angle: 270 });
+  pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
+  await desenharImagem02(pdf);
+
+  const limpo = $("client").value.replace(/[\\/:*?"<>|]+/g, "").trim();
+  const blob = pdf.output("blob");
+  pdf.save(`ORDEM_DE_SERVICO_${numeroOS}_${limpo}.pdf`);
+  try { await enviarParaImpressao(blob); return true; }
+  catch (e) { console.error("Impressão:", e); return false; }
+}
+
+/* ===== FLUXO PRINCIPAL ===== */
+function travar() {
+  $("trava").disabled = true;
+  $("salvaFlag").style.display = "block"; $("salvaFlag").textContent = `✓ O.S. #${numeroOS} salva. O formulário está travado para não duplicar.`;
+  $("btnGerar").textContent = "Gerar PDF novamente";
+  $("btnNova").style.display = "inline-flex"; $("verProducao").style.display = "inline-flex";
+}
+
+async function salvarEGerar() {
+  const btn = $("btnGerar"); if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const itens = coletarItens();
+    if (!osSalva) {
+      if (!$("client").value.trim() || !$("contact").value.trim()) throw new Error("Cliente e contato são obrigatórios.");
+      if (!itens.length) throw new Error("Adicione pelo menos um material ou serviço.");
+      if (itens.some(i => !(i.quantidade > 0) || !(i.largura > 0) || !(i.altura > 0))) throw new Error("Confira quantidade, largura e altura dos itens.");
+      if (!(T.final > 0)) throw new Error("O total está zerado. Confira os valores dos itens.");
+      if (!layoutImg) throw new Error("Selecione o arquivo PNG do layout.");
+
+      mostrarLoader("Salvando ordem de serviço…");
+      osSalva = await salvarOS(itens);
+      if (ORC_ID) fetch(`${API}?action=updateOrcamento&id=${encodeURIComponent(ORC_ID)}&status=APROVADO`).catch(() => {});
+      numeroOS = String(osSalva); $("osDisplay").textContent = "#" + numeroOS;
+      travar();
     }
-
-    atualizarDataHora();
-    setInterval(atualizarDataHora, 1000);
-
-    let numeroOS = "";
-
-    // Busca o último número de OS disponível no servidor e atualiza o display.
-    async function obterUltimoNumeroOS() {
-      try {
-        const res = await fetch("https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getLastOS");
-        const j = await res.json();
-
-        if (j.success) {
-          numeroOS = j.numero || "N/A";
-          const osDisplay = document.getElementById("osDisplay");
-          if (osDisplay) {
-            osDisplay.innerText = "OS #" + numeroOS;
-          }
-        }
-      } catch (e) {
-        console.error("Erro ao obter número da OS:", e);
-      }
-    }
-    obterUltimoNumeroOS();
-  </script>
-
-
-  <div class="container">
-    <a href="../index.html">
-      <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
-    </a>
-    <h2>Gerar Ordem de Serviço</h2>
-    <div class="row3">
-      <div class="row">
-        <div id="osDisplay" style="font-size:18px;font-weight:bold;">
-          OS #
-        </div>
-        <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
-      </div>
-      <div class="row">
-        <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
-        <datalist id="listaClientes"></datalist>
-        <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
-        <input type="datetime-local" id="prazo" step="300" required>
-      </div>
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 45%;
-  text-align: center;">DESCRITIVO</th>
-          <th style="width: 15%;
-  text-align: center;">TAMANHO</th>
-
-          <th style="width: 7%;
-  text-align: center;">QUANT.</th>
-          <th style="width: 12%;
-  text-align: center;">VALOR UN</th>
-          <th style="width: 12%;
-  text-align: center;">VALOR TOTAL</th>
-          <th style="width: 5%;"> </th>
-        </tr>
-      </thead>
-      <tbody id="itensTable">
-        <tr class="item">
-          <td>
-            <select class="material" onchange="aplicarValor(this)"
-              style="display: flex; gap: 10px; align-items: center; justify-content: center;">
-              <option value="">Produtos/Serviços</option>
-            </select>
-          </td>
-          <td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
-            <label>Largura<input type="number" class="largura" value="100"
-                style="width: 60px; margin-left: 5px;"></label>
-            <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
-          </td>
-          <td><input type="number" class="Quantidade" value="1"></td>
-          <td><input type="number" class="valor"></td>
-          <td><input class="total" readonly></td>
-          <td><button onclick="remover(this)">X</button></td>
-        </tr>
-      </tbody>
-    </table>
-    <button onclick="addItem()">+ Item</button>
-
-    <br><br>
-    <b style="display: flex; align-items: center; gap: 10px; justify-content: center;">Total OS:
-      <input type="text" id="totalOS" readonly>
-      <button onclick="abrirRecibo()" style="margin-left:10px;">Gerar Recibo</button>
-    </b>
-    <br><br>
-    <div style="text-align: center; margin-bottom: 20px; font-size: 18px;">
-      <div id="preview"></div>
-      <label class="upload-box">
-        <input type="file" id="layoutUpload" accept="image/png,.png"
-          style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;" hidden>
-        <div class="upload-content">
-          <span class="icon">📂</span>
-          <span class="text">Selecione seu arquivo</span>
-        </div>
-      </label>
-
-    </div>
-    <br><br>
-    <button onclick="salvarEgerar()">Gerar PDF</button>
-
-    <div id="loader" style="display: none;">
-      <div
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999;">
-        <div style="background: #fff; padding: 20px 30px; border-radius: 8px; text-align: center;">
-          <div class="loader"
-            style="border: 6px solid #f3f3f3; border-top: 6px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;">
-          </div>
-        </div>
-      </div>
-      <style>
-        @keyframes spin {
-          0% {
-            transform: rotate(0deg);
-          }
-
-          100% {
-            transform: rotate(360deg);
-          }
-        }
-      </style>
-    </div>
-
-    <script>
-
-      let clientesCache = [];
-
-      // Carrega a lista de clientes do servidor e preenche o autocomplete.
-      async function carregarClientes() {
-        const res = await fetch(
-          "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getClientes"
-        );
-
-        const json = await res.json();
-
-        if (!json.success) {
-          console.error("Erro ao carregar clientes");
-          return;
-        }
-
-        clientesCache = json.clientes;
-
-        const datalist = document.getElementById("listaClientes");
-        datalist.innerHTML = "";
-
-        clientesCache.forEach(c => {
-          const opt = document.createElement("option");
-          opt.value = c.nome;          // 👈 aparece no autocomplete
-          opt.dataset.contato = c.contato;
-          datalist.appendChild(opt);
-        });
-      }
-
-      document.getElementById("client").addEventListener("change", () => {
-        const nome = document.getElementById("client").value;
-
-        const cliente = clientesCache.find(c => c.nome === nome);
-
-        if (cliente) {
-          document.getElementById("contact").value = cliente.contato || "";
-        }
-
-        formatarContato(document.getElementById("contact"));
-
-      });
-
-
-      carregarClientes();
-
-      // Cria uma nova linha de item na tabela.
-      function addItem() {
-        const tr = document.createElement("tr")
-        tr.className = "item"
-        tr.innerHTML = `
-<td>
-  <select class="material" onchange="aplicarValor(this)" style="display: flex; gap: 10px; align-items: center; justify-content: center;" >
-    <option value="">Produtos/Serviços</option>
-    <optgroup label="BOBINAS"><option value="PAPEL 150cm" data-valor="25" data-valor-terceiro="20">PAPEL 150cm</option><option value="LONA" data-valor="70" data-valor-terceiro="45">LONA</option><option value="IMPRESSÃO NO ADESIVO PROFISSIONAL" data-valor="90" data-valor-terceiro="45">IMPRESSÃO NO ADESIVO PROFISSIONAL</option><option value="IMPRESSÃO NO ADESIVO COMUM" data-valor="70" data-valor-terceiro="35">IMPRESSÃO NO ADESIVO COMUM</option><option value="IMPRESSÃO EM ADESIVO PERFURADO 106" data-valor="110" data-valor-terceiro="90">IMPRESSÃO EM ADESIVO PERFURADO 106</option><option value="BRANCO PROFISSIONAL 127cm Não impresso" data-valor="50" data-valor-terceiro="45">BRANCO PROFISSIONAL 127cm Não impresso</option><option value="BRANCO PROFISSIONAL 106cm Não impresso" data-valor="35" data-valor-terceiro="30">BRANCO PROFISSIONAL 106cm Não impresso</option><option value="BRANCO COMUM 127cm Não impresso" data-valor="40" data-valor-terceiro="35">BRANCO COMUM 127cm Não impresso</option><option value="BRANCO COMUM 106cm Não impresso" data-valor="30" data-valor-terceiro="25">BRANCO COMUM 106cm Não impresso</option><option value="CARTELA DE ADESIVOS 5X5 350 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 5X5 350 unidades</option><option value="CARTELA DE ADESIVOS 4X4 600 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 4X4 600 unidades</option><option value="CARTELA DE ADESIVOS 3X3 1000 unidades" data-valor="90" data-valor-terceiro="0">CARTELA DE ADESIVOS 3X3 1000 unidades</option><option value="HOLOGRÁFICO 122cm" data-valor="100" data-valor-terceiro="70">HOLOGRÁFICO 122cm</option><option value="MASCARA TRANSFERENCIA" data-valor="25" data-valor-terceiro="20">MASCARA TRANSFERENCIA</option><option value="MASCARA NEGRA" data-valor="30" data-valor-terceiro="25">MASCARA NEGRA</option><option value="BANNER" data-valor="90" data-valor-terceiro="0">BANNER</option><option value="ADESIVO VINIL VERMELHO RUBI" data-valor="100" data-valor-terceiro="80">ADESIVO VINIL VERMELHO RUBI</option><option value="ADESIVO VINIL VERMELHO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL VERMELHO</option><option value="ADESIVO VINIL VERDE LIMÃO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL VERDE LIMÃO</option><option value="ADESIVO VINIL TRANS 127" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL TRANS 127</option><option value="ADESIVO VINIL TRANS 106" data-valor="30" data-valor-terceiro="25">ADESIVO VINIL TRANS 106</option><option value="ADESIVO VINIL PRETO FOSCO" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL PRETO FOSCO</option><option value="ADESIVO VINIL PRETO BRILHOSO" data-valor="45" data-valor-terceiro="35">ADESIVO VINIL PRETO BRILHOSO</option><option value="ADESIVO VINIL PRATA" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL PRATA</option><option value="ADESIVO VINIL GRAFITE" data-valor="45" data-valor-terceiro="40">ADESIVO VINIL GRAFITE</option><option value="ADESIVO VINIL BLACK PIANO" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL BLACK PIANO</option><option value="ADESIVO VINIL 4D CARBON" data-valor="65" data-valor-terceiro="50">ADESIVO VINIL 4D CARBON</option><option value="ADESIVO TIJOLOS" data-valor="65" data-valor-terceiro="50">ADESIVO TIJOLOS</option><option value="ADESIVO RIPADO" data-valor="65" data-valor-terceiro="50">ADESIVO RIPADO</option><option value="ADESIVO JATEADO TRANS" data-valor="35" data-valor-terceiro="28">ADESIVO JATEADO TRANS</option><option value="ADESIVO AMADEIRADO" data-valor="65" data-valor-terceiro="50">ADESIVO AMADEIRADO</option></optgroup>
-    <optgroup label="PAPELARIA"><option value="ARTE" data-valor="20" data-valor-terceiro="0">ARTE</option><option value="CARTÃO DE VISITA Papel Cartão 4X1" data-valor="70" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão 4X1</option><option value="CARTÃO DE VISITA Papel Cartão 4X4" data-valor="90" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão 4X4</option><option value="CARTÃO DE VISITA Papel Cartão FRONTAL" data-valor="60" data-valor-terceiro="0">CARTÃO DE VISITA Papel Cartão FRONTAL</option><option value="IMPRESSÃO EM PAPEL  CARTÃO 01 A3" data-valor="12" data-valor-terceiro="6">IMPRESSÃO EM PAPEL  CARTÃO 01 A3</option><option value="IMPRESSÃO EM PAPEL  COUCHÊ A4" data-valor="12" data-valor-terceiro="6">IMPRESSÃO EM PAPEL  COUCHÊ A4</option><option value="IMPRESSÃO EM PAPEL ADESIVO FOTOGRÁFICO A4" data-valor="8" data-valor-terceiro="8">IMPRESSÃO EM PAPEL ADESIVO FOTOGRÁFICO A4</option><option value="IMPRESSÃO EM PAPEL CARTÃO 01 A4" data-valor="8" data-valor-terceiro="4">IMPRESSÃO EM PAPEL CARTÃO 01 A4</option><option value="IMPRESSÃO EM PAPEL COUCHÊ A3" data-valor="14" data-valor-terceiro="7">IMPRESSÃO EM PAPEL COUCHÊ A3</option><option value="IMPRESSÃO EM PAPEL FOTOGRÁFICO A4" data-valor="6" data-valor-terceiro="3">IMPRESSÃO EM PAPEL FOTOGRÁFICO A4</option><option value="IMPRESSÃO EM PAPEL SULFITE A4" data-valor="2" data-valor-terceiro="1">IMPRESSÃO EM PAPEL SULFITE A4</option><option value="PULSEIRAS DE FESTA 100 Unidades" data-valor="90" data-valor-terceiro="90">PULSEIRAS DE FESTA 100 Unidades</option><option value="ENCADERNAÇÃO" data-valor="15" data-valor-terceiro="15">ENCADERNAÇÃO</option><option value="BLOCOS PRA RIFA ENUMERADOS 100UN" data-valor="10" data-valor-terceiro="0">BLOCOS PRA RIFA ENUMERADOS 100UN</option></optgroup>
-    <optgroup label="PLACAS"><option value="ACRILICO TRANSPARENTE" data-valor="800" data-valor-terceiro="0">ACRILICO TRANSPARENTE</option><option value="PLACA PIX ADESIVADA 10x15" data-valor="50" data-valor-terceiro="0">PLACA PIX ADESIVADA 10x15</option><option value="PS ADESIVADO" data-valor="300" data-valor-terceiro="0">PS ADESIVADO</option><option value="PVC EXPANDIDO" data-valor="400" data-valor-terceiro="0">PVC EXPANDIDO</option><option value="PLACA E PS 2mm" data-valor="200" data-valor-terceiro="0">PLACA E PS 2mm</option><option value="PLACA EM ACM" data-valor="500" data-valor-terceiro="0">PLACA EM ACM</option><option value="MEDALHAS 5X5cm" data-valor="8" data-valor-terceiro="0">MEDALHAS 5X5cm</option><option value="TROFÉU 26cm" data-valor="50" data-valor-terceiro="0">TROFÉU 26cm</option><option value="TROFÉU 21cm" data-valor="30" data-valor-terceiro="0">TROFÉU 21cm</option><option value="TROFÉU 18cm" data-valor="25" data-valor-terceiro="0">TROFÉU 18cm</option></optgroup>
-    <optgroup label="SERRALHERIA"><option value="CAVALETE 70x100" data-valor="250" data-valor-terceiro="0">CAVALETE 70x100</option><option value="TOTEM 80X200cm" data-valor="400" data-valor-terceiro="0">TOTEM 80X200cm</option><option value="PLACA EM LONA" data-valor="150" data-valor-terceiro="0">PLACA EM LONA</option><option value="TINTA BRANCO NEVE" data-valor="95" data-valor-terceiro="0">TINTA BRANCO NEVE</option><option value="MASSA ACRÍLICA" data-valor="95" data-valor-terceiro="0">MASSA ACRÍLICA</option><option value="MASSA CORRIDA" data-valor="70" data-valor-terceiro="0">MASSA CORRIDA</option></optgroup>
-    <optgroup label="SERVICOS"><option value="RETIRADA DE ADESIVO" data-valor="15" data-valor-terceiro="0">RETIRADA DE ADESIVO</option><option value="APLICAÇÃO DE ADESIVO" data-valor="20" data-valor-terceiro="0">APLICAÇÃO DE ADESIVO</option><option value="APLICAÇÃO DE ADESIVO EM ALTURA" data-valor="50" data-valor-terceiro="0">APLICAÇÃO DE ADESIVO EM ALTURA</option><option value="DESLOCAMENTO POR KM" data-valor="2" data-valor-terceiro="0">DESLOCAMENTO POR KM</option></optgroup> 
-  </select>
-</td>
-<td style="display: flex; gap: 10px; align-items: center; justify-content: center;">
-  <label>Largura<input type="number" class="largura" value="100" style="width: 60px; margin-left: 5px;"></label>
-  <label>Altura<input type="number" class="altura" value="100" style="width: 60px; margin-left: 5px;"></label>
-</td>
-<td><input type="number" class="Quantidade" value="1"></td>
-<td><input type="number" class="valor"></td>
-<td><input class="total" readonly></td>
-<td><button onclick="remover(this)">X</button></td>`
-        document.getElementById("itensTable").appendChild(tr)
-        calcular()
-        // Preenche o novo select com os materiais disponíveis
-        const select = tr.querySelector("select.material");
-        if (select) {
-          select.innerHTML = `<option value="">Produtos/Serviços</option>`;
-
-          materiaisCache.forEach(mat => {
-            const opt = document.createElement("option");
-            opt.dataset.nome = mat.nome;
-            opt.textContent = mat.nome;
-            opt.dataset.valor = mat.valorFinal;
-            opt.dataset.valorTerceiro = mat.valorTerceiro;
-
-            select.appendChild(opt);
-          });
-
-          select.dataset.carregado = "1"; // 👈 marca como preenchido
-        }
-      }
-
-      function FormatarDataHora(input) {
-        let valor = input.value.replace(/\D/g, "");
-
-        if (valor.length > 8) {
-          valor = valor.substring(0, 8);
-        }
-
-        if (valor.length >= 5) {
-          valor = valor.replace(/^(\d{2})(\d{2})(\d{0,4})/, "$1/$2/$3");
-        } else if (valor.length >= 3) {
-          valor = valor.replace(/^(\d{2})(\d{0,2})/, "$1/$2");
-        }
-
-        input.value = valor;
-      }
-
-      // Formata o telefone com máscara brasileira.
-      function formatarContato(input) {
-        // remove tudo que não for número
-        let valor = input.value.replace(/\D/g, "");
-
-        // limita a 11 dígitos (DDD + celular)
-        valor = valor.substring(0, 11);
-
-        if (valor.length <= 10) {
-          // telefone fixo
-          valor = valor.replace(
-            /^(\d{2})(\d{4})(\d{0,4})/,
-            "($1) $2-$3"
-          );
-        } else {
-          // celular
-          valor = valor.replace(
-            /^(\d{2})(\d{5})(\d{0,4})/,
-            "($1) $2-$3"
-          );
-        }
-
-        input.value = valor;
-      }
-
-      // Remove o item selecionado e recalcula o total.
-      function remover(btn) {
-        btn.closest("tr").remove()
-        calcular()
-      }
-
-      // Valida clientes e contatos antes de salvar e gerar o PDF.
-      async function salvarEgerar() {
-        loadAnimation();
-        const client = document.getElementById("client").value.trim();
-        const contact = document.getElementById("contact").value.trim();
-        const prazo = document.getElementById("prazo");
-
-        if (!client || !contact || !prazo.value.trim()) {
-          alert("Cliente, contato e Prazo são obrigatórios.");
-          return; // ❌ não salva e não gera PDF
-        }
-
-        await salvarOS(); // só chega aqui se passou na validação
-        console.timeEnd("salvarOS");
-        gerarPDF();
-      }
-
-      // Arredonda qualquer valor para o múltiplo de 5 mais próximo.
-      function arredondarParaCinco(valor) {
-        return Math.ceil(valor / 5) * 5;
-      }
-
-      const input = document.getElementById("layoutUpload");
-      const preview = document.getElementById("preview");
-      const limiteMB = 5 * 1024 * 1024; // 5MB em bytes
-
-      // Controla o upload do layout e exibe preview da imagem selecionada.
-      input.addEventListener("change", () => {
-        preview.innerHTML = "";
-        const file = input.files[0];
-        if (!file) return;
-
-        // Verifica o tamanho do arquivo
-        if (file.size > limiteMB) {
-          alert("O arquivo excede o limite de 5MB.");
-          input.value = "";
-          return;
-        }
-
-        // 🖼️ Imagem
-        if (file.type === "image/png") {
-          const img = document.createElement("img");
-          img.src = URL.createObjectURL(file);
-          preview.appendChild(img);
-        }
-        // 📄 PDF
-        else if (file.type === "application/pdf") {
-          preview.innerHTML = "📄 PDF selecionado";
-        } else {
-          alert("Formato inválido");
-          input.value = "";
-        }
-      });
-
-      // Reduz a imagem para tornar o envio mais leve.
-      async function reduzirImagem(file) {
-        console.time("reduzirImagem");
-        return new Promise((resolve) => {
-          const img = new Image();
-          const reader = new FileReader();
-
-          reader.onload = e => {
-            img.src = e.target.result;
-          };
-
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-
-            canvas.width = img.width / 2;
-            canvas.height = img.height / 2;
-
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            resolve(canvas.toDataURL("image/png", 0.7));
-          };
-          console.timeEnd("reduzirImagem");
-
-          reader.readAsDataURL(file);
-        });
-      }
-
-
-
-      // Recalcula os totais da OS sempre que os campos de item mudam.
-      function calcular() {
-        let soma = 0;
-
-        document.querySelectorAll(".item").forEach(r => {
-          let largura = +r.querySelector(".largura").value || 0;
-          let altura = +r.querySelector(".altura").value || 0;
-          let qtd = +r.querySelector(".Quantidade").value || 1;
-          let valor = +r.querySelector(".valor").value || 0;
-
-          let area = (largura / 100) * (altura / 100);
-          let totalItem = area * qtd * valor;
-
-          // 🔹 MOSTRA O TOTAL REAL DO ITEM (SEM ARREDONDAR)
-          r.querySelector(".total").value = totalItem.toFixed(2);
-
-          soma += totalItem;
-        });
-
-        // ✅ ARREDONDA SÓ NO FINAL
-        const totalFinal = arredondarParaCinco(soma);
-
-        document.getElementById("totalOS").value =
-          "R$ " + totalFinal.toFixed(2);
-      }
-      document.getElementById("itensTable").addEventListener("input", calcular);
-
-      // Converte um arquivo para Base64, se necessário.
-      async function arquivoParaBase64(file) {
-        console.time("arquivoParaBase64");
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-          console.timeEnd("arquivoParaBase64");
-        });
-      }
-
-      // Salva a OS com dados do cliente, layout e materiais.
-      async function salvarOS() {
-        console.time("salvarOS");
-        const client = document.getElementById("client").value.trim();
-        const contact = document.getElementById("contact").value.trim();
-
-        if (!client || !contact) {
-          alert("Cliente e contato são obrigatórios");
-          return null;
-        }
-
-        const layoutFile = document.getElementById("layoutUpload").files[0];
-        let layoutFileName = "";
-        let layoutBase64 = "";
-
-        if (layoutFile) {
-          layoutFileName = layoutFile.name;
-          layoutBase64 = await reduzirImagem(layoutFile);
-          console.timeEnd("reduzirImagem");
-        }
-
-        // 📦 materiais
-        const materiais = [];
-        document.querySelectorAll(".item").forEach(r => {
-          materiais.push({
-            quantidade: Number(r.querySelector(".Quantidade")?.value || 0),
-            materialId: Number(r.querySelector(".material")?.value || 0),
-            materialNome: r.querySelector(".material").selectedOptions[0]?.textContent || "",
-            largura: Number(r.querySelector(".largura")?.value || 0),
-            altura: Number(r.querySelector(".altura")?.value || 0)
-          });
-        });
-
-
-        // 💰 total
-        let soma = 0;
-        document.querySelectorAll(".total").forEach(t => {
-          soma += Number(t.value) || 0;
-        });
-
-        const payload = {
-          action: "salvarOS",
-          token: localStorage.getItem("token") || "",
-          name: localStorage.getItem("name") || "",
-          client,
-          contact,
-          prazo: document.getElementById("prazo").value,
-          total: arredondarParaCinco(soma),
-          layoutFileName,
-          layoutBase64,
-          materiais
-        };
-
-        console.log("PAYLOAD ENVIADO:", JSON.stringify(payload, null, 2));
-
-        const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
-
-        console.time("fetchOS");
-
-        const res = await fetch(url, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
-
-        console.timeEnd("fetchOS");
-
-        console.time("jsonOS");
-
-        const j = await res.json();
-
-        console.timeEnd("jsonOS");
-
-
-        if (!j.success) {
-          alert(j.message || "Erro ao salvar OS");
-          return null;
-        }
-
-        console.log("OS criada:", j.os);
-
-        numeroOS = j.os; // ✅ agora nunca vem undefined
-        return j.os;
-      }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-    <script>
-
-      let layoutImg = null;
-      let layoutURL = null;
-
-      document.getElementById("layoutUpload").addEventListener("change", function () {
-        const file = this.files[0];
-        if (!file) return;
-
-        if (file.type !== "image/png") {
-          alert("Apenas PNG");
-          this.value = "";
-          return;
-        }
-
-        // limpa imagem anterior
-        if (layoutURL) URL.revokeObjectURL(layoutURL);
-
-        layoutURL = URL.createObjectURL(file);
-        layoutImg = new Image();
-        layoutImg.src = layoutURL;
-      });
-
-      function gerarQRCodeCanvas(texto, size = 120) {
-        return new Promise(resolve => {
-          const div = document.createElement("div");
-
-          new QRCode(div, {
-            text: texto,
-            width: size,
-            height: size,
-            correctLevel: QRCode.CorrectLevel.M
-          });
-
-          setTimeout(() => {
-            const canvas = div.querySelector("canvas");
-            resolve(canvas);
-          }, 50);
-        });
-      }
-
-      function formatarPrazo(valor) {
-        if (!valor) return "";
-
-        const [data, hora] = valor.split("T");
-        const [ano, mes, dia] = data.split("-");
-
-        return `${dia}/${mes}/${ano} ${hora}`;
-      }
-
-      async function gerarPDF() {
-        console.log("PDF iniciou");
-        console.time("gerarPDF");
-        const { jsPDF } = window.jspdf
-        const pdf = new jsPDF({
-          compress: true
-        });
-
-        /* ======================
-           PÁGINA 1 — ORDEM DE SERVIÇO
-        ====================== */
-
-        pdf.addImage("../Doc/MODELO02.jpg", "JPEG", 0, 0, 215, 297)
-
-        pdf.setFont("helvetica", "bold")
-        pdf.setTextColor(0, 0, 150)
-        pdf.setFontSize(12)
-        pdf.text(client.value, 45, 88)
-        pdf.text(contact.value, 35, 95)
-
-        let y = 119
-
-        document.querySelectorAll(".item").forEach(item => {
-          const desc = item.querySelector(".material")?.selectedOptions[0]?.textContent || ""
-          const largura = item.querySelector(".largura")?.value || ""
-          const altura = item.querySelector(".altura")?.value || ""
-
-          const texto = `${desc} ${largura}x${altura}`.trim()
-
-          if (texto) {
-            pdf.text(texto, 13, y)
-            y += 7
-          }
-
-          const qtdRaw = item.querySelector(".Quantidade")?.value || "0";
-          const qtd = qtdRaw.toString().padStart(2, "0");
-
-          pdf.text(qtd, 163, y - 7); // 👈 AGORA APARECE (01, 02, etc)
-          const valorRaw = item.querySelector(".valor")?.value || "0";
-          const valor = Number(valorRaw.replace(",", "."));
-
-          const totalItem = Number(qtd) * Number(valor) * (Number(largura) / 100) * (Number(altura) / 100);
-
-          if (!isNaN(valor)) {
-            pdf.text("R$ " + valor.toFixed(2), 134, y - 7);
-          }
-
-          if (!isNaN(totalItem)) {
-            pdf.text("R$ " + totalItem.toFixed(2), 181, y - 7);
-          }
-        })
-
-        pdf.text(totalOS.value, 179, 174)
-
-        pdf.setFontSize(14)
-        pdf.text(String(numeroOS), 23, 75)
-        pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75)
-        pdf.text(formatarPrazo(prazo.value), 140, 75);
-
-        pdf.setFontSize(10)
-        pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289)
-
-        pdf.setFontSize(16)
-        pdf.text(localStorage.getItem("name") || "", 40, 282)
-
-        desenharImagem01(pdf);
-
-
-
-        async function desenharImagem01(pdf) {
-          let alturaImg = 70;
-          let larguraImg = alturaImg * (layoutImg.width / layoutImg.height);
-
-          if (larguraImg > 170) {
-            const scale = 170 / larguraImg;
-            larguraImg = 170;
-            alturaImg *= scale;
-          }
-
-          if (larguraImg < 20) {
-            larguraImg = 20;
-            alturaImg = larguraImg * (layoutImg.height / layoutImg.width);
-          }
-
-          const x = (210 - larguraImg) / 2;
-          pdf.addImage(layoutImg, "PNG", x, 196, larguraImg, alturaImg);
-          await gerarPagina2(pdf);
-        }
-
-        function rotacionarImagem(imgOriginal) {
-
-          return new Promise((resolve) => {
-
-            const canvas = document.createElement("canvas");
-            const ctx = canvas.getContext("2d");
-
-            canvas.width = imgOriginal.height;
-            canvas.height = imgOriginal.width;
-
-            ctx.translate(canvas.width, 0);
-            ctx.rotate(Math.PI / 2);
-
-            ctx.drawImage(imgOriginal, 0, 0);
-
-            const novaImg = new Image();
-
-            novaImg.onload = () => resolve(novaImg);
-
-            novaImg.src = canvas.toDataURL("image/png");
-
-          });
-
-        }
-        async function desenharImagem02(pdf) {
-
-          const areaX = 10;
-          const areaY = 7;
-          const areaW = 115;
-          const areaH = 215;
-
-          let img = layoutImg;
-
-          // gira em canvas nos dois casos se for horizontal ou se for quadrado
-          if (img.width >= img.height) {
-            img = await rotacionarImagem(img);
-          }
-
-          const imgW = img.width;
-          const imgH = img.height;
-
-          const scale = Math.min(
-            areaW / imgW,
-            areaH / imgH
-          );
-
-          const drawW = imgW * scale;
-          const drawH = imgH * scale;
-
-          const x = areaX + (areaW - drawW) / 2;
-          const y = areaY + (areaH - drawH) / 2;
-
-          pdf.addImage(
-            img,
-            "PNG",
-            x,
-            y,
-            drawW,
-            drawH
-          );
-        }
-
-        /* ======================
-           FUNÇÃO INTERNA — PÁGINA 2
-        ====================== */
-        async function gerarPagina2(pdf) {
-
-          const materiais = [];
-          document.querySelectorAll(".item").forEach(r => {
-            const qtd = Number(r.querySelector(".Quantidade")?.value || 0);
-            const mat = r.querySelector(".material")?.selectedOptions[0]?.textContent || "";
-            const alt = r.querySelector(".altura")?.value || "";
-            const lar = r.querySelector(".largura")?.value || "";
-
-            if (mat) {
-              materiais.push(`(x${qtd}) ${mat} ${lar}x${alt}`);
-            }
-          });
-          const nomeCliente = document.getElementById("client").value;
-          const contatoCliente = document.getElementById("contact").value;
-
-
-
-          const urlWhats =
-            `https://quodlibetical-nonaddicted-devorah.ngrok-free.dev/html/impressor.html?os=${numeroOS}`;
-
-          pdf.addPage();
-
-          const fundo = new Image();
-
-          fundo.src = "../Doc/LAYOUT02.jpg?v=" + Date.now();
-
-          await fundo.decode();
-
-          pdf.addImage(fundo, "JPEG", 0, 0, 210, 297);
-
-          // QR CODE
-          const qrCanvas = await gerarQRCodeCanvas(urlWhats, 120);
-          pdf.addImage(qrCanvas, "PNG", 144, 176, 30, 30);
-
-          // IDENTIFICAÇÃO
-          pdf.setFontSize(14);
-
-          pdf.text(String(numeroOS), 185, 12, { angle: 270 });
-
-          pdf.text(new Date().toLocaleDateString("pt-BR"),
-            185, 85, { angle: 270 });
-
-          pdf.text(formatarPrazo(prazo.value),
-            185, 139, { angle: 270 });
-
-          // CLIENTE E CONTATO
-          pdf.text(nomeCliente, 163, 58, { angle: 270 });
-          pdf.text(contatoCliente, 152, 43, { angle: 270 });
-
-          // TEXTO DO QR CODE
-          pdf.setFontSize(10);
-          pdf.text("CONFIRMAR ENTREGA", 159, 215, {
-            align: "center"
-          });
-
-          await desenharImagem02(pdf);
-
-          console.time("pdf.output");
-          
-          const blobA4 = pdf.output("blob");
-
-          // Converte as duas páginas para A5 retrato, mantendo o layout proporcional.
-          const bytesA4 = await blobA4.arrayBuffer();
-          const originalA4 = await PDFLib.PDFDocument.load(bytesA4);
-          const documentoA5 = await PDFLib.PDFDocument.create();
-          const paginasA4 = await documentoA5.embedPages(originalA4.getPages());
-          const larguraA5 = 148 * 72 / 25.4;
-          const alturaA5 = 210 * 72 / 25.4;
-
-          paginasA4.forEach(paginaOriginal => {
-            const paginaA5 = documentoA5.addPage([larguraA5, alturaA5]);
-            const escala = Math.min(
-              larguraA5 / paginaOriginal.width,
-              alturaA5 / paginaOriginal.height
-            );
-            const largura = paginaOriginal.width * escala;
-            const altura = paginaOriginal.height * escala;
-            paginaA5.drawPage(paginaOriginal, {
-              x: (larguraA5 - largura) / 2,
-              y: (alturaA5 - altura) / 2,
-              width: largura,
-              height: altura
-            });
-          });
-
-          const bytesA5 = await documentoA5.save();
-          const blobA5 = new Blob([bytesA5], { type: "application/pdf" });
-
-          // Salva a ordem de serviço com duas páginas A5.
-          const link = document.createElement("a");
-          const urlA5 = URL.createObjectURL(blobA5);
-          link.href = urlA5;
-          link.download = `ORDEM_DE_SERVIÇO_${numeroOS}_${nomeCliente}_A5.pdf`;
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(urlA5), 60000);
-
-          // Imprime as três páginas A5: OS, OS, layout.
-          await duplicarPagina1ParaImpressao(blobA5);
-        }
-
-        async function duplicarPagina1ParaImpressao(pdfBlob) {
-          const bytes = await pdfBlob.arrayBuffer();
-          const original = await PDFLib.PDFDocument.load(bytes);
-          const novoPDF = await PDFLib.PDFDocument.create();
-          const paginas = await novoPDF.copyPages(original, [0, 0, 1]);
-          paginas.forEach(pagina => novoPDF.addPage(pagina));
-          const pdfFinal = await novoPDF.save();
-          const blobFinal = new Blob([pdfFinal], { type: "application/pdf" });
-          await enviarParaImpressao(blobFinal);
-        }
-
-
-
-        async function enviarParaImpressao(pdfBlob) {
-          console.time("impressao");
-
-          const printerName = "FRENTE"; // 🔥 NOME DA IMPRESSORA AQUI
-
-          console.log("file", pdfBlob, "imprima.pdf");
-          console.log("Impressora:", printerName);
-
-          const formData = new FormData();
-          formData.append("file", pdfBlob, `OS_${numeroOS}.pdf`);
-          formData.append("printer", "FRENTE"); // 🔥 ALTERAR AQUI
-          formData.append("copies", 1);
-
-          try {
-            await fetch("https://10.0.1.230:3000/print", {
-              method: "POST",
-              body: formData
-            });
-            console.timeEnd("impressao");
-            hideAnimation();
-
-          } catch (error) {
-            console.timeEnd("impressao");
-            hideAnimation();
-            console.error("Erro ao imprimir:", error);
-            alert("Erro ao enviar para impressora");
-          }
-
-          setTimeout(() => {
-            location.reload();
-          }, 3000);
-        }
-
-      }
-
-
-
-      function aplicarValor(select) {
-        const tr = select.closest("tr");
-        if (!tr) return;
-
-        const opt = select.selectedOptions[0];
-        if (!opt) return;
-
-        const modo = document.getElementById("modoPreco")?.value || "final";
-        let valor = modo === "terceiro"
-          ? Number(opt.dataset.valorTerceiro) || 0
-          : Number(opt.dataset.valor) || 0;
-
-        tr.querySelector(".valor").value = valor.toFixed(0);
-        calcular();
-      }
-
-      let descritivoCache = "";
-
-      function abrirRecibo() {
-        document.getElementById("rClient").innerText =
-          document.getElementById("client").value;
-
-        document.getElementById("rTotalOS").innerText =
-          document.getElementById("totalOS").value;
-
-        document.getElementById("rDescritivo").innerText =
-          document.getElementById("descritivo").value;
-
-        const hoje = new Date();
-        document.getElementById("rData").innerText =
-          hoje.toLocaleDateString("pt-BR");
-
-        document.getElementById("reciboFundo").style.display = "block";
-      }
-
-      function fecharRecibo() {
-        document.getElementById("reciboFundo").style.display = "none";
-      }
-
-
-      // chama ao carregar a página
-      carregarMateriais();
-    </script>
-    <script>
-      setInterval(() => {
-        location.reload();
-      }, 900000); // 900000ms = 15 minutos
-
-
-
-      function loadAnimation() {
-        const loader = document.getElementById("loader");
-        loader.style.display = "block";
-      }
-      function hideAnimation() {
-        const loader = document.getElementById("loader");
-        loader.style.display = "none";
-      }
-    </script>
-
+    mostrarLoader("Gerando PDF e enviando para impressão…");
+    const impresso = await gerarPDF(osSalva ? coletarItens() : itens);
+    toast(impresso ? `O.S. #${numeroOS} salva. PDF gerado e enviado para impressão.` : `O.S. #${numeroOS} salva e PDF baixado, mas a impressora não respondeu. Imprima o PDF baixado.`);
+  } catch (e) {
+    console.error(e);
+    toast((e.message || "Ocorreu um erro ao gerar a ordem.") + (osSalva ? ` A O.S. #${numeroOS} já foi salva; toque em "Gerar PDF novamente".` : ""));
+  } finally { esconderLoader(); btn.disabled = false; }
+}
+$("btnGerar").onclick = salvarEGerar;
+$("btnNova").onclick = () => location.reload();
+
+
+/* ===== CARREGAR DADOS DE UM ORÇAMENTO (?orc=NUMERO) ===== */
+const ORC_ID = new URLSearchParams(location.search).get("orc");
+const normTxt = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+// "2x Banner 50x80" / "• 1x LONA (100x200)" -> { q, nome, l, a }
+function parseItensOrc(texto) {
+  return String(texto || "").split(/\n+/).map(l => l.replace(/^[\s•\-]+/, "").trim()).filter(Boolean).map(l => {
+    let q = 1, resto = l;
+    const mq = resto.match(/^(\d+)\s*x\s+(.*)$/i);
+    if (mq) { q = Number(mq[1]); resto = mq[2]; }
+    let larg = 100, alt = 100;
+    const mm = resto.match(/^(.*?)\s*\(?(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\)?$/i);
+    if (mm) { resto = mm[1]; larg = parseFloat(mm[2].replace(",", ".")); alt = parseFloat(mm[3].replace(",", ".")); }
+    return { q, nome: resto.trim(), l: larg, a: alt };
+  });
+}
+
+// Procura o material no catálogo: nome igual primeiro, depois nome parecido
+function acharMaterial(nome) {
+  const n = normTxt(nome); if (!n) return null;
+  return materiais.find(m => normTxt(m.nome) === n)
+      || materiais.find(m => normTxt(m.nome).includes(n) || n.includes(normTxt(m.nome)))
+      || null;
+}
+
+async function carregarOrcamento() {
+  if (!ORC_ID) return;
+  try {
+    const j = await json(API + "?action=getOrcamentos");
+    if (!j.success) throw new Error(j.message || "falha ao buscar orçamentos");
+    const o = (j.orcamentos || []).find(x => String(x.id) === String(ORC_ID));
+    if (!o) throw new Error("orçamento #" + ORC_ID + " não encontrado");
+
+    // Cliente (o evento "change" já escolhe a tabela de preço do cliente cadastrado)
+    $("client").value = o.cliente || "";
+    $("client").dispatchEvent(new Event("change"));
+    if (o.contato) { $("contact").value = o.contato; formatarContato($("contact")); }
+
+    // Itens
+    const itens = parseItensOrc(o.materiais);
+    const naoAchados = [];
+    $("itens").innerHTML = "";
+    (itens.length ? itens : [null]).forEach(it => {
+      const row = addItem();
+      if (!it) return;
+      row.querySelector(".largura").value = it.l;
+      row.querySelector(".altura").value = it.a;
+      row.querySelector(".qtd").value = it.q;
+      const m = acharMaterial(it.nome);
+      if (m) { const sel = row.querySelector(".material"); sel.value = m.id; aplicarValor(sel); }
+      else naoAchados.push(it.nome);
+    });
+    calcular();
+
+    // Avisos para conferência
+    const msgs = [`Dados carregados do orçamento #${o.id}. Confira antes de gerar.`];
+    if (naoAchados.length) msgs.push("Selecione o produto manualmente em: " + naoAchados.join("; ") + ".");
+    if (Math.abs(T.final - o.valor) > 0.01) msgs.push(`Total do orçamento: ${brl(o.valor)} · total calculado aqui: ${brl(T.final)}.`);
+    $("aviso").style.display = "block";
+    $("aviso").textContent = msgs.join(" ");
+  } catch (e) {
+    console.error(e);
+    toast("Não foi possível carregar o orçamento: " + e.message);
+  }
+}
+/* ===== INÍCIO ===== */
+addItem();
+Promise.all([carregarMateriais(), carregarClientes(), obterUltimoNumeroOS()]).then(() => { calcular(); carregarOrcamento(); });// Atualiza só a lista de materiais a cada 15 min (sem recarregar a página, para não perder o que foi digitado)
+setInterval(() => carregarMateriais(true), 900000);
+</script>
 </body>
-
 </html>
