@@ -283,10 +283,10 @@
         margin-bottom: 20px;
       }
 
-      
+
 
       /* 🔹 ROW vira coluna */
-      
+
 
       .row-3 {
         flex-direction: column;
@@ -569,7 +569,7 @@
         <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
         <datalist id="listaClientes"></datalist>
         <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
-        <input type="datetime-local" id="prazo" placeholder="Prazo" required >
+        <input type="datetime-local" id="prazo" step="300" required>
       </div>
     </div>
 
@@ -961,12 +961,13 @@
           name: localStorage.getItem("name") || "",
           client,
           contact,
+          prazo: document.getElementById("prazo").value,
           total: arredondarParaCinco(soma),
           layoutFileName,
           layoutBase64,
-          materiais // 👈 JSON puro
-
+          materiais
         };
+
         console.log("PAYLOAD ENVIADO:", JSON.stringify(payload, null, 2));
 
         const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
@@ -1042,6 +1043,15 @@
         });
       }
 
+      function formatarPrazo(valor) {
+        if (!valor) return "";
+
+        const [data, hora] = valor.split("T");
+        const [ano, mes, dia] = data.split("-");
+
+        return `${dia}/${mes}/${ano} ${hora}`;
+      }
+
       async function gerarPDF() {
         console.log("PDF iniciou");
         console.time("gerarPDF");
@@ -1099,7 +1109,7 @@
         pdf.setFontSize(14)
         pdf.text(String(numeroOS), 23, 75)
         pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75)
-        pdf.text(String(prazo.value), 140, 75);
+        pdf.text(formatarPrazo(prazo.value), 140, 75);
 
         pdf.setFontSize(10)
         pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289)
@@ -1158,9 +1168,9 @@
         async function desenharImagem02(pdf) {
 
           const areaX = 10;
-          const areaY = 15;
-          const areaW = 100;
-          const areaH = 220;
+          const areaY = 7;
+          const areaW = 115;
+          const areaH = 215;
 
           let img = layoutImg;
 
@@ -1218,31 +1228,44 @@
             `https://quodlibetical-nonaddicted-devorah.ngrok-free.dev/html/impressor.html?os=${numeroOS}`;
 
           pdf.addPage();
-          pdf.addImage("../Doc/LAYOUT02.jpg", "JPEG", 0, 0, 215, 297);
-          pdf.rect(10, 20, 125, 240);
 
-          // 🔳 QR CODE
+          const fundo = new Image();
+
+          fundo.src = "../Doc/LAYOUT02.jpg?v=" + Date.now();
+
+          await fundo.decode();
+
+          pdf.addImage(fundo, "JPEG", 0, 0, 210, 297);
+
+          // QR CODE
           const qrCanvas = await gerarQRCodeCanvas(urlWhats, 120);
-          pdf.addImage(qrCanvas, "PNG", 147, 180, 31, 31);
+          pdf.addImage(qrCanvas, "PNG", 144, 176, 30, 30);
 
-          pdf.setFontSize(10);
-          pdf.text("Pedido pronto", 150, 279);
-
-          // TEXTOS LATERAIS
+          // IDENTIFICAÇÃO
           pdf.setFontSize(14);
-          pdf.text(nomeCliente, 166, 55, { angle: 270 });
-          pdf.text(contatoCliente, 155, 42, { angle: 270 });
-          pdf.text(String(numeroOS), 188, 24, { angle: 270 });
-          pdf.text(String(prazo.value), 150, 75);
-          
-          pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
-          console.log(layoutImg.width);
-          console.log(layoutImg.height);
-          console.log(layoutImg.complete);
+
+          pdf.text(String(numeroOS), 185, 12, { angle: 270 });
+
+          pdf.text(new Date().toLocaleDateString("pt-BR"),
+            185, 85, { angle: 270 });
+
+          pdf.text(formatarPrazo(prazo.value),
+            185, 139, { angle: 270 });
+
+          // CLIENTE E CONTATO
+          pdf.text(nomeCliente, 163, 58, { angle: 270 });
+          pdf.text(contatoCliente, 152, 43, { angle: 270 });
+
+          // TEXTO DO QR CODE
+          pdf.setFontSize(10);
+          pdf.text("CONFIRMAR ENTREGA", 159, 215, {
+            align: "center"
+          });
+
           await desenharImagem02(pdf);
 
           console.time("pdf.output");
-
+          
           const blobA4 = pdf.output("blob");
 
           // Converte as duas páginas para A5 retrato, mantendo o layout proporcional.

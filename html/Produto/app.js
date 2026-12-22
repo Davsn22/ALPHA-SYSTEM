@@ -4014,3 +4014,21 @@ function mostrarErroPix() {
     }
 
 }
+
+function arteSelecionada(input) {
+
+    const arquivo = input.files[0];
+    const label = document.getElementById("artFileLabel");
+    const status = document.getElementById("artFileStatus");
+
+    if (!arquivo) {
+        label.textContent = "📎 Anexar arte";
+        status.textContent = "";
+        return;
+    }
+
+    label.textContent = "🔄 Alterar arquivo";
+
+    status.textContent = "✅ " + arquivo.name;
+    status.style.color = "#22c55e";
+}
