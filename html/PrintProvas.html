@@ -1,0 +1,1206 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressão</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.1);
+        }
+
+        .header-img {
+            display: block;
+            margin: 0 auto 20px;
+            max-width: 100%;
+            height: auto;
+            cursor: pointer;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .section h2 {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        #printersList {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .printer-status {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .printer-status:has(input:checked) {
+            border: 2px solid #007bff;
+            background: #f0f8ff;
+        }
+
+        .printer-status input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .printer-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .printer-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .printer-stats {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-busy {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .upload-area {
+            border: 2px dashed #007bff;
+            border-radius: 6px;
+            padding: 30px;
+            min-height: 120px;
+            background: #f0f8ff;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            background: #e3f2fd;
+            border-color: #0056b3;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .file-list {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .file-item {
+            display: grid;
+            grid-template-columns:
+                minmax(150px,2fr)
+                repeat(3,minmax(95px,1fr))
+                minmax(100px,1fr)
+                100px;
+            gap: 10px;
+            align-items: center;
+            padding: 12px;
+            background: #f0f0f0;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .file-info {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .file-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .file-info small {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .config-group {
+            display: flex;
+            flex-direction: column;
+            font-size: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .config-group input,
+        .config-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .send-btn {
+            width: 100%;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            padding: 8px;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+        }
+
+        .history-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .history-table thead {
+            background: #007bff;
+            color: white;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        .history-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            display: block;
+        }
+
+        .printer-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 1000px) {
+            #printersList {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .file-item {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .file-info {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 12px;
+            }
+
+            #printersList {
+                grid-template-columns: 1fr;
+            }
+
+            .file-item {
+                grid-template-columns: 1fr;
+            }
+
+            .file-info {
+                grid-column: auto;
+            }
+
+            .history-table {
+                min-width: 750px;
+            }
+
+            .upload-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="../index.html">
+        <img
+            src="../img/HEAD.png"
+            class="header-img"
+            alt="Início"
+        >
+    </a>
+
+    <div class="main-grid">
+
+        <!-- IMPRESSORAS -->
+        <div class="section">
+            <h2>🖨️ Impressoras Disponíveis</h2>
+
+            <div id="printersList"></div>
+
+            <p class="printer-hint">
+                Impressoras ocupadas também podem receber
+                novos trabalhos para a fila de impressão.
+            </p>
+        </div>
+
+        <!-- UPLOAD -->
+        <div class="section">
+            <h2>📄 Programar Impressão</h2>
+
+            <div class="upload-area" id="uploadArea">
+                <p style="font-size:14px;color:#666;">
+                    📁 Arraste arquivos PDF aqui
+                    ou clique para selecionar
+                </p>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,application/pdf"
+                    multiple
+                >
+            </div>
+
+            <div
+                id="fileListContainer"
+                class="file-list"
+                style="display:none;"
+            >
+                <div id="fileList"></div>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <button
+                id="sendButton"
+                class="send-btn"
+                onclick="sendPrint()"
+            >
+                🚀 Enviar para Impressão
+            </button>
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div class="section">
+            <h2>📋 Histórico de Impressões</h2>
+
+            <div class="history-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Arquivo</th>
+                            <th>Impressora</th>
+                            <th>Cópias</th>
+                            <th>Folhas</th>
+                            <th>Observações</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr id="emptyHistory">
+                            <td colspan="7"
+                                style="text-align:center;color:#999;">
+                                Nenhuma impressão realizada
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // ===================================
+    // CONFIGURAÇÕES
+    // ===================================
+
+    const NODE_URL = "https://10.0.1.230:3000";
+
+    const GAS_URL =
+        "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
+
+    const allowedPrinters = ["WF01", "WF02","FRENTE"];
+
+    let selectedFiles = [];
+    let isSending = false;
+    let messageTimer = null;
+    let jobCounter = 0;
+
+    const uploadArea = document.getElementById("uploadArea");
+    const fileInput = document.getElementById("fileInput");
+
+    // ===================================
+    // CARREGAR IMPRESSORAS
+    // ===================================
+
+    async function renderPrinters() {
+        const container = document.getElementById("printersList");
+
+        // Preserva a seleção anterior
+        const selectedPrinters = new Set(
+            Array.from(
+                document.querySelectorAll(
+                    ".printer-checkbox:checked"
+                )
+            ).map(cb => cb.value)
+        );
+
+        try {
+            const response = await fetch(
+                `${NODE_URL}/printers`,
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const printers = await response.json();
+
+            if (!Array.isArray(printers)) {
+                throw new Error("Resposta inválida do servidor");
+            }
+
+            container.innerHTML = "";
+
+            const filteredPrinters = printers.filter(
+                p => allowedPrinters.includes(p.name)
+            );
+
+            if (filteredPrinters.length === 0) {
+                container.textContent =
+                    "Nenhuma impressora encontrada.";
+                return;
+            }
+
+            filteredPrinters.forEach(printer => {
+                const card = document.createElement("label");
+                card.className = "printer-status";
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.className = "printer-checkbox";
+                checkbox.value = printer.name;
+
+                // IMPORTANTE:
+                // Não desabilitar impressoras ocupadas.
+                checkbox.disabled = false;
+                checkbox.checked =
+                    selectedPrinters.has(printer.name);
+
+                const info = document.createElement("div");
+                info.className = "printer-info";
+
+                const name = document.createElement("div");
+                name.className = "printer-name";
+                name.textContent = printer.name;
+
+                const stats = document.createElement("div");
+                stats.className = "printer-stats";
+                stats.textContent =
+                    `Jobs na fila: ${printer.jobs ?? 0}`;
+
+                info.appendChild(name);
+                info.appendChild(stats);
+
+                const badge = document.createElement("span");
+
+                if (printer.busy) {
+                    badge.className =
+                        "status-badge status-busy";
+                    badge.textContent = "Ocupada";
+                } else {
+                    badge.className =
+                        "status-badge status-online";
+                    badge.textContent = "Disponível";
+                }
+
+                card.appendChild(checkbox);
+                card.appendChild(info);
+                card.appendChild(badge);
+                container.appendChild(card);
+            });
+
+        } catch (err) {
+            console.error(
+                "Erro ao carregar impressoras:",
+                err
+            );
+
+            // Mantém a seleção anterior se a consulta falhar.
+            if (!container.querySelector(".printer-checkbox")) {
+                container.textContent =
+                    "Não foi possível consultar as impressoras.";
+            }
+        }
+    }
+
+    // ===================================
+    // UPLOAD DE ARQUIVOS
+    // ===================================
+
+    uploadArea.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    uploadArea.addEventListener("dragover", e => {
+        e.preventDefault();
+        uploadArea.classList.add("dragover");
+    });
+
+    uploadArea.addEventListener("dragleave", () => {
+        uploadArea.classList.remove("dragover");
+    });
+
+    uploadArea.addEventListener("drop", e => {
+        e.preventDefault();
+        uploadArea.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener("change", e => {
+        handleFiles(e.target.files);
+        fileInput.value = "";
+    });
+
+    function handleFiles(files) {
+        if (isSending) return;
+
+        const validFiles = Array.from(files).filter(file =>
+            file.name.toLowerCase().endsWith(".pdf")
+        );
+
+        if (!validFiles.length) {
+            showMessage(
+                "error",
+                "Selecione apenas arquivos PDF."
+            );
+            return;
+        }
+
+        // Adiciona sem apagar os arquivos anteriores.
+        validFiles.forEach(file => {
+            selectedFiles.push({
+                file,
+                copies: 1,
+                perSheet: 1,
+                orientation: "portrait"
+            });
+        });
+
+        updateFileList();
+    }
+
+    // ===================================
+    // LISTA DE ARQUIVOS
+    // ===================================
+
+    function updateFileList() {
+        const container = document.getElementById(
+            "fileListContainer"
+        );
+        const list = document.getElementById("fileList");
+
+        list.innerHTML = "";
+
+        if (selectedFiles.length === 0) {
+            container.style.display = "none";
+            return;
+        }
+
+        container.style.display = "block";
+
+        selectedFiles.forEach((item, index) => {
+            const div = document.createElement("div");
+            div.className = "file-item";
+
+            const fileInfo = document.createElement("div");
+            fileInfo.className = "file-info";
+
+            const fileName = document.createElement("strong");
+            fileName.textContent = item.file.name;
+
+            const fileSize = document.createElement("small");
+            fileSize.textContent =
+                `${(item.file.size / 1024).toFixed(1)} KB`;
+
+            fileInfo.appendChild(fileName);
+            fileInfo.appendChild(fileSize);
+
+            const copiesGroup = document.createElement("div");
+            copiesGroup.className = "config-group";
+
+            const copiesLabel = document.createElement("label");
+            copiesLabel.textContent = "Quantidade de cópias";
+
+            const copiesInput = document.createElement("input");
+            copiesInput.type = "number";
+            copiesInput.className = "copies";
+            copiesInput.min = "1";
+            copiesInput.step = "1";
+            copiesInput.value = item.copies;
+
+            copiesInput.addEventListener("change", () => {
+                item.copies = copiesInput.value;
+            });
+
+            copiesGroup.appendChild(copiesLabel);
+            copiesGroup.appendChild(copiesInput);
+
+            const perSheetGroup = document.createElement("div");
+            perSheetGroup.className = "config-group";
+
+            const perSheetLabel = document.createElement("label");
+            perSheetLabel.textContent = "Páginas por face";
+
+            const perSheetSelect = document.createElement("select");
+            perSheetSelect.className = "perSheet";
+
+            [1, 2, 4].forEach(value => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value;
+                option.selected = Number(item.perSheet) === value;
+                perSheetSelect.appendChild(option);
+            });
+
+            perSheetSelect.addEventListener("change", () => {
+                item.perSheet = Number(perSheetSelect.value);
+            });
+
+            perSheetGroup.appendChild(perSheetLabel);
+            perSheetGroup.appendChild(perSheetSelect);
+
+            const orientationGroup = document.createElement("div");
+            orientationGroup.className = "config-group";
+
+            const orientationLabel = document.createElement("label");
+            orientationLabel.textContent = "Orientação";
+
+            const orientationSelect = document.createElement("select");
+            orientationSelect.className = "orientation";
+
+            [
+                ["portrait", "Retrato"],
+                ["landscape", "Paisagem"]
+            ].forEach(([value, text]) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = text;
+                option.selected = item.orientation === value;
+                orientationSelect.appendChild(option);
+            });
+
+            orientationSelect.addEventListener("change", () => {
+                item.orientation = orientationSelect.value;
+            });
+
+            orientationGroup.appendChild(orientationLabel);
+            orientationGroup.appendChild(orientationSelect);
+
+            const duplexGroup = document.createElement("div");
+            duplexGroup.className = "config-group";
+
+            const duplexLabel = document.createElement("label");
+            duplexLabel.textContent = "Impressão";
+
+            const duplexInput = document.createElement("input");
+            duplexInput.type = "text";
+            duplexInput.value = "Frente e verso";
+            duplexInput.disabled = true;
+
+            duplexGroup.appendChild(duplexLabel);
+            duplexGroup.appendChild(duplexInput);
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove-btn";
+            removeButton.textContent = "Remover";
+            removeButton.disabled = isSending;
+
+            removeButton.addEventListener("click", () => {
+                removeFile(index);
+            });
+
+            div.appendChild(fileInfo);
+            div.appendChild(copiesGroup);
+            div.appendChild(perSheetGroup);
+            div.appendChild(orientationGroup);
+            div.appendChild(duplexGroup);
+            div.appendChild(removeButton);
+
+            list.appendChild(div);
+        });
+    }
+
+    function removeFile(index) {
+        if (isSending) return;
+
+        selectedFiles.splice(index, 1);
+        updateFileList();
+    }
+
+    // ===================================
+    // IMPRESSORAS SELECIONADAS
+    // ===================================
+
+    function getSelectedPrinters() {
+        return Array.from(
+            document.querySelectorAll(
+                ".printer-checkbox:checked"
+            )
+        ).map(cb => cb.value);
+    }
+
+    // ===================================
+    // MENSAGENS
+    // ===================================
+
+    function showMessage(type, text) {
+        const msg = document.getElementById("message");
+
+        clearTimeout(messageTimer);
+
+        msg.textContent = text;
+        msg.className = `message ${type}`;
+
+        messageTimer = setTimeout(() => {
+            msg.className = "message";
+        }, 6000);
+    }
+
+    // ===================================
+    // GERAR ID DO TRABALHO
+    // ===================================
+
+    function gerarIdImpressao() {
+        jobCounter++;
+
+        return `${Date.now()}-${jobCounter}-${Math.random()
+            .toString(36).slice(2, 8)}`;
+    }
+
+    // ===================================
+    // REGISTRAR NO GOOGLE SHEETS
+    // ===================================
+
+    async function registrarImpressao(dados) {
+        // no-cors não permite confirmar se o Apps Script
+        // realmente gravou o registro.
+        await fetch(GAS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                action: "registrarImpressao",
+                ...dados
+            })
+        });
+    }
+
+    // ===================================
+    // ENVIAR PARA IMPRESSÃO
+    // ===================================
+
+    async function sendPrint() {
+        if (isSending) return;
+
+        const printers = getSelectedPrinters();
+
+        if (printers.length === 0) {
+            showMessage(
+                "error",
+                "Selecione pelo menos uma impressora."
+            );
+            return;
+        }
+
+        if (selectedFiles.length === 0) {
+            showMessage(
+                "error",
+                "Selecione pelo menos um arquivo PDF."
+            );
+            return;
+        }
+
+        // Valida antes de iniciar qualquer envio.
+        for (const item of selectedFiles) {
+            const copies = Number(item.copies);
+
+            if (
+                !Number.isSafeInteger(copies) ||
+                copies < 1
+            ) {
+                showMessage(
+                    "error",
+                    `Quantidade inválida: ${item.file.name}`
+                );
+                return;
+            }
+        }
+
+        isSending = true;
+
+        const button = document.getElementById("sendButton");
+        button.disabled = true;
+        button.textContent = "⏳ Enviando trabalhos...";
+
+        let enviados = 0;
+        let erros = 0;
+
+        // Arquivos são enviados um por vez,
+        // para cada impressora selecionada.
+        for (const printer of printers) {
+            for (const item of selectedFiles) {
+                const file = item.file;
+                const copies = Number(item.copies);
+                const perSheet = Number(item.perSheet);
+                const orientation = item.orientation;
+                const duplex = "duplex";
+
+                const idImpressao = gerarIdImpressao();
+
+                // A quantidade REAL de folhas depende
+                // da contagem de páginas do PDF.
+                // O Node deve calcular esse valor.
+                const folhas = 0;
+
+                const dados = {
+                    id: idImpressao,
+                    arquivo: file.name,
+                    impressora: printer,
+                    total: copies,
+                    folhas: folhas,
+                    observacoes: "-",
+                    copies: copies,
+                    perSheet: perSheet,
+                    orientation: orientation,
+                    duplex: duplex
+                };
+
+                try {
+                    atualizarTabelaHistorico({
+                        id: idImpressao,
+                        time: new Date().toLocaleString("pt-BR"),
+                        file: file.name,
+                        printer: printer,
+                        copies: `0/${copies}`,
+                        pages: "-",
+                        status: "Enviando"
+                    });
+
+                    // 1 - REGISTRA NO GOOGLE SHEETS
+                    await registrarImpressao(dados);
+
+                    // 2 - PREPARA O ENVIO AO NODE
+                    const formData = new FormData();
+
+                    formData.append("file", file);
+                    formData.append("printer", printer);
+                    formData.append("copies", String(copies));
+                    formData.append("id", String(idImpressao));
+                    formData.append("perSheet", String(perSheet));
+                    formData.append("orientation", orientation);
+                    formData.append("duplex", duplex);
+                    formData.append("total", String(copies));
+                    formData.append("pages", String(folhas));
+
+                    // 3 - ENVIA AO SERVIDOR
+                    // Mesmo ocupada, a impressora
+                    // pode receber o trabalho.
+                    const response = await fetch(
+                        `${NODE_URL}/print-smart`,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `Servidor respondeu HTTP ${response.status}`
+                        );
+                    }
+
+                    enviados++;
+
+                    atualizarTabelaHistorico({
+                        id: idImpressao,
+                        file: file.name,
+                        printer: printer,
+                        copies: `0/${copies}`,
+                        pages: "-",
+                        status: "Enviado"
+                    });
+
+                    // 4 - MONITORA PROGRESSO
+                    monitorarProgresso(
+                        idImpressao,
+                        file.name,
+                        printer
+                    );
+
+                } catch (err) {
+                    erros++;
+
+                    console.error(
+                        "Erro ao enviar impressão:",
+                        err
+                    );
+
+                    atualizarTabelaHistorico({
+                        id: idImpressao,
+                        file: file.name,
+                        printer: printer,
+                        copies: `0/${copies}`,
+                        pages: "-",
+                        status: "Erro"
+                    });
+
+                    console.error(
+                        `Falha em ${file.name}:`,
+                        err.message
+                    );
+                }
+            }
+        }
+
+        isSending = false;
+
+        button.disabled = false;
+        button.textContent = "🚀 Enviar para Impressão";
+
+        updateFileList();
+
+        if (erros === 0) {
+            showMessage(
+                "success",
+                `${enviados} trabalho(s) enviado(s) ao servidor!`
+            );
+        } else {
+            showMessage(
+                "error",
+                `${enviados} enviado(s), ${erros} com erro.`
+            );
+        }
+    }
+
+    // ===================================
+    // MONITORAR PROGRESSO
+    // ===================================
+
+    function monitorarProgresso(id, nomeArquivo, impressora) {
+        let consultando = false;
+        let tentativasFalhas = 0;
+
+        const interval = setInterval(async () => {
+            if (consultando) return;
+
+            consultando = true;
+
+            try {
+                const url =
+                    `${GAS_URL}?action=obterProgresso&id=${encodeURIComponent(id)}`;
+
+                const response = await fetch(url, {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+                }
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    tentativasFalhas++;
+
+                    if (tentativasFalhas >= 20) {
+                        clearInterval(interval);
+                        atualizarTabelaHistorico({
+                            id,
+                            status: "Sem atualização"
+                        });
+                    }
+                    return;
+                }
+
+                tentativasFalhas = 0;
+
+                const status = data.status || "Imprimindo";
+
+                atualizarTabelaHistorico({
+                    id: id,
+                    file: nomeArquivo,
+                    printer: impressora,
+                    copies:
+                        `${data.impressas ?? 0}/${data.total ?? 0}`,
+                    pages: data.folhas ?? "-",
+                    status: status
+                });
+
+                if (
+                    status === "Concluído" ||
+                    status === "Erro" ||
+                    status === "Cancelado"
+                ) {
+                    clearInterval(interval);
+                }
+
+            } catch (err) {
+                console.error(
+                    "Erro ao consultar progresso:",
+                    err
+                );
+
+                tentativasFalhas++;
+
+                if (tentativasFalhas >= 20) {
+                    clearInterval(interval);
+                    atualizarTabelaHistorico({
+                        id,
+                        status: "Sem atualização"
+                    });
+                }
+
+            } finally {
+                consultando = false;
+            }
+        }, 3000);
+    }
+
+    // ===================================
+    // ATUALIZAR HISTÓRICO SEM DUPLICAR
+    // ===================================
+
+    function atualizarTabelaHistorico(item) {
+        const tbody = document.getElementById("historyBody");
+
+        const emptyHistory = document.getElementById(
+            "emptyHistory"
+        );
+
+        if (emptyHistory) {
+            emptyHistory.remove();
+        }
+
+        let row = Array.from(tbody.querySelectorAll("tr"))
+            .find(tr => tr.dataset.jobId === String(item.id));
+
+        if (!row) {
+            row = document.createElement("tr");
+            row.dataset.jobId = String(item.id);
+
+            for (let i = 0; i < 7; i++) {
+                row.appendChild(document.createElement("td"));
+            }
+
+            tbody.prepend(row);
+        }
+
+        const cells = row.querySelectorAll("td");
+
+        const current = {
+            time: cells[0].textContent,
+            file: cells[1].textContent,
+            printer: cells[2].textContent,
+            copies: cells[3].textContent,
+            pages: cells[4].textContent,
+            status: cells[6].textContent
+        };
+
+        cells[0].textContent =
+            item.time ?? current.time ??
+            new Date().toLocaleString("pt-BR");
+
+        cells[1].textContent =
+            item.file ?? current.file;
+
+        cells[2].textContent =
+            item.printer ?? current.printer;
+
+        cells[3].textContent =
+            item.copies ?? current.copies;
+
+        cells[4].textContent =
+            item.pages ?? current.pages;
+
+        cells[5].textContent = "-";
+
+        const status = item.status ?? current.status;
+
+        const colors = {
+            "Concluído": "green",
+            "Imprimindo": "orange",
+            "Enviado": "blue",
+            "Enviando": "blue",
+            "Na fila": "#856404",
+            "Aguardando": "#856404",
+            "Erro": "red",
+            "Cancelado": "gray",
+            "Sem atualização": "gray"
+        };
+
+        cells[6].textContent = status;
+        cells[6].style.color = colors[status] || "gray";
+        cells[6].style.fontWeight = "bold";
+    }
+
+    // ===================================
+    // INICIALIZAÇÃO
+    // ===================================
+
+    renderPrinters();
+
+    // Atualiza o status a cada 20 segundos.
+    // Não bloqueia impressoras ocupadas.
+    setInterval(renderPrinters, 20000);
+
+</script>
+
+</body>
+</html>

@@ -79,7 +79,7 @@
             </div>
 
         </div>
-        
+
 
     </header>
 
@@ -200,14 +200,14 @@
                         <textarea id="personalization"
                             placeholder="Informe detalhes da personalização, medidas, cores, textos, etc."></textarea>
 
-                        <label class="upload">
+                        <label class="upload" for="artFile">
+                            <span id="artFileLabel">📎 Anexar arte</span>
 
-                            📎 Anexar arte
-
-                            <input type="file" id="artFile" accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai,.svg">
-
+                            <input type="file" id="artFile" accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai,.svg"
+                                onchange="arteSelecionada(this)">
                         </label>
 
+                        <div id="artFileStatus"></div>
                     </div>
 
                     <div class="buttons" ">

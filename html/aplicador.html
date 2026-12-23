@@ -5,7 +5,10 @@
   <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fechamento de Serviço - Aplicadores</title>
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #f1f3f9;
@@ -361,90 +364,457 @@
       }
     }
 
-    .field-label { display:block; font-size:13px; font-weight:700; color:#4b5563; margin:0 0 6px; }
-    .field, .row input, select.material, .payment-select {
-      width:100%; min-width:0; min-height:48px; padding:12px;
-      border:1px solid #d8dce8; border-radius:9px; font-size:16px;
-      background:#fff; color:#222;
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      margin: 0 0 6px;
     }
-    .row { align-items:end; }
-    .row > input { width:100%; }
-    .section-title { margin:22px 0 10px; font-size:16px; color:#333; }
-    .service-photo { display:block; width:100%; }
-    .upload-content { display:block; width:100%; padding:18px 12px; }
-    #preview img { max-width:100%; max-height:280px; object-fit:contain; }
-    .total-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; background:#f5f6ff; border:1px solid #dfe3ff; border-radius:12px; }
-    .total-panel b { font-size:17px; }
-    #totalOS { width:160px; max-width:100%; background:#fff; }
+
+    .field,
+    .row input,
+    select.material,
+    .payment-select {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 12px;
+      border: 1px solid #d8dce8;
+      border-radius: 9px;
+      font-size: 16px;
+      background: #fff;
+      color: #222;
+    }
+
+    .row {
+      align-items: end;
+    }
+
+    .row>input {
+      width: 100%;
+    }
+
+    .section-title {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .service-photo {
+      display: block;
+      width: 100%;
+    }
+
+    .upload-content {
+      display: block;
+      width: 100%;
+      padding: 18px 12px;
+    }
+
+    #preview img {
+      max-width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+    }
+
+    .total-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: #f5f6ff;
+      border: 1px solid #dfe3ff;
+      border-radius: 12px;
+    }
+
+    .total-panel b {
+      font-size: 17px;
+    }
+
+    #totalOS {
+      width: 160px;
+      max-width: 100%;
+      background: #fff;
+    }
+
     .close-service {
-      width:100%; min-height:54px; margin-top:18px; background:#159447;
-      color:#fff; font-size:18px; border-radius:10px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 18px;
+      background: #159447;
+      color: #fff;
+      font-size: 18px;
+      border-radius: 10px;
     }
-    .close-service:disabled { opacity:.6; }
-    .help-text { color:#687083; font-size:12px; margin-top:7px; }
+
+    .close-service:disabled {
+      opacity: .6;
+    }
+
+    .help-text {
+      color: #687083;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
     @media (max-width: 700px) {
-      body { padding:0; background:#f1f3f9; }
-      .container { padding:14px; border-radius:0; box-shadow:none; min-height:100vh; }
-      h2 { font-size:21px; margin:14px 0 18px; }
-      .row { grid-template-columns:1fr; gap:12px; margin-bottom:12px; }
-      .row-3 { margin:0; }
-      #dataHora { text-align:left !important; margin:0 !important; font-size:13px !important; }
-      #osDisplay { font-size:16px !important; }
-      table, #itens { display:block; width:100%; min-width:0; overflow:visible; white-space:normal; table-layout:auto; }
-      #itens thead { display:none; }
-      #itens tbody { display:block; width:100%; }
-      #itens tr.item { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px; margin:12px 0; border:1px solid #e1e5ef; border-radius:12px; background:#fff; }
-      #itens td { display:block; width:auto !important; padding:0; border:0; text-align:left !important; }
-      #itens td:first-child { grid-column:1 / -1; }
-      #itens td:nth-child(2) { grid-column:1 / -1; display:grid !important; grid-template-columns:1fr 1fr; gap:8px !important; }
-      #itens td:nth-child(2) label { font-size:12px; color:#596174; }
-      #itens td:nth-child(2) input { width:100% !important; margin:5px 0 0 !important; }
-      #itens td:nth-child(3)::before { content:"Quantidade"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
-      #itens td:nth-child(4)::before { content:"Valor unitário"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
-      #itens td:nth-child(5)::before { content:"Total do item"; display:block; font-size:12px; font-weight:700; color:#596174; margin-bottom:5px; }
-      #itens td:nth-child(6) { grid-column:1 / -1; }
-      #itens td input, #itens select { width:100%; min-height:46px; font-size:16px; }
-      #itens td button { width:100%; min-height:42px; margin:0; }
-      button { min-height:46px; }
-      .total-panel { align-items:stretch; }
-      #totalOS { width:100%; }
-      .upload-content { font-size:15px; }
+      body {
+        padding: 0;
+        background: #f1f3f9;
+      }
+
+      .container {
+        padding: 14px;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+      }
+
+      h2 {
+        font-size: 21px;
+        margin: 14px 0 18px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .row-3 {
+        margin: 0;
+      }
+
+      #dataHora {
+        text-align: left !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+      }
+
+      #osDisplay {
+        font-size: 16px !important;
+      }
+
+      table,
+      #itens {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+        white-space: normal;
+        table-layout: auto;
+      }
+
+      #itens thead {
+        display: none;
+      }
+
+      #itens tbody {
+        display: block;
+        width: 100%;
+      }
+
+      #itens tr.item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 12px;
+        margin: 12px 0;
+        border: 1px solid #e1e5ef;
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      #itens td {
+        display: block;
+        width: auto !important;
+        padding: 0;
+        border: 0;
+        text-align: left !important;
+      }
+
+      #itens td:first-child {
+        grid-column: 1 / -1;
+      }
+
+      #itens td:nth-child(2) {
+        grid-column: 1 / -1;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+      }
+
+      #itens td:nth-child(2) label {
+        font-size: 12px;
+        color: #596174;
+      }
+
+      #itens td:nth-child(2) input {
+        width: 100% !important;
+        margin: 5px 0 0 !important;
+      }
+
+      #itens td:nth-child(3)::before {
+        content: "Quantidade";
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #596174;
+        margin-bottom: 5px;
+      }
+
+      #itens td:nth-child(4)::before {
+        content: "Valor unitário";
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #596174;
+        margin-bottom: 5px;
+      }
+
+      #itens td:nth-child(5)::before {
+        content: "Total do item";
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #596174;
+        margin-bottom: 5px;
+      }
+
+      #itens td:nth-child(6) {
+        grid-column: 1 / -1;
+      }
+
+      #itens td input,
+      #itens select {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+      }
+
+      #itens td button {
+        width: 100%;
+        min-height: 42px;
+        margin: 0;
+      }
+
+      button {
+        min-height: 46px;
+      }
+
+      .total-panel {
+        align-items: stretch;
+      }
+
+      #totalOS {
+        width: 100%;
+      }
+
+      .upload-content {
+        font-size: 15px;
+      }
     }
 
 
 
     /* Lista compacta de serviços: otimizada para tela de 440 x 950 */
-    .items-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:20px 0 8px; }
-    .items-heading .section-title { margin:0; }
-    #itensTable { display:flex; flex-direction:column; width:100%; gap:0; }
-    .item-line { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; padding:12px 0; border-bottom:1px solid #e6e9f0; background:#fff; }
-    .item-line .item-top { grid-column:1 / -1; display:flex; align-items:center; gap:8px; }
-    .item-line .item-number { flex:0 0 auto; color:#657087; font-size:11px; font-weight:800; }
-    .item-line .material-field { flex:1; min-width:0; }
-    .item-line label { display:block; min-width:0; color:#657087; font-size:11px; font-weight:700; }
-    .item-line input, .item-line select { display:block; width:100%; min-width:0; min-height:39px; margin-top:4px; padding:8px; border:1px solid #d9deea; border-radius:7px; background:#fff; color:#202536; font-size:15px; }
-    .item-line .material { background:#f7f8ff; }
-    .item-line .item-total { display:flex; align-items:end; justify-content:space-between; gap:8px; min-width:0; }
-    .item-line .item-total label { flex:1; }
-    .item-line .total { color:#147a3d; background:#f1fbf4; border-color:#cdebd6; font-weight:800; text-align:right; }
-    .remove-item { flex:0 0 34px; width:34px; height:34px; min-height:34px; margin:0; padding:0; border-radius:7px; background:#fff1f1; color:#c62828; font-size:19px; line-height:1; }
-    .add-item { width:100%; min-height:44px; margin-top:10px; border:1px dashed #667eea; background:#f5f6ff; color:#4c5dcc; font-size:14px; }
-    .action-bar { position:sticky; bottom:0; z-index:20; margin:16px -14px -14px; padding:10px 14px max(10px, env(safe-area-inset-bottom)); background:rgba(255,255,255,.98); border-top:1px solid #e7eaf2; box-shadow:0 -5px 18px rgba(20,30,60,.08); }
-    .action-bar .total-panel { margin:0; padding:8px 10px; }
-    .action-bar .close-service { margin-top:8px; }
-    .total-panel #totalOS { width:145px; font-size:20px; font-weight:800; text-align:right; color:#147a3d; border:0; background:transparent; }
-    .upload-content { border:2px dashed #9aa5e9; background:#f8f9ff; border-radius:11px; }
-    @media (min-width:701px) { .container { max-width:560px; } }
-    @media (max-width:480px) {
-      body { padding:0; }
-      .container { padding:12px 14px 0; }
-      .item-line { gap:7px 9px; padding:10px 0; }
-      .item-line input, .item-line select { min-height:38px; font-size:15px; }
-      .action-bar { margin-left:-14px; margin-right:-14px; }
-      .row { grid-template-columns:1fr; }
-      .items-heading .help-text { max-width:135px; text-align:right; }
+    .items-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0 8px;
     }
 
+    .items-heading .section-title {
+      margin: 0;
+    }
+
+    #itensTable {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+    }
+
+    .item-line {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e6e9f0;
+      background: #fff;
+    }
+
+    .item-line .item-top {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-line .item-number {
+      flex: 0 0 auto;
+      color: #657087;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .item-line .material-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-line label {
+      display: block;
+      min-width: 0;
+      color: #657087;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .item-line input,
+    .item-line select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 39px;
+      margin-top: 4px;
+      padding: 8px;
+      border: 1px solid #d9deea;
+      border-radius: 7px;
+      background: #fff;
+      color: #202536;
+      font-size: 15px;
+    }
+
+    .item-line .material {
+      background: #f7f8ff;
+    }
+
+    .item-line .item-total {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .item-line .item-total label {
+      flex: 1;
+    }
+
+    .item-line .total {
+      color: #147a3d;
+      background: #f1fbf4;
+      border-color: #cdebd6;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .remove-item {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
+      margin: 0;
+      padding: 0;
+      border-radius: 7px;
+      background: #fff1f1;
+      color: #c62828;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .add-item {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 10px;
+      border: 1px dashed #667eea;
+      background: #f5f6ff;
+      color: #4c5dcc;
+      font-size: 14px;
+    }
+
+    .action-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      margin: 16px -14px -14px;
+      padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, .98);
+      border-top: 1px solid #e7eaf2;
+      box-shadow: 0 -5px 18px rgba(20, 30, 60, .08);
+    }
+
+    .action-bar .total-panel {
+      margin: 0;
+      padding: 8px 10px;
+    }
+
+    .action-bar .close-service {
+      margin-top: 8px;
+    }
+
+    .total-panel #totalOS {
+      width: 145px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: right;
+      color: #147a3d;
+      border: 0;
+      background: transparent;
+    }
+
+    .upload-content {
+      border: 2px dashed #9aa5e9;
+      background: #f8f9ff;
+      border-radius: 11px;
+    }
+
+    @media (min-width:701px) {
+      .container {
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width:480px) {
+      body {
+        padding: 0;
+      }
+
+      .container {
+        padding: 12px 14px 0;
+      }
+
+      .item-line {
+        gap: 7px 9px;
+        padding: 10px 0;
+      }
+
+      .item-line input,
+      .item-line select {
+        min-height: 38px;
+        font-size: 15px;
+      }
+
+      .action-bar {
+        margin-left: -14px;
+        margin-right: -14px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .items-heading .help-text {
+        max-width: 135px;
+        text-align: right;
+      }
+    }
   </style>
 </head>
 
@@ -456,58 +826,80 @@
     async function carregarMateriais() {
       const url = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec?action=getTodosMateriais";
 
-      const res = await fetch(url);
-      const data = await res.json();
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
 
-
-      if (!data.success || !Array.isArray(data.materiais)) {
-        console.error("Materiais não retornados");
-        return;
-      }
-      // Agrupar por categoria
-      const categorias = {};
-
-      data.materiais.forEach(item => {
-        if (!categorias[item.categoria]) {
-          categorias[item.categoria] = [];
+        if (!data.success || !Array.isArray(data.materiais)) {
+          console.error("Materiais não retornados");
+          return;
         }
-        categorias[item.categoria].push(item);
-      });
 
-      materiaisCache = data.materiais;
+        const ordem = ["servicos", "bobinas"];
 
+        function normalizar(texto) {
+          return String(texto)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim()
+            .toLowerCase();
+        }
 
+        materiaisCache = data.materiais.filter(mat =>
+          ordem.includes(normalizar(mat.categoria))
+        );
 
-      function preencherTodosSelects() {
+        console.table(materiaisCache);
+
         document.querySelectorAll("select.material").forEach(select => {
-          // evita preencher duas vezes
-          if (select.dataset.carregado) return;
 
-          select.innerHTML = `<option value=".id">Produtos/Serviços</option>`;
+          select.innerHTML = `
+        <option value="">Selecione um serviço ou bobina</option>
+      `;
 
-          Object.keys(categorias).forEach(cat => {
+          ordem.forEach(cat => {
+
+            const materiais = materiaisCache.filter(mat =>
+              normalizar(mat.categoria) === cat
+            );
+
+            if (!materiais.length) return;
+
             const optgroup = document.createElement("optgroup");
-            optgroup.label = cat;
 
-            categorias[cat].forEach(mat => {
+            optgroup.label = cat === "servicos"
+              ? "SERVIÇOS"
+              : "BOBINAS";
+
+            materiais.forEach(mat => {
+
               const opt = document.createElement("option");
+
               opt.value = mat.id;
-              opt.dataset.nome = mat.nome;
               opt.textContent = mat.nome;
-              opt.dataset.valor = mat.valorFinal;
-              opt.dataset.valorTerceiro = mat.valorTerceiro;
+
+              opt.dataset.nome = mat.nome;
+              opt.dataset.categoria = cat;
+
+              opt.dataset.valor = mat.valorFinal ?? "";
+              opt.dataset.valor02 = mat.valor02 ?? "";
+              opt.dataset.valor03 = mat.valor03 ?? "";
+              opt.dataset.valorTerceiro = mat.valorTerceiro ?? "";
 
               optgroup.appendChild(opt);
             });
 
             select.appendChild(optgroup);
           });
-
-          select.dataset.carregado = "1"; // 👈 marca como preenchido
         });
+
+      } catch (erro) {
+        console.error("Erro ao carregar materiais:", erro);
       }
-      preencherTodosSelects();
     }
+
+
+
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -577,7 +969,8 @@
       <input type="tel" id="contact" placeholder="(98) 99999-9999" oninput="formatarContato(this)" required>
     </div>
     <div class="row">
-      <input type="text" id="vehiclePlate" placeholder="Placa do veículo (ex.: ABC1D23)" maxlength="8" autocapitalize="characters">
+      <input type="text" id="vehiclePlate" placeholder="Placa do veículo (ex.: ABC1D23)" maxlength="8"
+        autocapitalize="characters">
       <select id="paymentMethod" class="payment-select" required>
         <option value="">Tipo de pagamento</option>
         <option value="Dinheiro">Dinheiro</option>
@@ -594,15 +987,19 @@
     </div>
     <div id="itensTable">
       <div class="item item-line">
-        <div class="item-top"><span class="item-number">ITEM 1</span><button type="button" class="remove-item" onclick="remover(this)" aria-label="Remover item">×</button></div>
+        <div class="item-top"><span class="item-number">ITEM 1</span><button type="button" class="remove-item"
+            onclick="remover(this)" aria-label="Remover item">×</button></div>
         <label class="material-field">Produto / serviço
-          <select class="material" onchange="aplicarValor(this)"><option value="">Carregando produtos...</option></select>
+          <select class="material" onchange="aplicarValor(this)">
+            <option value="">Carregando produtos...</option>
+          </select>
         </label>
         <label>Largura (cm)<input type="number" class="largura" value="100" min="0" inputmode="decimal"></label>
         <label>Altura (cm)<input type="number" class="altura" value="100" min="0" inputmode="decimal"></label>
         <label>Quantidade<input type="number" class="Quantidade" value="1" min="1" inputmode="numeric"></label>
         <label>Valor por m² (R$)<input type="number" class="valor" min="0" step="0.01" inputmode="decimal"></label>
-        <div class="item-total"><label>Total do item<input class="total" readonly aria-label="Total do item"></label></div>
+        <div class="item-total"><label>Total do item<input class="total" readonly aria-label="Total do item"></label>
+        </div>
       </div>
     </div>
     <button type="button" class="add-item" onclick="addItem()">＋ Adicionar outro serviço</button>
@@ -887,8 +1284,21 @@
         document.getElementById("totalOS").value =
           "R$ " + totalFinal.toFixed(2);
       }
-      document.getElementById("itensTable").addEventListener("input", calcular);
+      document.getElementById("itensTable").addEventListener("input", (e) => {
 
+        const item = e.target.closest(".item");
+
+        if (!item) return;
+
+        if (
+          e.target.classList.contains("largura") ||
+          e.target.classList.contains("altura")
+        ) {
+          atualizarValor(item);
+        }
+
+        calcular();
+      });
       // Converte um arquivo para Base64, se necessário.
       async function arquivoParaBase64(file) {
         console.time("arquivoParaBase64");
@@ -1118,67 +1528,67 @@
           await gerarPagina2(pdf);
         }
 
-              function rotacionarImagem(imgOriginal) {
+        function rotacionarImagem(imgOriginal) {
 
-        return new Promise((resolve) => {
+          return new Promise((resolve) => {
 
-          const canvas = document.createElement("canvas");
-          const ctx = canvas.getContext("2d");
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
 
-          canvas.width = imgOriginal.height;
-          canvas.height = imgOriginal.width;
+            canvas.width = imgOriginal.height;
+            canvas.height = imgOriginal.width;
 
-          ctx.translate(canvas.width, 0);
-          ctx.rotate(Math.PI / 2);
+            ctx.translate(canvas.width, 0);
+            ctx.rotate(Math.PI / 2);
 
-          ctx.drawImage(imgOriginal, 0, 0);
+            ctx.drawImage(imgOriginal, 0, 0);
 
-          const novaImg = new Image();
+            const novaImg = new Image();
 
-          novaImg.onload = () => resolve(novaImg);
+            novaImg.onload = () => resolve(novaImg);
 
-          novaImg.src = canvas.toDataURL("image/png");
+            novaImg.src = canvas.toDataURL("image/png");
 
-        });
+          });
 
-      }
-      async function desenharImagem02(pdf) {
-
-        const areaX = 10;
-        const areaY = 15;
-        const areaW = 100;
-        const areaH = 220;
-
-        let img = layoutImg;
-
-        // gira em canvas nos dois casos se for horizontal ou se for quadrado
-        if (img.width >= img.height) {
-          img = await rotacionarImagem(img);
         }
+        async function desenharImagem02(pdf) {
 
-        const imgW = img.width;
-        const imgH = img.height;
+          const areaX = 10;
+          const areaY = 15;
+          const areaW = 100;
+          const areaH = 220;
 
-        const scale = Math.min(
-          areaW / imgW,
-          areaH / imgH
-        );
+          let img = layoutImg;
 
-        const drawW = imgW * scale;
-        const drawH = imgH * scale;
+          // gira em canvas nos dois casos se for horizontal ou se for quadrado
+          if (img.width >= img.height) {
+            img = await rotacionarImagem(img);
+          }
 
-        const x = areaX + (areaW - drawW) / 2;
-        const y = areaY + (areaH - drawH) / 2;
+          const imgW = img.width;
+          const imgH = img.height;
 
-        pdf.addImage(
-          img,
-          "PNG",
-          x,
-          y,
-          drawW,
-          drawH
-        );
-      }
+          const scale = Math.min(
+            areaW / imgW,
+            areaH / imgH
+          );
+
+          const drawW = imgW * scale;
+          const drawH = imgH * scale;
+
+          const x = areaX + (areaW - drawW) / 2;
+          const y = areaY + (areaH - drawH) / 2;
+
+          pdf.addImage(
+            img,
+            "PNG",
+            x,
+            y,
+            drawW,
+            drawH
+          );
+        }
 
         /* ======================
            FUNÇÃO INTERNA — PÁGINA 2
@@ -1276,21 +1686,40 @@
 
 
       function aplicarValor(select) {
-        const tr = select.closest(".item");
-        if (!tr) return;
+        const item = select.closest(".item");
+        if (!item) return;
 
-        const opt = select.selectedOptions[0];
-        if (!opt) return;
-
-        const modo = document.getElementById("modoPreco")?.value || "final";
-        let valor = modo === "terceiro"
-          ? Number(opt.dataset.valorTerceiro) || 0
-          : Number(opt.dataset.valor) || 0;
-
-        tr.querySelector(".valor").value = valor.toFixed(0);
+        atualizarValor(item);
         calcular();
       }
 
+      function atualizarValor(item) {
+        const select = item.querySelector(".material");
+        const opt = select.selectedOptions[0];
+
+        if (!opt || !select.value) return;
+
+        const largura = Number(item.querySelector(".largura").value) || 0;
+        const altura = Number(item.querySelector(".altura").value) || 0;
+
+        const maiorMedida = Math.max(largura, altura);
+
+        const valor01 = Number(opt.dataset.valor) || 0;
+        const valor02 = Number(opt.dataset.valor02) || valor01;
+        const valor03 = Number(opt.dataset.valor03) || valor01;
+
+        let valor = valor01;
+
+        if (opt.dataset.categoria === "servicos") {
+          if (maiorMedida > 200) {
+            valor = valor03;
+          } else if (maiorMedida > 50) {
+            valor = valor02;
+          }
+        }
+
+        item.querySelector(".valor").value = valor.toFixed(2);
+      }
 
       // chama ao carregar a página
       carregarMateriais();
