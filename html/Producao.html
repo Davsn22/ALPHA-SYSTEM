@@ -915,6 +915,91 @@
                 animation: none !important
             }
         }
+
+        /* ===== Tela cheia: preenche a tela e mostra imagens sempre ===== */
+        body.tv .board {
+            grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+            grid-template-rows: repeat(var(--rows, 2), minmax(0, 1fr));
+        }
+
+        /* Textos crescem quando há poucas colunas (--s é calculado no JS) */
+        body.tv .col h3 {
+            font-size: calc(9px * var(--s, 1));
+            padding: calc(5px * var(--s, 1)) 6px
+        }
+
+        body.tv .col h3 .n {
+            font-size: calc(9px * var(--s, 1))
+        }
+
+        body.tv .etapa-icon {
+            width: calc(14px * var(--s, 1));
+            height: calc(14px * var(--s, 1));
+            min-width: calc(14px * var(--s, 1))
+        }
+
+        body.tv .card {
+            padding: calc(6px * var(--s, 1));
+            gap: calc(4px * var(--s, 1))
+        }
+
+        body.tv .numero {
+            font-size: calc(13px * var(--s, 1))
+        }
+
+        body.tv .star {
+            font-size: calc(14px * var(--s, 1))
+        }
+
+        body.tv .cli {
+            font-size: calc(9px * var(--s, 1))
+        }
+
+        body.tv .mat {
+            font-size: calc(8px * var(--s, 1))
+        }
+
+        body.tv .prazo {
+            font-size: calc(7px * var(--s, 1));
+            padding: calc(3px * var(--s, 1)) calc(4px * var(--s, 1))
+        }
+
+        body.tv .entregar {
+            font-size: calc(8px * var(--s, 1));
+            padding: calc(4px * var(--s, 1)) calc(5px * var(--s, 1))
+        }
+
+        body.tv .icon-action {
+            width: calc(23px * var(--s, 1));
+            height: calc(22px * var(--s, 1))
+        }
+
+        body.tv .icon-action svg {
+            width: calc(13px * var(--s, 1));
+            height: calc(13px * var(--s, 1))
+        }
+
+        body.tv .preview-label {
+            font-size: calc(7px * var(--s, 1))
+        }
+
+        /* Imagem sempre visível (sem precisar de hover) */
+        body.tv .preview,
+        body.tv .card:hover .preview,
+        body.tv .card.expanded .preview,
+        body.tv .card:focus-within .preview {
+            max-height: none;
+            opacity: 1;
+            transform: none;
+            overflow: visible;
+            margin-top: 2px;
+        }
+
+        body.tv .preview img {
+            width: 100%;
+            max-height: calc(90px * var(--s, 1));
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -1273,8 +1358,9 @@
             }
             const jaAvisou = avisados.includes(o.os);
             const href = `whatsapp://send?phone=${fone}&text=${encodeURIComponent(msgPronto(o))}`;
-const titulo = jaAvisou ? "Cliente já avisado — clique para avisar de novo" : "Avisar o cliente no WhatsApp que o pedido está pronto";
-return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}" data-avisar="${esc(o.os)}" title="${titulo}" aria-label="Avisar o cliente da OS ${esc(o.os)} pelo WhatsApp" draggable="false">${ICONE_WHATS}</a>`;        }
+            const titulo = jaAvisou ? "Cliente já avisado — clique para avisar de novo" : "Avisar o cliente no WhatsApp que o pedido está pronto";
+            return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}" data-avisar="${esc(o.os)}" title="${titulo}" aria-label="Avisar o cliente da OS ${esc(o.os)} pelo WhatsApp" draggable="false">${ICONE_WHATS}</a>`;
+        }
 
         function card(o) {
             const favorita = prio.includes(o.os), pi = prazoInfo(o);
@@ -1309,19 +1395,33 @@ return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}"
   </article>`;
         }
 
+        /* Ajusta colunas/linhas da tela cheia conforme as etapas visíveis */
+        function ajustarTV(n) {
+            n = Math.max(n, 1);
+            const cols = n <= 7 ? n : Math.ceil(n / 2);   // até 7 etapas: 1 linha; acima disso: 2 linhas
+            const rows = n <= 7 ? 1 : 2;
+            const s = cols <= 2 ? 1.9 : cols === 3 ? 1.7 : cols === 4 ? 1.45 : cols === 5 ? 1.3 : cols === 6 ? 1.15 : 1;
+            const b = $("board");
+            b.style.setProperty("--cols", cols);
+            b.style.setProperty("--rows", rows);
+            b.style.setProperty("--s", s);
+        }
+
         /* =========================================
            RENDERIZAR QUADRO
         ========================================= */
         function render() {
             const vis = visiveis(), ocultar = $("ocultar").checked, scroll = {};
             document.querySelectorAll(".col").forEach(c => { scroll[c.dataset.e] = c.querySelector(".items")?.scrollTop || 0; });
-            $("board").innerHTML = ETAPAS.filter(e => !ocultar || vis.some(o => o.etapa === e)).map(e => {
+            const etapasVis = ETAPAS.filter(e => !ocultar || vis.some(o => o.etapa === e));
+            ajustarTV(etapasVis.length);
+            $("board").innerHTML = (etapasVis.map(e => {
                 const os = vis.filter(o => o.etapa === e).sort(ordemPrazo);
                 return `<section class="col" data-e="${esc(e)}" style="--acc:${COR[e] || "var(--brand)"}">
       <h3>${iconeEtapa(e)}<span>${esc(e)}</span><span class="n">${os.length}</span></h3>
       <div class="items">${os.map(card).join("") || `<div class="vazio">Nenhuma OS nesta etapa</div>`}</div>
-    </section>`;
-            }).join("");
+        </section>`;
+}).join("")) || `<div class="vazio" style="grid-column:1/-1">Nenhuma OS em produção</div>`;
             document.querySelectorAll(".col").forEach(c => { c.querySelector(".items").scrollTop = scroll[c.dataset.e] || 0; });
             const atrasadas = lista.filter(o => prazoInfo(o).tipo === "late").length;
             $("sum").textContent = `${lista.length} em produção · ${atrasadas} atrasadas · ${lista.filter(o => prio.includes(o.os)).length} prioridades`;
