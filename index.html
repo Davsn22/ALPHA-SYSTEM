@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Dashboard · Alpha</title>
+  <link rel="stylesheet" href="/components/sidebar.css">
+
   <style>
     /* ===== ALPHA · DESIGN SYSTEM ===== */
     :root {
@@ -375,38 +377,7 @@
 
 <body>
 
-  <aside class="side" id="side">
-    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
-    <nav class="nav">
-      <div class="grp">Visão geral</div>
-      <a href="/index.html" class="on"><span>◧</span>Dashboard</a>
-      <div class="grp">Comercial</div>
-      <a href="/html/clientes.html"><span>☺</span>Clientes</a>
-      <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
-      <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
-      <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
-      <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
-      <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
-      <div class="grp">Design</div>
-      <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
-      <a href="/html/server.html"><span>⎙</span>Impressão</a>
-      <a href="/html/check.html"><span>✔</span>Checagem</a>
-      <a href="/html/Mockup.html"><span>▭</span>Mockup</a>
-      <a href="/html/Gabaritos.html"><span>◰</span>Gabaritos</a>
-      <a href="/html/Color.html"><span>◍</span>Cores</a>
-      <div class="grp">Produção</div>
-      <a href="/html/producao.html"><span>▦</span>Painel de produção</a>
-      <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
-      <a href="/html/estoque.html"><span>▣</span>Estoque</a>
-      <div class="grp">Administração</div>
-      <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
-      <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
-      <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
-      <div class="grp">Loja</div>
-      <a href="/html/Produto/produtos.html"><span>◐</span>Loja</a>
-      <a href="/html/Produto/Pedidos.html"><span>▥</span>Pedidos</a>
-    </nav>
-  </aside>
+
 
   <header class="top">
     <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
@@ -480,7 +451,6 @@
 
     const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
     $("user").textContent = localStorage.getItem("name") || "Usuário";
-    $("bg").onclick = () => $("side").classList.toggle("open");
     $("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
     $("th").onclick = () => {
       const d = document.documentElement;
@@ -643,8 +613,13 @@
 
     $("rf").onclick = carregar;
     carregar();
-    setInterval(carregar, 600000);   // atualiza a cada 10 min, sem recarregar a página
+    setInterval(carregar, 600000);
+
   </script>
+
+  <!-- MENU LATERAL ALPHA -->
+  <script src="/components/sidebar.js"></script>
+
 </body>
 
 </html>
