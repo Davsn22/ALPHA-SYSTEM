@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Tabela de valores · Alpha</title>
+<link rel="stylesheet" href="/components/sidebar.css">
 <style>
 /* ===== ALPHA · AUTOATENDIMENTO ===== */
 :root{
@@ -89,17 +90,47 @@ main{max-width:1200px;margin:0 auto;padding:26px 24px}
 .acts .pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;z-index:90}
 @media(max-width:700px){header{flex-wrap:wrap;padding:12px 14px}.logo{font-size:18px}.search{order:3;flex-basis:100%}main{padding:18px 14px}.cats{grid-template-columns:repeat(2,1fr);gap:12px}.item{flex-wrap:wrap}.cartbar{padding:12px 14px}.cartbar .add{min-width:0;flex:1}}
+
+/* Shell alinhado ao Estoque */
+:root{--brand:#b3201f;--brand-dk:#8f1817;--brand-soft:#fbeaea;--ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;--r:12px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05);--f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}}
+:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--side:#0b0c0f;--brand-soft:#2a1514;--sh:0 1px 2px #0006}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;padding-bottom:calc(96px + env(safe-area-inset-bottom));user-select:auto;-webkit-user-select:auto}
+.catalog-header{margin-left:240px;padding:12px 28px;min-height:64px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:none}
+.catalog-header .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.catalog-header .brand img{width:30px;height:30px;object-fit:contain}
+.catalog-header .search{order:initial;flex:1;position:relative;min-width:150px}
+.catalog-header .search input{height:42px;border:1px solid var(--line);border-radius:9px;padding:0 14px 0 42px;background:var(--card);color:var(--ink);font-size:14px}
+.catalog-header .search svg{left:13px;top:10px;width:21px;height:21px}
+.menu-toggle,.theme-toggle{height:40px;min-width:40px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.menu-toggle{display:none}
+.catalog-header .hbtn{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:12px}
+main#app{max-width:none;margin:0 0 0 240px;padding:24px 28px 48px}
+.hello h1{font-size:26px}.hello p{font-size:14px;margin-bottom:18px}
+.cat,.item,.sheet{background:var(--card);border-color:var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.tile{background:var(--brand);border-radius:16px;width:64px;height:64px}.tile svg{width:36px;height:36px}
+.cat{padding:20px 14px}.cat b{font-size:16px}.cat small{font-size:12px}
+.item{border-width:1px;padding:14px 16px}.item .nm b{font-size:15px}.item .nm small{font-size:11px}.price{font-size:19px}
+.add{height:42px;min-width:115px;border-radius:9px;font-size:14px;padding:0 14px}.step button{width:38px;height:38px;font-size:21px}
+.back{height:42px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:13px}
+.cartbar{left:240px;padding:12px 28px calc(12px + env(safe-area-inset-bottom));background:var(--ink)}.cartbar .add{height:44px}
+.sheet{border:1px solid var(--line)}.sheet h2{font-size:20px}.sheet p{font-size:13px}.acts button{height:44px;border-width:1px;border-radius:9px;background:var(--card);color:var(--ink);font-size:13px}.acts .pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.search input:focus-visible,.menu-toggle:focus-visible,.theme-toggle:focus-visible,.hbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:900px){.catalog-header{margin-left:0;padding:10px 16px}.menu-toggle{display:inline-flex}main#app{margin-left:0;padding:20px 16px 40px}.cartbar{left:0}}
+@media(max-width:700px){.catalog-header{flex-wrap:wrap;padding:10px 12px;gap:8px}.catalog-header .brand{font-size:12px}.catalog-header .search{order:4;flex-basis:100%;width:100%}.catalog-header .hbtn{height:40px;padding:0 10px}.theme-toggle,.menu-toggle{height:40px;min-width:40px}main#app{padding:16px 12px 32px}.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cat{padding:16px 10px}.tile{width:54px;height:54px;margin-bottom:10px}.tile svg{width:30px;height:30px}.item{gap:10px}.item .nm{flex:1 1 55%}.price{font-size:17px}.cartbar{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}.cartbar b{font-size:20px}.cartbar small{font-size:11px}.cartbar .add{font-size:12px;padding:0 10px}.sheet{max-height:calc(100dvh - 24px);border-radius:16px}.sheet h2{padding:18px 18px 7px}.sheet p{padding:0 18px 10px}.lines{padding:0 18px}.tot{font-size:20px;padding:13px 18px}.acts{padding:0 18px 18px}}
 </style>
 </head>
 <body>
 
-<header>
+<header class="catalog-header">
+  <button class="menu-toggle" id="bg" type="button" aria-label="Abrir menu">☰</button>
     <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
   <label class="search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input id="q" type="search" placeholder="Buscar produto ou serviço…" autocomplete="off">
   </label>
   <button class="hbtn" id="home">⌂ Início</button>
+  <button class="theme-toggle" id="th" type="button" aria-label="Alternar tema">◐</button>
 </header>
 
 <main id="app"></main>
@@ -260,8 +291,17 @@ function zera() {
 ["pointerdown", "keydown", "scroll", "input"].forEach(ev => addEventListener(ev, zera, { passive: true }));
 zera();
 
+const tema = localStorage.getItem("alpha_theme");
+if (tema) document.documentElement.dataset.theme = tema;
+$("th").onclick = () => {
+  const raiz = document.documentElement;
+  raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("alpha_theme", raiz.dataset.theme);
+};
+
 carregar();
 setInterval(() => { if (!cat && !busca && !cart.size) carregar(); }, 10 * 60 * 1000); // atualiza preços sozinho
 </script>
+<script src="/components/sidebar.js"></script>
 </body>
 </html>
