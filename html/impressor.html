@@ -447,7 +447,7 @@
     }
 
     .stage-modal {
-      width: min(460px, calc(100vw - 28px));
+      width: min(650px, calc(100vw - 28px));
       max-width: none;
       max-height: calc(100vh - 28px);
       padding: 20px;
@@ -460,10 +460,16 @@
 
     .stage-modal h2 { font-size: 19px; margin-bottom: 6px; }
     .stage-modal p { color: var(--muted); margin-bottom: 16px; }
-    .stage-modal label { display: grid; gap: 7px; margin-bottom: 16px; font-weight: 700; }
-    .stage-modal select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+    .stage-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:0 0 16px; }
+    .stage-option { min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:9px 6px; border:1px solid #b3201f; border-radius:11px; background:#b3201f; color:#fff; font-size:11px; font-weight:800; text-align:center; cursor:pointer; transition:filter .15s,transform .15s,box-shadow .15s; }
+    .stage-option:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .stage-option.selected { box-shadow:0 0 0 3px #b3201f45; }
+    .stage-option.delivery { background:#2563b0; border-color:#2563b0; }
+    .stage-option.delivery.selected { box-shadow:0 0 0 3px #2563b045; }
+    .stage-option svg { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .stage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stage-actions .btn { min-height: 48px; font-size: 14px; }
+    @media(max-width:480px){.stage-modal{padding:16px}.stage-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stage-option{min-height:68px;font-size:10px}.stage-actions{grid-template-columns:1fr}}
 
     input[type=file] {
       display: none
@@ -496,25 +502,8 @@
   <dialog id="etapaModal" class="stage-modal" aria-labelledby="etapaTitle">
     <h2 id="etapaTitle">Enviar material para etapa</h2>
     <p id="etapaOs"></p>
-    <label for="etapaDestino">Próxima etapa
-      <select id="etapaDestino" required>
-        <option value="">Selecione a etapa</option>
-        <option>DESIGNER</option>
-        <option>IMPRESSÃO</option>
-        <option>GRAFICA</option>
-        <option>RECORTE</option>
-        <option>APLICAÇÃO</option>
-        <option>SERRALHERIA</option>
-        <option>ROUTER</option>
-        <option>LASER</option>
-        <option>PINTURA</option>
-        <option>ACABAMENTO</option>
-        <option>EMBALAGEM</option>
-        <option>MONTAGEM</option>
-        <option>INSTALAÇÃO</option>
-        <option>ENTREGA</option>
-      </select>
-    </label>
+    <p>Selecione para qual etapa o material vai.</p>
+    <div class="stage-options" id="etapaOpcoes" aria-label="Etapa de destino"></div>
     <div class="stage-actions">
       <button class="btn" id="cancelarEtapa" type="button">Cancelar</button>
       <button class="btn" id="confirmarEtapa" type="button">Atualizar etapa</button>
@@ -778,21 +767,52 @@
     $("dlg").addEventListener("click", () => $("dlg").close());
 
     /* ===== PEDIDO PRONTO: atualiza somente a etapa ===== */
-    const etapasDestino = $("etapaDestino");
+    const etapasPermitidas = ["GRÁFICA", "RECORTE", "APLICAÇÃO", "SERRALHERIA", "ROUTER", "LASER", "PINTURA", "ACABAMENTO", "EMBALAGEM", "MONTAGEM", "INSTALAÇÃO", "ENTREGA"];
+    const iconesEtapa = {
+      "GRÁFICA": '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+      "RECORTE": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 11 11m-11-4 11-11"/>',
+      "APLICAÇÃO": '<path d="m3 5 17 4-2 5L2 10zM8 11l-3 9m12-6-2 6M3 20h16"/>',
+      "SERRALHERIA": '<path d="m14 6 4-4 4 4-4 4m0-4-8 8m-3-3 4 4m-7 3 3-3 4 4-3 3z"/>',
+      "ROUTER": '<path d="M3 4h18v3H3zM6 7v12m12-12v12m-6-12v7m-2 0h4l-2 4zM4 21h16"/>',
+      "LASER": '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M12 6V2m0 0-2 3h4zm0 7v4m-3-1 3 3 3-3"/>',
+      "PINTURA": '<path d="M4 4h13v6H4zM17 7h3v3a3 3 0 0 1-3 3h-2m-5-3v7m-3 0h6v4H7z"/>',
+      "ACABAMENTO": '<path d="m4 17 10-10 5 5L9 22H4zM14 7l3-3 5 5-3 3M7 18l3 3"/>',
+      "EMBALAGEM": '<path d="m3 8 9-5 9 5-9 5zM3 8v10l9 5 9-5V8m-9 5v10M7.5 5.5l9 5"/>',
+      "MONTAGEM": '<path d="M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v5h-7zM4 14h7v6H4z"/>',
+      "INSTALAÇÃO": '<path d="M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6"/>',
+      "ENTREGA": '<path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/>'
+    };
+    $("etapaOpcoes").innerHTML = etapasPermitidas.map(etapa => `
+      <button class="stage-option ${etapa === "ENTREGA" ? "delivery" : ""}" type="button" data-stage="${esc(etapa)}" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">${iconesEtapa[etapa]}</svg><span>${esc(etapa)}</span>
+      </button>`).join("");
+    let etapaSelecionada = "";
+    const botoesEtapa = [...document.querySelectorAll("#etapaOpcoes [data-stage]")];
     $("btn").onclick = () => {
       if (!dados) return;
       $("etapaOs").textContent = `O.S. ${dados.numero} · escolha para onde o material vai.`;
-      etapasDestino.value = "";
+      etapaSelecionada = "";
+      botoesEtapa.forEach(botao => { botao.classList.remove("selected"); botao.setAttribute("aria-pressed", "false"); });
+      $("confirmarEtapa").disabled = true;
       $("hint").textContent = "";
       $("etapaModal").showModal();
     };
+    botoesEtapa.forEach(botao => botao.onclick = () => {
+      etapaSelecionada = botao.dataset.stage;
+      botoesEtapa.forEach(item => {
+        const selecionado = item === botao;
+        item.classList.toggle("selected", selecionado);
+        item.setAttribute("aria-pressed", String(selecionado));
+      });
+      $("confirmarEtapa").disabled = false;
+    });
     $("cancelarEtapa").onclick = () => $("etapaModal").close();
     $("etapaModal").addEventListener("click", event => {
       if (event.target === $("etapaModal")) $("etapaModal").close();
     });
     $("confirmarEtapa").onclick = async () => {
-      const etapa = etapasDestino.value;
-      if (!etapa) { etapasDestino.focus(); return toast("Selecione a próxima etapa."); }
+      const etapa = etapaSelecionada;
+      if (!etapa) return toast("Selecione a próxima etapa.");
       const confirmar = $("confirmarEtapa");
       confirmar.disabled = true;
       confirmar.textContent = "Atualizando…";
