@@ -815,10 +815,96 @@
         text-align: right;
       }
     }
+
+    :root {
+      --brand: #b3201f;
+      --ink: #16181d;
+      --muted: #6b6f78;
+      --bg: #f5f3ef;
+      --card: #fff;
+      --line: #e7e2db;
+      --ok: #1f8a5b;
+      --shadow: 0 1px 2px rgba(20,20,30,.05), 0 12px 36px rgba(20,20,30,.08);
+    }
+    @media(prefers-color-scheme:dark) { :root:not([data-theme=light]) { --ink:#eef0f4; --muted:#9aa0ab; --bg:#101216; --card:#181b21; --line:#272b33; --brand-soft:#2a1514; --shadow:0 1px 2px #0006,0 12px 40px #0008; } }
+    :root[data-theme=dark] { --ink:#eef0f4; --muted:#9aa0ab; --bg:#101216; --card:#181b21; --line:#272b33; --brand-soft:#2a1514; --shadow:0 1px 2px #0006,0 12px 40px #0008; }
+    :root[data-theme=light] { --ink:#16181d; --muted:#6b6f78; --bg:#f5f3ef; --card:#fff; --line:#e7e2db; --brand-soft:#fbeaea; }
+    body { padding: 0 0 32px; background: var(--bg); color: var(--ink); font-family: Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .aplicador-header { min-height: 68px; padding: 12px clamp(16px,4vw,44px); display:flex; align-items:center; gap:12px; background:#16181d; color:#fff; box-shadow:0 2px 12px #0002; }
+    .aplicador-header a { display:grid; place-items:center; width:44px; height:44px; padding:4px; border-radius:10px; background:#fff; flex:none; }
+    .aplicador-header img { width:100%; height:100%; object-fit:contain; }
+    .aplicador-brand { display:grid; gap:1px; }
+    .aplicador-brand strong { font-size:15px; letter-spacing:.06em; }
+    .aplicador-brand span { color:#c9ccd3; font-size:12px; }
+    .aplicador-tag { margin-left:auto; padding:6px 10px; border:1px solid #ffffff2b; border-radius:99px; color:#f4c2c0; font-size:11px; font-weight:800; letter-spacing:.08em; }
+    .container { max-width:760px; width:calc(100% - 32px); margin:24px auto; padding:clamp(16px,3vw,28px); background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+    .container > h2 { color:var(--ink); text-align:left; border:0; border-bottom:1px solid var(--line); padding:0 0 16px; margin:0 0 20px; font-size:clamp(22px,3vw,28px); }
+    .container .row { gap:12px; margin-bottom:14px; }
+    .container input, .container select { border-color:var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
+    .container input:focus, .container select:focus { border-color:var(--brand); box-shadow:0 0 0 3px #b3201f24; }
+    .section-title { color:var(--ink); }
+    .field-label, .item-line label { color:var(--muted); }
+    .item-line { padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+    .item-line input, .item-line select { border-color:var(--line); background:var(--bg); color:var(--ink); }
+    .item-line .total { color:var(--ok); background:#1f8a5b0d; border-color:#1f8a5b38; }
+    .item-line .item-number { color:var(--brand); }
+    .add-item { border-color:#b3201f66; background:var(--brand-soft,#fbeaea); color:var(--brand); border-radius:10px; }
+    .upload-content { border-color:#b3201f66; background:#b3201f08; color:var(--brand); }
+    .total-panel { background:#1f8a5b0d; border-color:#1f8a5b38; }
+    .total-panel b { color:var(--ink); }
+    .action-bar { margin:18px calc(-1 * clamp(16px,3vw,28px)) calc(-1 * clamp(16px,3vw,28px)); padding:14px clamp(16px,3vw,28px) max(14px,env(safe-area-inset-bottom)); background:color-mix(in srgb,var(--card) 96%,transparent); border-color:var(--line); }
+    .close-service { background:linear-gradient(180deg,#c42524,var(--brand)); border-radius:11px; box-shadow:0 8px 20px #b3201f35; }
+    .close-service:hover { background:#8f1817; }
+    @media(max-width:700px) { .aplicador-header { min-height:60px; } .container { width:100%; margin:0; border-radius:0; border:0; box-shadow:none; padding:18px 14px 0; } .container > h2 { margin-top:4px; } .action-bar { margin-left:-14px; margin-right:-14px; padding-left:14px; padding-right:14px; } }
+  </style>
+  <link rel="stylesheet" href="/components/sidebar.css">
+  <style>
+    body { padding:0 0 32px; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .top { position:sticky; top:0; z-index:40; margin-left:240px; display:flex; align-items:center; gap:12px; padding:12px 28px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .top h1 { font-size:18px; font-weight:700; margin-right:auto; color:var(--ink); }
+    .aplicador-header { display:none; }
+    .top .num { font-size:14px; }
+    .top .muted { color:var(--muted); font-size:12px; }
+    .top .btn { display:inline-flex; align-items:center; justify-content:center; padding:4px 9px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink); cursor:pointer; font-weight:600; }
+    .top .btn:hover { border-color:var(--muted); }
+    .main { margin-left:240px; padding:24px 28px 48px; }
+    .container { width:100%; max-width:860px; margin:0 auto; padding:0; background:transparent; border:0; border-radius:0; box-shadow:none; }
+    .container > h2 { display:none; }
+    .form-stack { display:grid; gap:16px; }
+    .container .card { padding:18px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--sh,0 1px 2px rgba(20,20,30,.06),0 4px 16px rgba(20,20,30,.05)); }
+    .container .card h2 { margin:0 0 14px; color:var(--muted); font-size:13px; text-align:left; text-transform:uppercase; letter-spacing:.07em; border:0; padding:0; }
+    .container .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    .container .row input, .container .row select { min-height:42px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink); }
+    .container input:focus, .container select:focus { outline:2px solid var(--brand); outline-offset:1px; }
+    #osDisplay { color:var(--brand); font-size:14px!important; }
+    .items-heading { margin:0 0 12px; }
+    .container .section-title { margin:0; color:var(--ink); font-size:15px; text-align:left; border:0; padding:0; }
+    .container .section-title, .container > h2, .container .card:first-child > h2:nth-of-type(2) { display:none; }
+    .container .help-text, .item-line label { color:var(--muted); }
+    .item-line { padding:14px; border:1px solid var(--line); border-radius:10px; background:color-mix(in srgb,var(--bg) 55%,var(--card)); }
+    .item-line input, .item-line select { border-color:var(--line); background:var(--card); color:var(--ink); }
+    .item-line .total { color:var(--ok); background:var(--brand-soft); border-color:transparent; }
+    .add-item { background:var(--card); color:var(--brand); border:1px solid var(--line); border-radius:9px; }
+    .upload-content { background:var(--bg); border-color:var(--line); color:var(--ink); }
+    .action-bar { position:sticky; bottom:0; margin:0; padding:12px 0 max(12px,env(safe-area-inset-bottom)); background:color-mix(in srgb,var(--bg) 92%,transparent); border:0; box-shadow:none; }
+    .action-bar .total-panel { background:var(--card); border-color:var(--line); border-radius:10px; }
+    .close-service { background:var(--brand); border-radius:9px; box-shadow:none; }
+    .close-service:hover { background:var(--brand-dk,#8f1817); }
+    @media(max-width:900px) { .top,.main { margin-left:0; padding-left:16px; padding-right:16px; } .burger { display:inline-flex; } }
+    @media(max-width:700px) { .main { padding:16px 12px 32px; } .container { width:100%; padding:0; } .container .card { padding:15px; } .container .row { grid-template-columns:1fr; } }
   </style>
 </head>
 
 <body>
+  <header class="top">
+    <button class="btn sm burger" id="bg" type="button" aria-label="Menu">☰</button>
+    <h1>Fechamento de serviço <span class="num" id="osDisplay">O.S. #</span></h1>
+    <span class="muted" id="dataHora"></span>
+    <button class="btn sm" id="th" type="button" aria-label="Alternar tema">◐</button>
+    <span class="muted" id="user"></span>
+    <button class="btn sm" id="lo" type="button">Sair</button>
+  </header>
+  <main class="main">
   <script>
     let materiaisCache = [];
 
@@ -952,16 +1038,11 @@
 
 
   <div class="container">
-    <a href="../index.html">
-      <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
-    </a>
+    <div class="form-stack">
+    <section class="card">
+      <h2>01 · Cliente e veículo</h2>
     <h2>Fechamento de Serviço</h2>
-    <div class="row">
-      <div id="osDisplay" style="font-size:18px;font-weight:bold;">
-        OS #
-      </div>
-      <div id="dataHora" style="text-align: right; margin-bottom: 20px; font-size: 18px;"></div>
-    </div>
+
     <h3 class="section-title">Dados do cliente e veículo</h3>
     <div class="row">
       <input type="text" id="client" list="listaClientes" placeholder="Cliente" required>
@@ -981,6 +1062,9 @@
         <option value="A faturar">A faturar</option>
       </select>
     </div>
+    </section>
+    <section class="card">
+    <h2>02 · Serviços realizados</h2>
     <div class="items-heading">
       <h3 class="section-title">Serviços realizados</h3>
       <span class="help-text">Adicione cada serviço à lista</span>
@@ -1005,6 +1089,9 @@
     <button type="button" class="add-item" onclick="addItem()">＋ Adicionar outro serviço</button>
 
     <br><br>
+    </section>
+    <section class="card">
+    <h2>03 · Foto do serviço finalizado</h2>
     <div style="text-align: center; margin-bottom: 20px; font-size: 18px;">
       <h3 class="section-title">Foto do serviço finalizado</h3>
       <div id="preview"></div>
@@ -1019,6 +1106,7 @@
 
     </div>
 
+    </section>
     <div class="action-bar">
       <div class="total-panel"><b>Total do serviço</b><input type="text" id="totalOS" readonly></div>
       <button class="close-service" id="closeServiceBtn" onclick="salvarEgerar()">Fechar Serviço</button>
@@ -1047,6 +1135,9 @@
       </style>
     </div>
 
+    </div>
+    </div>
+  </main>
     <script>
 
       let clientesCache = [];
@@ -1738,6 +1829,18 @@
       }
     </script>
 
+  <script src="/components/sidebar.js"></script>
+  <script>
+    const temaAplicador = localStorage.getItem("alpha_theme");
+    if (temaAplicador) document.documentElement.dataset.theme = temaAplicador;
+    document.getElementById("user").textContent = localStorage.getItem("name") || "Usuário";
+    document.getElementById("th").onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("alpha_theme", root.dataset.theme);
+    };
+    document.getElementById("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
+  </script>
 </body>
 
 </html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clientes · Alpha</title>
+  <link rel="stylesheet" href="/components/sidebar.css">
 <style>
 /* ===== ALPHA · DESIGN SYSTEM ===== */
 :root{
@@ -74,35 +75,6 @@ textarea.inp{resize:vertical}
 </style>
 </head>
 <body>
-
-<!-- MENU LATERAL -->
-<aside class="side" id="side">
-  <a class="brand" href="/index.html"><i>A</i>ALPHA</a>
-  <nav class="nav">
-    <div class="grp">Visão geral</div>
-    <a href="/index.html"><span>◧</span>Dashboard</a>
-    <div class="grp">Comercial</div>
-    <a href="/html/clientes.html" class="on"><span>☺</span>Clientes</a>
-    <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
-    <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
-    <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
-    <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
-    <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
-    <div class="grp">Design</div>
-    <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
-    <a href="/html/server.html"><span>⎙</span>Impressão</a>
-    <div class="grp">Produção</div>
-    <a href="/html/producao.html"><span>▦</span>Fluxo de produção</a>
-    <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
-    <a href="/html/estoque.html"><span>▣</span>Estoque</a>
-    <div class="grp">Administração</div>
-    <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
-    <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
-    <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
-    <div class="grp">Loja</div>
-    <a href="/html/Produto/produtos.html"><span>◐</span>Loja online</a>
-  </nav>
-</aside>
 
 <!-- TOPO -->
 <header class="top">
@@ -273,6 +245,10 @@ $("salvar").onclick = salvar;
 $("q").oninput = render;
 $("tipo").onchange = render;
 carregar();
+
+
 </script>
+  <!-- MENU LATERAL ALPHA -->
+  <script src="/components/sidebar.js"></script>
 </body>
 </html>

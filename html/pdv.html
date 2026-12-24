@@ -17,6 +17,8 @@
             --ok: #1f8a5b;
             --warn: #b86e00;
             --bad: #c0262d;
+            --side: #16181d;
+            --side-ink: #c9ccd3;
             --sh: 0 2px 8px rgba(20, 20, 30, .06)
         }
 
@@ -29,6 +31,24 @@
                 --line: #292d35;
                 --sh: 0 2px 8px #0005
             }
+        }
+
+        :root[data-theme="light"] {
+            --ink: #16181d;
+            --muted: #737782;
+            --bg: #f5f3ef;
+            --card: #fff;
+            --line: #e7e2db;
+            --sh: 0 2px 8px rgba(20, 20, 30, .06)
+        }
+
+        :root[data-theme="dark"] {
+            --ink: #eef0f4;
+            --muted: #9aa0ab;
+            --bg: #101216;
+            --card: #181b21;
+            --line: #292d35;
+            --sh: 0 2px 8px #0005
         }
 
         * {
@@ -105,6 +125,7 @@
         }
 
         .pdv {
+            margin-left: 240px;
             display: grid;
             grid-template-columns: minmax(0, 1fr) 370px;
             gap: 16px;
@@ -490,6 +511,7 @@
 
         @media(max-width:900px) {
             .pdv {
+                margin-left: 0;
                 grid-template-columns: 1fr;
                 padding: 12px
             }
@@ -527,15 +549,18 @@
             }
         }
     </style>
+  <link rel="stylesheet" href="/components/sidebar.css">
 </head>
 
 <body>
     <header class="top">
+        <button class="btn" id="bg" type="button" aria-label="Abrir menu" aria-controls="side">☰</button>
         <a href="../index.html">
             <img src="../img/ALPHA LOGO2.png" alt="ALPHA">
             <span>ALPHA 360 · PDV</span>
         </a>
         <span id="upd" style="color:var(--muted);font-size:12px">Carregando...</span>
+        <button class="btn" id="th" type="button" aria-label="Alternar tema">◐</button>
         <button class="btn" id="rf">↻</button>
         <button class="btn" id="gr">⚙ Gerenciar</button>
     </header>
@@ -593,6 +618,14 @@
     <div id="recibo"></div>
 
     <script>
+        const tema = localStorage.getItem("alpha_theme");
+        if (tema) document.documentElement.dataset.theme = tema;
+        document.getElementById("th").onclick = () => {
+            const root = document.documentElement;
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            localStorage.setItem("alpha_theme", root.dataset.theme);
+        };
+
         const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
         const TOKEN = localStorage.getItem("token");
         if (!TOKEN) location.href = "/login.html";
@@ -908,6 +941,8 @@
 
         carregar();
     </script>
+  <!-- MENU LATERAL ALPHA -->
+  <script src="/components/sidebar.js"></script>
 </body>
 
 </html>

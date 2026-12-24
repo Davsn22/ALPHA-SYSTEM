@@ -3,8 +3,9 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Estoque · Alpha</title>
+  <link rel="stylesheet" href="/components/sidebar.css">
   <style>
     /* ===== ALPHA · DESIGN SYSTEM ===== */
     :root {
@@ -349,7 +350,8 @@
       background: var(--card);
       cursor: pointer;
       font-weight: 600;
-      white-space: nowrap
+      white-space: nowrap;
+      text-transform: uppercase
     }
 
     .tab:hover {
@@ -361,6 +363,16 @@
       border-color: var(--brand);
       color: #fff
     }
+
+    .status-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .status-filter { padding:8px 12px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink); cursor:pointer; font-weight:600; }
+    .status-filter:hover { border-color:var(--muted); }
+    .status-filter.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .status-filter[data-value="baixo"].on { background:var(--bad); border-color:var(--bad); }
+    .status-filter[data-value="atencao"].on { background:var(--warn); border-color:var(--warn); }
+    .status-filter[data-value="ok"].on { background:var(--ok); border-color:var(--ok); }
+    .edit-material { padding:5px 9px; font-size:12px; white-space:nowrap; }
+    .actions-cell { text-align:center; }
 
     .tools {
       display: flex;
@@ -559,40 +571,61 @@
         max-height: 94vh;
       }
     }
+
+    @media (max-width: 480px) {
+      .top {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) 42px 42px;
+        gap: 7px;
+        padding: max(8px, env(safe-area-inset-top)) 12px 9px;
+      }
+      .top h1 { min-width:0; font-size:17px; }
+      .top #user { display:none; }
+      .top .btn { min-width:40px; min-height:40px; padding:7px; }
+      .main { padding:14px 12px calc(88px + env(safe-area-inset-bottom)); }
+      .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .kpi { min-width:0; padding:12px; }
+      .kpi b { font-size:25px; }
+      .kpi span { font-size:11px; line-height:1.25; }
+      .tabs { margin:12px -12px 12px; padding:0 12px 5px; gap:7px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+      .tabs::-webkit-scrollbar { display:none; }
+      .tab { min-height:42px; padding:8px 13px; }
+      .tools { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+      .tools #q { grid-column:1 / -1; width:100%; min-width:0!important; min-height:44px; }
+      .status-filters { grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+      .status-filter { min-height:42px; padding:7px 4px; font-size:12px; }
+      .tools #rf { min-height:42px; }
+      .tools #info { grid-column:1 / -1; font-size:12px; }
+      #stockArea, #machineArea { margin:0 -4px; padding:4px!important; border-radius:10px; }
+      #stockArea table, #machineArea table { min-width:0; width:100%; }
+      #stockArea th, #stockArea td, #machineArea th, #machineArea td { padding:8px 6px; font-size:11px; }
+      #stockArea th:nth-child(2), #stockArea td:nth-child(2),
+      #stockArea th:nth-child(4), #stockArea td:nth-child(4),
+      #stockArea th:nth-child(5), #stockArea td:nth-child(5) { display:none; }
+      #stockArea th:first-child { width:42%; }
+      #stockArea td:first-child { max-width:145px; overflow-wrap:anywhere; }
+      #stockArea .edit-material { min-height:38px; padding:5px 7px; font-size:11px; }
+      #machineArea th:nth-child(2), #machineArea td:nth-child(2),
+      #machineArea th:nth-child(3), #machineArea td:nth-child(3),
+      #machineArea th:nth-child(4), #machineArea td:nth-child(4),
+      #machineArea th:nth-child(6), #machineArea td:nth-child(6),
+      #machineArea th:nth-child(7), #machineArea td:nth-child(7) { display:none; }
+      #machineArea th:first-child { width:65%; }
+      .fab { right:14px; bottom:max(14px,env(safe-area-inset-bottom)); min-height:48px; }
+      .modal { align-items:flex-end; padding:0; padding-bottom:env(safe-area-inset-bottom); }
+      .modal .card { width:100%; max-height:calc(100vh - env(safe-area-inset-top) - 12px); max-height:calc(100dvh - env(safe-area-inset-top) - 12px); overflow-y:auto; border-radius:16px 16px 0 0; padding:18px 16px; }
+      .machine-fields { grid-template-columns:1fr; gap:10px; }
+      .machine-fields label:first-child { grid-column:auto; }
+      .modal .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .modal .row .btn { min-height:44px; justify-content:center; }
+      .modal label .inp { min-height:44px; }
+      .empty { padding:24px 10px; }
+    }
   </style>
 </head>
 
 <body>
-
-  <aside class="side" id="side">
-    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="30">ALPHA 360</a>
-    <nav class="nav">
-      <div class="grp">Visão geral</div>
-      <a href="/index.html"><span>◧</span>Dashboard</a>
-      <div class="grp">Comercial</div>
-      <a href="/html/clientes.html"><span>☺</span>Clientes</a>
-      <a href="/html/catalogo.html"><span>☰</span>Catálogo de preços</a>
-      <a href="/html/orcamento_novo.html"><span>＋</span>Novo orçamento</a>
-      <a href="/html/orcamentos_lista.html"><span>≡</span>Orçamentos</a>
-      <a href="/html/os_nova.html"><span>＋</span>Nova O.S.</a>
-      <a href="/html/os_lista.html"><span>≡</span>Ordens de serviço</a>
-      <div class="grp">Design</div>
-      <a href="/html/pendente.html"><span>✎</span>Artes pendentes</a>
-      <a href="/html/server.html"><span>⎙</span>Impressão</a>
-      <div class="grp">Produção</div>
-      <a href="/html/producao.html"><span>▦</span>Fluxo de produção</a>
-      <a href="/html/satubinha.html"><span>◈</span>Satubinha-MA</a>
-      <a href="/html/estoque.html" class="on"><span>▣</span>Estoque</a>
-      <div class="grp">Administração</div>
-      <a href="/html/financeiro.html"><span>$</span>Financeiro</a>
-      <a href="/html/relatorios.html"><span>▤</span>Relatórios</a>
-      <a href="/html/usuarios.html"><span>☻</span>Usuários</a>
-      <div class="grp">Loja</div>
-      <a href="/html/Produto/produtos.html"><span>◐</span>Loja online</a>
-    </nav>
-  </aside>
-
-  <header class="top">
+<header class="top">
     <button class="btn sm burger" id="bg" aria-label="Menu">☰</button>
     <h1>Estoque</h1>
     <button class="btn sm" id="th" aria-label="Alternar tema">◐</button>
@@ -612,12 +645,13 @@
 
     <div class="tools">
       <input class="inp" id="q" placeholder="Buscar material…" style="flex:1;min-width:200px">
-      <select class="inp" id="fs">
-        <option value="">Todos os status</option>
-        <option value="baixo">Só baixo</option>
-        <option value="atencao">Só atenção</option>
-        <option value="ok">Só OK</option>
-      </select>
+            <input type="hidden" id="fs" value="">
+      <div class="status-filters" id="fsButtons" role="group" aria-label="Filtrar por status">
+        <button class="status-filter on" type="button" data-value="">Todos</button>
+        <button class="status-filter" type="button" data-value="baixo">Baixo</button>
+        <button class="status-filter" type="button" data-value="atencao">Atenção</button>
+        <button class="status-filter" type="button" data-value="ok">OK</button>
+      </div>
       <button class="btn" id="rf">↻ Atualizar</button>
       <span class="muted" id="info"></span>
     </div>
@@ -632,6 +666,7 @@
             <th class="n hide-m">Mínimo</th>
             <th>Nível</th>
             <th>Status</th>
+            <th>Ações</th>
           </tr>
         </thead>
         <tbody id="tb"></tbody>
@@ -666,8 +701,10 @@
   <!-- MODAL: ENTRADA / NOVO MATERIAL -->
   <div class="modal" id="modal">
     <div class="card">
-      <h2>Novo material</h2>
-      <label>Descrição<input class="inp" id="nome" placeholder="Ex.: Lona 440g"></label>
+      <h2 id="materialTitle">Nova entrada</h2>
+      <label>Material<select class="inp" id="nomeBobina" style="display:none"></select>
+        <input class="inp" id="nome" placeholder="Ex.: Lona 440g">
+      </label>
       <label>Largura / tamanho (cm)<input class="inp" id="largura" type="number" min="0" step="any"></label>
       <label>Estoque atual<input class="inp" id="estoque" type="number" min="0" step="any"></label>
       <label>Estoque mínimo<input class="inp" id="minimo" type="number" min="0" step="any"></label>
@@ -771,7 +808,6 @@
 
     const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
     $("user").textContent = localStorage.getItem("name") || "Usuário";
-    $("bg").onclick = () => $("side").classList.toggle("open");
     $("lo").onclick = () => { localStorage.clear(); location.href = "/html/login.html"; };
     $("th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("alpha_theme", d.dataset.theme); };
 
@@ -791,6 +827,8 @@
       return "";
     }
     const paraItem = o => ({
+      id: pega(o, "id", "idmat", "codigo"),
+      linha: o._linha ?? "",
       material: pega(o, "material", "descricao", "produto", "nome", "item", "ferramenta", "maquina", "equipamento"),
       tamanho: pega(o, "tamanho", "largura", "larguracm", "medida", "dimensao", "espessura"),
       estoque: pega(o, "estoque", "estoqueatual", "estoquem", "quantidade", "qtd", "qtde", "saldo", "atual"),
@@ -837,7 +875,7 @@
       $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => carregar(b.dataset.aba));
     }
 
-    function aviso(html) { $("tb").innerHTML = `<tr><td colspan="6" class="muted">${html}</td></tr>`; $("empty").style.display = "none"; }
+    function aviso(html) { $("tb").innerHTML = `<tr><td colspan="7" class="muted">${html}</td></tr>`; $("empty").style.display = "none"; }
 
     async function carregar(aba = abaAtual) {
       abaAtual = aba; desenhaAbas();
@@ -883,7 +921,7 @@
       if (abaAtual === "MAQUINAS") {
         $("stockArea").style.display = "none";
         $("machineArea").style.display = "block";
-        $("fs").style.display = "none";
+        $("fsButtons").style.display = "none";
 
         $("entrada").textContent = "＋ Nova máquina";
 
@@ -970,7 +1008,7 @@
       // CATEGORIAS NORMAIS
       $("stockArea").style.display = "block";
       $("machineArea").style.display = "none";
-      $("fs").style.display = "";
+      $("fsButtons").style.display = "";
       $("entrada").textContent = "＋ Entrada";
 
       document.querySelector("#kT + span").textContent = "Itens na categoria";
@@ -1000,6 +1038,7 @@
       $("empty").style.display = lista.length ? "none" : "block";
 
       $("tb").innerHTML = lista.map(m => {
+        const indice = materiais.indexOf(m);
         const n = nivel(m);
         const e = Number(m.estoque) || 0;
         const min = Number(m.minimo) || 0;
@@ -1018,8 +1057,12 @@
         </div>
       </td>
       <td><span class="chip ${ROT[n][0]}">${ROT[n][1]}</span></td>
+      <td class="actions-cell"><button class="btn edit-material" type="button" data-index="${indice}">Editar</button></td>
     </tr>`;
       }).join("");
+      $("tb").querySelectorAll(".edit-material").forEach(button => {
+        button.onclick = () => abrirModal(materiais[Number(button.dataset.index)]);
+      });
     }
 
     /* ===== FICHA DE MÁQUINAS ===== */
@@ -1148,26 +1191,61 @@
        Preencha abaixo o nome da ação do seu Apps Script que grava material
        (ex.: "addEstoque"). Enquanto estiver vazio, o botão avisa que não está ligado. */
     const ACAO_SALVAR = "";
+    let materialEditando = null;
 
-    function abrirModal() { $("modal").classList.add("on"); $("nome").focus(); }
+    function abrirModal(m = null) {
+      materialEditando = m;
+      $("materialTitle").textContent = m ? "Editar material" : "Nova entrada";
+      $("salvar").textContent = m ? "Salvar alterações" : "Salvar";
+      $("msg").textContent = "";
+      const usarBobinas = abaAtual === "BOBINAS" && !m;
+      $("nomeBobina").style.display = usarBobinas ? "" : "none";
+      $("nome").style.display = usarBobinas ? "none" : "";
+      if (usarBobinas) {
+        $("nomeBobina").innerHTML = '<option value="">Selecione uma bobina</option>' + materiais.map((b, i) =>
+          `<option value="${i}">${esc(b.material)}${b.tamanho ? ` · ${esc(b.tamanho)}` : ""}</option>`
+        ).join("");
+        $("nomeBobina").value = m ? String(materiais.indexOf(m)) : "";
+      } else {
+        $("nome").value = m?.material || "";
+      }
+      $("largura").value = m?.tamanho || "";
+      $("estoque").value = m?.estoque ?? "";
+      $("minimo").value = m?.minimo ?? "";
+      $("modal").classList.add("on");
+      (usarBobinas ? $("nomeBobina") : $("nome")).focus();
+    }
     function fecharModal() {
       $("modal").classList.remove("on");
       ["nome", "largura", "estoque", "minimo"].forEach(i => $(i).value = "");
+      $("nomeBobina").value = "";
+      $("nomeBobina").style.display = "none";
+      $("nome").style.display = "";
+      $("materialTitle").textContent = "Nova entrada";
+      $("salvar").textContent = "Salvar";
+      materialEditando = null;
       $("msg").textContent = "";
     }
 
     async function salvar() {
+      const valorBobina = $("nomeBobina").value;
+      const bobina = abaAtual === "BOBINAS" && valorBobina !== "" ? materiais[Number(valorBobina)] : null;
       const item = {
         action: ACAO_SALVAR, aba: abaAtual,
-        material: $("nome").value.trim(),
-        tamanho: $("largura").value, estoque: $("estoque").value, minimo: $("minimo").value
+        material: materialEditando ? $("nome").value.trim() : (bobina?.material || $("nome").value.trim()),
+        tamanho: $("largura").value, estoque: $("estoque").value, minimo: $("minimo").value,
+        id: materialEditando?.id || bobina?.id || "",
+        linha: materialEditando?.linha || bobina?.linha || "",
+        editar: !!materialEditando
       };
+      if (!materialEditando && abaAtual === "BOBINAS" && !bobina) { $("msg").textContent = "Selecione uma bobina."; return; }
       if (!item.material) { $("msg").textContent = "Informe a descrição."; return; }
       if (!ACAO_SALVAR) { $("msg").textContent = "Salvar ainda não está ligado ao Apps Script (veja ACAO_SALVAR no código)."; return; }
       $("salvar").disabled = true; $("msg").textContent = "Salvando…";
       try {
         await fetch(API + "?", { method: "POST", body: JSON.stringify(item) });
-        fecharModal(); toast("Material salvo"); carregar();
+        const editando = !!materialEditando;
+        fecharModal(); toast(editando ? "Material atualizado" : "Entrada salva"); carregar();
       } catch (e) { $("msg").textContent = "Erro ao salvar. Tente novamente."; }
       $("salvar").disabled = false;
     }
@@ -1191,10 +1269,17 @@
     $("modal").onclick = e => { if (e.target.id === "modal") fecharModal(); };
     document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
     $("q").oninput = render;
-    $("fs").onchange = render;
+        $("fsButtons").querySelectorAll(".status-filter").forEach(button => {
+      button.onclick = () => {
+        $("fs").value = button.dataset.value;
+        $("fsButtons").querySelectorAll(".status-filter").forEach(item => item.classList.toggle("on", item === button));
+        render();
+      };
+    });
     $("rf").onclick = () => carregar();
     carregar();
   </script>
+  <script src="/components/sidebar.js"></script>
 </body>
 
 </html>

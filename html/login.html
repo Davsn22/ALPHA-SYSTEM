@@ -1,251 +1,647 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'self'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
-<title>Entrar · Alpha</title>
-<style>
-:root{
-  --brand:#b3201f;--brand-dk:#8f1817;--brand-soft:#fbeaea;
-  --ink:#16181d;--muted:#6b6f78;--bg:#f5f3ef;--card:#fff;--line:#e7e2db;--side:#16181d;--side-ink:#c9ccd3;
-  --ok:#1f8a5b;--bad:#c0262d;
-  --sh:0 1px 2px rgba(20,20,30,.05),0 12px 40px rgba(20,20,30,.08);
-  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--brand-soft:#2a1514;--sh:0 1px 2px #0006,0 12px 40px #0008}}
-:root[data-theme=dark]{--ink:#eef0f4;--muted:#9aa0ab;--bg:#101216;--card:#181b21;--line:#272b33;--brand-soft:#2a1514;--sh:0 1px 2px #0006,0 12px 40px #0008}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr}
-button,input{font:inherit;color:inherit}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Entrar · Alpha</title>
+  <style>
+    :root {
+      --brand: #b3201f;
+      --brand-dk: #8f1817;
+      --brand-soft: #fbeaea;
+      --ink: #16181d;
+      --muted: #6b6f78;
+      --bg: #f5f3ef;
+      --card: #fff;
+      --line: #e7e2db;
+      --side: #16181d;
+      --side-ink: #c9ccd3;
+      --ok: #1f8a5b;
+      --bad: #c0262d;
+      --sh: 0 1px 2px rgba(20, 20, 30, .05), 0 12px 40px rgba(20, 20, 30, .08);
+      --f: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
 
-/* ===== Painel da marca ===== */
-.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--side);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(620px 420px at 88% 8%,rgba(179,32,31,.55),transparent 62%),
-  radial-gradient(520px 380px at 0% 100%,rgba(179,32,31,.28),transparent 62%),
-  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.06em;font-size:17px}
-.brand i{width:36px;height:36px;border-radius:11px;background:var(--brand);display:grid;place-items:center;font-style:normal;box-shadow:0 6px 18px rgba(179,32,31,.45)}
-.hero h2{font-size:clamp(28px,3.1vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:800;max-width:460px}
-.hero h2 em{font-style:normal;color:#ff8f89}
-.hero p.lead{color:var(--side-ink);max-width:400px;margin-top:14px;font-size:15px}
-.feat{list-style:none;display:grid;gap:14px;margin-top:34px}
-.feat li{display:flex;align-items:center;gap:14px}
-.feat .ic{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);display:grid;place-items:center;flex:none}
-.feat svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.feat b{display:block;font-size:14px}
-.feat span{color:var(--side-ink);font-size:13px}
-.hero small{color:var(--side-ink);opacity:.7}
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --ink: #eef0f4;
+        --muted: #9aa0ab;
+        --bg: #101216;
+        --card: #181b21;
+        --line: #272b33;
+        --brand-soft: #2a1514;
+        --sh: 0 1px 2px #0006, 0 12px 40px #0008
+      }
+    }
 
-/* ===== Formulário ===== */
-.form{display:grid;place-items:center;padding:32px 24px}
-.panel{width:min(410px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:34px 32px}
-.m-brand{display:none;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;margin-bottom:22px}
-.m-brand i{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal}
-h1{font-size:26px;letter-spacing:-.02em;line-height:1.15}
-.sub{color:var(--muted);margin:6px 0 24px}
-form{display:grid;gap:16px}
-label{display:grid;gap:7px;font-weight:600;font-size:13px}
-.fld{position:relative;display:block}
-.fld svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.inp{width:100%;height:46px;padding:0 12px 0 40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .15s,box-shadow .15s,background .15s}
-.inp:hover{border-color:color-mix(in srgb,var(--muted) 55%,var(--line))}
-.inp:focus{outline:none;border-color:var(--brand);background:var(--card);box-shadow:0 0 0 3px rgba(179,32,31,.16)}
-.inp:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px var(--card) inset}
-.pw .inp{padding-right:84px}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;padding:7px 9px;border-radius:7px}
-.pw button:hover{color:var(--ink);background:var(--line)}
-.pw button:focus-visible,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.err{color:var(--bad);font-size:13px;font-weight:600;min-height:20px}
-.btn{width:100%;height:48px;border-radius:10px;border:1px solid var(--brand);background:linear-gradient(180deg,#c42524,var(--brand));color:#fff;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(179,32,31,.28);transition:filter .15s,transform .1s}
-.btn:not(:disabled):not(.sec)::after{content:"→";transition:transform .15s}
-.btn:hover:not(:disabled){filter:brightness(1.07)}
-.btn:hover:not(:disabled)::after{transform:translateX(3px)}
-.btn:active:not(:disabled){transform:translateY(1px)}
-.btn:disabled{opacity:.65;cursor:not-allowed;box-shadow:none}
-.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
-.btn.sec:hover:not(:disabled){border-color:var(--muted);filter:none}
-.info{display:none;gap:12px;flex-direction:column;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:12px;padding:14px}
-.info.on{display:flex}
-.info .r{display:flex;gap:8px}
-.info .r .btn{flex:1;height:40px;font-size:14px;box-shadow:none}
-.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+    :root[data-theme=dark] {
+      --ink: #eef0f4;
+      --muted: #9aa0ab;
+      --bg: #101216;
+      --card: #181b21;
+      --line: #272b33;
+      --brand-soft: #2a1514;
+      --sh: 0 1px 2px #0006, 0 12px 40px #0008
+    }
 
-@media (prefers-reduced-motion:no-preference){
-  .panel{animation:subir .45s ease both}
-  @keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-}
-@media(max-width:860px){
-  body{grid-template-columns:1fr}
-  .hero{display:none}
-  .m-brand{display:flex}
-  .form{padding:20px 16px;align-items:start}
-  .panel{border:0;box-shadow:none;background:transparent;padding:18px 4px}
-}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: var(--f);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    /* ===== Painel da marca ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--side);
+      color: #fff;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(620px 420px at 88% 8%, rgba(179, 32, 31, .55), transparent 62%),
+        radial-gradient(520px 380px at 0% 100%, rgba(179, 32, 31, .28), transparent 62%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 44px)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      font-size: 17px
+    }
+
+    .brand i {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      box-shadow: 0 6px 18px rgba(179, 32, 31, .45)
+    }
+
+    .hero h2 {
+      font-size: clamp(28px, 3.1vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      font-weight: 800;
+      max-width: 460px
+    }
+
+    .hero h2 em {
+      font-style: normal;
+      color: #ff8f89
+    }
+
+    .hero p.lead {
+      color: var(--side-ink);
+      max-width: 400px;
+      margin-top: 14px;
+      font-size: 15px
+    }
+
+    .feat {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 34px
+    }
+
+    .feat li {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .feat .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .06);
+      display: grid;
+      place-items: center;
+      flex: none
+    }
+
+    .feat svg {
+      width: 21px;
+      height: 21px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .feat b {
+      display: block;
+      font-size: 14px
+    }
+
+    .feat span {
+      color: var(--side-ink);
+      font-size: 13px
+    }
+
+    .hero small {
+      color: var(--side-ink);
+      opacity: .7
+    }
+
+    /* ===== Formulário ===== */
+    .form {
+      display: grid;
+      place-items: center;
+      padding: 32px 24px
+    }
+
+    .panel {
+      width: min(410px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--sh);
+      padding: 34px 32px
+    }
+
+    .m-brand {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      margin-bottom: 22px
+    }
+
+    .m-brand i {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-style: normal
+    }
+
+    h1 {
+      font-size: 26px;
+      letter-spacing: -.02em;
+      line-height: 1.15
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 6px 0 24px
+    }
+
+    form {
+      display: grid;
+      gap: 16px
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 13px
+    }
+
+    .fld {
+      position: relative;
+      display: block
+    }
+
+    .fld svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none
+    }
+
+    .inp {
+      width: 100%;
+      height: 46px;
+      padding: 0 12px 0 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      transition: border-color .15s, box-shadow .15s, background .15s
+    }
+
+    .inp:hover {
+      border-color: color-mix(in srgb, var(--muted) 55%, var(--line))
+    }
+
+    .inp:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(179, 32, 31, .16)
+    }
+
+    .inp:-webkit-autofill {
+      -webkit-text-fill-color: var(--ink);
+      box-shadow: 0 0 0 100px var(--card) inset
+    }
+
+    .pw .inp {
+      padding-right: 84px
+    }
+
+    .pw button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 7px 9px;
+      border-radius: 7px
+    }
+
+    .pw button:hover {
+      color: var(--ink);
+      background: var(--line)
+    }
+
+    .pw button:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px
+    }
+
+    .err {
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px
+    }
+
+    .btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--brand);
+      background: linear-gradient(180deg, #c42524, var(--brand));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(179, 32, 31, .28);
+      transition: filter .15s, transform .1s
+    }
+
+    .btn:not(:disabled):not(.sec)::after {
+      content: "→";
+      transition: transform .15s
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.07)
+    }
+
+    .btn:hover:not(:disabled)::after {
+      transform: translateX(3px)
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px)
+    }
+
+    .btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      box-shadow: none
+    }
+
+    .btn.sec {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: none
+    }
+
+    .btn.sec:hover:not(:disabled) {
+      border-color: var(--muted);
+      filter: none
+    }
+
+    .info {
+      display: none;
+      gap: 12px;
+      flex-direction: column;
+      background: var(--brand-soft);
+      border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .info.on {
+      display: flex
+    }
+
+    .info .r {
+      display: flex;
+      gap: 8px
+    }
+
+    .info .r .btn {
+      flex: 1;
+      height: 40px;
+      font-size: 14px;
+      box-shadow: none
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 22px
+    }
+
+    @media (prefers-reduced-motion:no-preference) {
+      .panel {
+        animation: subir .45s ease both
+      }
+
+      @keyframes subir {
+        from {
+          opacity: 0;
+          transform: translateY(10px)
+        }
+
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+    }
+
+    @media(max-width:860px) {
+      body {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        display: none
+      }
+
+      .m-brand {
+        display: flex
+      }
+
+      .form {
+        padding: 20px 16px;
+        align-items: start
+      }
+
+      .panel {
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        padding: 18px 4px
+      }
+    }
+  </style>
 </head>
+
 <body>
-<section class="hero">
-  <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="150"></a>
+  <section class="hero">
+    <a class="brand" href="/index.html"><img src="/img/ALPHA LOGO2.png" alt="ALPHA" height="150"></a>
 
-  <div>
-    <h2>Do orçamento à entrega, <em>tudo em um só fluxo.</em></h2>
-    <p class="lead">Ordens de serviço, produção, estoque e financeiro conectados.</p>
-    <ul class="feat">
-      <li>
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-        <div><b>Orçamentos e ordens de serviço</b><span>Do pedido ao PDF em poucos cliques</span></div>
-      </li>
-      <li>
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></span>
-        <div><b>Produção em tempo real</b><span>Cada OS na sua etapa, sempre atualizada</span></div>
-      </li>
-      <li>
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-        <div><b>Estoque e financeiro</b><span>Materiais, contas a pagar e a receber</span></div>
-      </li>
-    </ul>
-  </div>
+    <div>
+      <h2>Do orçamento à entrega, <em>tudo em um só fluxo.</em></h2>
+      <p class="lead">Ordens de serviço, produção, estoque e financeiro conectados.</p>
+      <ul class="feat">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h8l4 4v14H6z" />
+              <path d="M14 3v4h4M9 12h6M9 16h6" />
+            </svg></span>
+          <div><b>Orçamentos e ordens de serviço</b><span>Do pedido ao PDF em poucos cliques</span></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="5" height="16" rx="1.5" />
+              <rect x="10" y="4" width="5" height="10" rx="1.5" />
+              <rect x="17" y="4" width="4" height="13" rx="1.5" />
+            </svg></span>
+          <div><b>Produção em tempo real</b><span>Cada OS na sua etapa, sempre atualizada</span></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
+              <path d="M3 8l9 5 9-5M12 13v8" />
+            </svg></span>
+          <div><b>Estoque e financeiro</b><span>Materiais, contas a pagar e a receber</span></div>
+        </li>
+      </ul>
+    </div>
 
-  <small>Acesso restrito à equipe</small>
-</section>
+    <small>Acesso restrito à equipe</small>
+  </section>
 
-<section class="form">
-  <div class="panel">
-    <div class="m-brand"><i>A</i>ALPHA</div>
-    <h1>Bem-vindo de volta</h1>
-    <p class="sub">Entre com o seu e-mail e a sua senha.</p>
+  <section class="form">
+    <div class="panel">
+      <div class="m-brand"><i>A</i>ALPHA</div>
+      <h1>Bem-vindo de volta</h1>
+      <p class="sub">Entre com o seu e-mail e a sua senha.</p>
 
-    <form id="f" novalidate>
+      <form id="f" novalidate>
 
-      <div class="info" id="sessao">
-        <div>Você já está conectado como <b id="quem"></b>.</div>
-        <div class="r"><button type="button" class="btn" id="continuar">Continuar</button><button type="button" class="btn sec" id="sair">Sair</button></div>
-      </div>
+        <div class="info" id="sessao">
+          <div>Você já está conectado como <b id="quem"></b>.</div>
+          <div class="r"><button type="button" class="btn" id="continuar">Continuar</button><button type="button"
+              class="btn sec" id="sair">Sair</button></div>
+        </div>
 
-      <label>E-mail
-        <span class="fld">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <input class="inp" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
-        </span>
-      </label>
-      <label>Senha
-        <span class="fld pw">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <input class="inp" id="password" type="password" autocomplete="current-password" required>
-          <button type="button" id="ver" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
-        </span>
-      </label>
-      <div class="err" id="err" role="alert" aria-live="polite"></div>
-      <button class="btn" id="go" type="submit">Entrar</button>
-    </form>
+        <label>E-mail
+          <span class="fld">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <input class="inp" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"
+              required autofocus>
+          </span>
+        </label>
+        <label>Senha
+          <span class="fld pw">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="2" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+            <input class="inp" id="password" type="password" autocomplete="current-password" required>
+            <button type="button" id="ver" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+          </span>
+        </label>
+        <div class="err" id="err" role="alert" aria-live="polite"></div>
+        <button class="btn" id="go" type="submit">Entrar</button>
+      </form>
 
-    <p class="foot">Acesso restrito à equipe · Alpha System</p>
-  </div>
-</section>
 
-<script>
-/* Endereço do Apps Script usado no login. Para as sessões valerem em todo o sistema,
-   ele precisa ser o MESMO projeto das demais telas (veja o aviso no texto). */
-const LOGIN_URL = "https://script.google.com/macros/s/AKfycbyVNA5EMcXXgJjYbJSksLghf5dXHYF5EW0_65D0O95rpE5VlCgTmu7GYM4Ro804jOJO/exec";
+      <p class="foot">Acesso restrito à equipe · Alpha 360</p>
+      <small style="display: block; text-align: center; cursor: pointer;"
+        onclick="location.href='/html/cadastro.html'">Criar conta</small>
 
-const $ = id => document.getElementById(id);
-const CHAVES = ["token", "email", "name", "alpha_exp"];
-const MAX_FALHAS = 5, BLOQUEIO_S = 60, SESSAO_PADRAO_H = 12;
+    </div>
+  </section>
 
-const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
+  <script>
+    /* Endereço do Apps Script usado no login. Para as sessões valerem em todo o sistema,
+       ele precisa ser o MESMO projeto das demais telas (veja o aviso no texto). */
+    const LOGIN_URL = "https://script.google.com/macros/s/AKfycbyVNA5EMcXXgJjYbJSksLghf5dXHYF5EW0_65D0O95rpE5VlCgTmu7GYM4Ro804jOJO/exec";
 
-/* ---------- sessão já existente ---------- */
-(function () {
-  const tk = localStorage.getItem("token"), exp = Number(localStorage.getItem("alpha_exp") || 0);
-  if (tk && exp && Date.now() > exp) { CHAVES.forEach(k => localStorage.removeItem(k)); return; }   // vencida
-  if (!tk) return;
-  $("quem").textContent = localStorage.getItem("name") || localStorage.getItem("email") || "usuário";
-  $("sessao").classList.add("on");
-})();
-$("continuar").onclick = () => location.replace("/index.html");
-$("sair").onclick = () => { CHAVES.forEach(k => localStorage.removeItem(k)); $("sessao").classList.remove("on"); $("email").focus(); };
+    const $ = id => document.getElementById(id);
+    const CHAVES = ["token", "email", "name", "alpha_exp"];
+    const MAX_FALHAS = 5, BLOQUEIO_S = 60, SESSAO_PADRAO_H = 12;
 
-/* ---------- mostrar/ocultar senha ---------- */
-$("ver").onclick = () => {
-  const mostrar = $("password").type === "password";
-  $("password").type = mostrar ? "text" : "password";
-  $("ver").textContent = mostrar ? "Ocultar" : "Mostrar";
-  $("ver").setAttribute("aria-pressed", String(mostrar));
-  $("ver").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-};
+    const tema = localStorage.getItem("alpha_theme"); if (tema) document.documentElement.dataset.theme = tema;
 
-/* ---------- bloqueio visual após várias falhas (o bloqueio de verdade fica no servidor) ---------- */
-let timer = null;
-function restante() { return Math.ceil((Number(localStorage.getItem("alpha_bloq") || 0) - Date.now()) / 1000); }
-function atualizaBloqueio() {
-  const s = restante();
-  if (s > 0) {
-    $("go").disabled = true; $("go").textContent = `Aguarde ${s}s…`;
-    clearTimeout(timer); timer = setTimeout(atualizaBloqueio, 1000);
-  } else {
-    clearTimeout(timer); $("go").disabled = false; $("go").textContent = "Entrar";
-    if (localStorage.getItem("alpha_bloq")) { localStorage.removeItem("alpha_bloq"); localStorage.setItem("alpha_falhas", "0"); }
-  }
-}
-atualizaBloqueio();
+    /* ---------- sessão já existente ---------- */
+    (function () {
+      const tk = localStorage.getItem("token"), exp = Number(localStorage.getItem("alpha_exp") || 0);
+      if (tk && exp && Date.now() > exp) { CHAVES.forEach(k => localStorage.removeItem(k)); return; }   // vencida
+      if (!tk) return;
+      $("quem").textContent = localStorage.getItem("name") || localStorage.getItem("email") || "usuário";
+      $("sessao").classList.add("on");
+    })();
+    $("continuar").onclick = () => location.replace("/index.html");
+    $("sair").onclick = () => { CHAVES.forEach(k => localStorage.removeItem(k)); $("sessao").classList.remove("on"); $("email").focus(); };
 
-function erro(msg) { $("err").textContent = msg || ""; }
-function falhou(msgServidor) {
-  const n = Number(localStorage.getItem("alpha_falhas") || 0) + 1;
-  localStorage.setItem("alpha_falhas", String(n));
-  if (n >= MAX_FALHAS) { localStorage.setItem("alpha_bloq", String(Date.now() + BLOQUEIO_S * 1000)); atualizaBloqueio(); }
-  // mensagem única: não revela se o e-mail existe. Só repassa o aviso de bloqueio do servidor.
-  erro(/tentativas/i.test(msgServidor || "") ? msgServidor : "E-mail ou senha incorretos.");
-  $("password").value = ""; $("password").focus();
-}
+    /* ---------- mostrar/ocultar senha ---------- */
+    $("ver").onclick = () => {
+      const mostrar = $("password").type === "password";
+      $("password").type = mostrar ? "text" : "password";
+      $("ver").textContent = mostrar ? "Ocultar" : "Mostrar";
+      $("ver").setAttribute("aria-pressed", String(mostrar));
+      $("ver").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+    };
 
-async function sha256(texto) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
+    /* ---------- bloqueio visual após várias falhas (o bloqueio de verdade fica no servidor) ---------- */
+    let timer = null;
+    function restante() { return Math.ceil((Number(localStorage.getItem("alpha_bloq") || 0) - Date.now()) / 1000); }
+    function atualizaBloqueio() {
+      const s = restante();
+      if (s > 0) {
+        $("go").disabled = true; $("go").textContent = `Aguarde ${s}s…`;
+        clearTimeout(timer); timer = setTimeout(atualizaBloqueio, 1000);
+      } else {
+        clearTimeout(timer); $("go").disabled = false; $("go").textContent = "Entrar";
+        if (localStorage.getItem("alpha_bloq")) { localStorage.removeItem("alpha_bloq"); localStorage.setItem("alpha_falhas", "0"); }
+      }
+    }
+    atualizaBloqueio();
 
-/* ---------- entrar ---------- */
-$("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (restante() > 0 || $("go").disabled) return;
-  erro("");
+    function erro(msg) { $("err").textContent = msg || ""; }
+    function falhou(msgServidor) {
+      const n = Number(localStorage.getItem("alpha_falhas") || 0) + 1;
+      localStorage.setItem("alpha_falhas", String(n));
+      if (n >= MAX_FALHAS) { localStorage.setItem("alpha_bloq", String(Date.now() + BLOQUEIO_S * 1000)); atualizaBloqueio(); }
+      // mensagem única: não revela se o e-mail existe. Só repassa o aviso de bloqueio do servidor.
+      erro(/tentativas/i.test(msgServidor || "") ? msgServidor : "E-mail ou senha incorretos.");
+      $("password").value = ""; $("password").focus();
+    }
 
-  const email = $("email").value.trim().toLowerCase(), senha = $("password").value;
-  if (!email || !senha) return erro("Preencha e-mail e senha.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("Digite um e-mail válido.");
+    async function sha256(texto) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
 
-  $("go").disabled = true; $("go").textContent = "Entrando…";
-  const ctl = new AbortController(), limite = setTimeout(() => ctl.abort(), 20000);
-  try {
-    const r = await fetch(LOGIN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "login", email, passwordHash: await sha256(senha) }),
-      signal: ctl.signal
+    /* ---------- entrar ---------- */
+    $("f").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (restante() > 0 || $("go").disabled) return;
+      erro("");
+
+      const email = $("email").value.trim().toLowerCase(), senha = $("password").value;
+      if (!email || !senha) return erro("Preencha e-mail e senha.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("Digite um e-mail válido.");
+
+      $("go").disabled = true; $("go").textContent = "Entrando…";
+      const ctl = new AbortController(), limite = setTimeout(() => ctl.abort(), 20000);
+      try {
+        const r = await fetch(LOGIN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", email, passwordHash: await sha256(senha) }),
+          signal: ctl.signal
+        });
+        const d = await r.json();
+        if (!d.success || !d.token) { falhou(d.message); return; }
+
+        CHAVES.forEach(k => localStorage.removeItem(k));          // garante que nada da sessão anterior sobra
+        localStorage.setItem("token", d.token);
+        localStorage.setItem("email", d.email || email);
+        localStorage.setItem("name", d.name || "");
+        localStorage.setItem("alpha_exp", String(Number(d.expira) || Date.now() + SESSAO_PADRAO_H * 3600 * 1000));
+        localStorage.removeItem("alpha_falhas"); localStorage.removeItem("alpha_bloq");
+        $("password").value = "";
+        location.replace("/index.html");                            // replace: o botão "voltar" não retorna ao login
+      } catch (err) {
+        erro(err.name === "AbortError" ? "O servidor demorou para responder. Tente novamente." : "Erro de conexão. Tente novamente.");
+      } finally {
+        clearTimeout(limite);
+        if (restante() <= 0) { $("go").disabled = false; $("go").textContent = "Entrar"; }
+      }
     });
-    const d = await r.json();
-    if (!d.success || !d.token) { falhou(d.message); return; }
-
-    CHAVES.forEach(k => localStorage.removeItem(k));          // garante que nada da sessão anterior sobra
-    localStorage.setItem("token", d.token);
-    localStorage.setItem("email", d.email || email);
-    localStorage.setItem("name", d.name || "");
-    localStorage.setItem("alpha_exp", String(Number(d.expira) || Date.now() + SESSAO_PADRAO_H * 3600 * 1000));
-    localStorage.removeItem("alpha_falhas"); localStorage.removeItem("alpha_bloq");
-    $("password").value = "";
-    location.replace("/index.html");                            // replace: o botão "voltar" não retorna ao login
-  } catch (err) {
-    erro(err.name === "AbortError" ? "O servidor demorou para responder. Tente novamente." : "Erro de conexão. Tente novamente.");
-  } finally {
-    clearTimeout(limite);
-    if (restante() <= 0) { $("go").disabled = false; $("go").textContent = "Entrar"; }
-  }
-});
-</script>
+  </script>
 </body>
+
 </html>
