@@ -752,6 +752,14 @@
         <button data-p="semana">Semana</button>
         <button data-p="mes">Mês</button>
       </div>
+      <label class="muted" style="display:flex;gap:6px;align-items:center">Data inicial
+        <input class="inp" id="dataInicio" type="date" aria-label="Data inicial">
+      </label>
+      <label class="muted" style="display:flex;gap:6px;align-items:center">Data final
+        <input class="inp" id="dataFim" type="date" aria-label="Data final">
+      </label>
+      <button class="btn sm" id="limparDatas" type="button">Limpar datas</button>
+
       <label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="soAtras"> Só
         atrasadas</label>
       <span class="muted" id="info"></span>
@@ -815,6 +823,14 @@
 
     function inicioSemana() { const d = new Date(), w = d.getDay() || 7; d.setDate(d.getDate() - w + 1); d.setHours(0, 0, 0, 0); return d; }
 
+    function dataISO(v) {
+      const texto = String(v ?? '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) return texto;
+      const d = dt(v);
+      if (!d) return "";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
     async function carregar(silencioso) {
       if (!silencioso && !lista.length) $("area").innerHTML = `<div class="empty">Carregando…</div>`;
       try {
@@ -840,12 +856,16 @@
     function filtrada() {
       const q = norm($("q").value.trim()), sw = inicioSemana(), hj = new Date(); hj.setHours(0, 0, 0, 0);
       const ini = new Date(); ini.setDate(1); ini.setHours(0, 0, 0, 0);
+      const dataInicio = $("dataInicio").value, dataFim = $("dataFim").value;
       const l = lista.filter(o => {
         if (fStatus && o.status !== fStatus) return false;
         const d = dt(o.data);
         if (fPer === "hoje" && !(d && d >= hj)) return false;
         if (fPer === "semana" && !(d && d >= sw)) return false;
         if (fPer === "mes" && !(d && d >= ini)) return false;
+        const dataOS = dataISO(o.data);
+        if (dataInicio && (!dataOS || dataOS < dataInicio)) return false;
+        if (dataFim && (!dataOS || dataOS > dataFim)) return false;
         if ($("soAtras").checked && !atrasada(o)) return false;
         return !q || norm([o.os, o.cliente, o.resp, o.material, o.contato, o.etapa, o.status].join(" ")).includes(q);
       });
@@ -923,6 +943,8 @@
     function marca(id, btn) { document.querySelectorAll("#" + id + " button").forEach(x => x.classList.toggle("on", x === btn)); }
     (() => { const b = document.querySelector(`#segV button[data-v="${view}"]`); if (b) marca("segV", b); })();
     $("q").oninput = () => { mostrar = PAGINA; render(); };
+    ["dataInicio", "dataFim"].forEach(id => $(id).onchange = () => { fPer = ""; marca("segP", document.querySelector("#segP button[data-p=\"\"]")); mostrar = PAGINA; render(); });
+    $("limparDatas").onclick = () => { $("dataInicio").value = ""; $("dataFim").value = ""; mostrar = PAGINA; render(); };
     $("soAtras").onchange = () => { mostrar = PAGINA; render(); };
     $("kAcard").onclick = () => { $("soAtras").checked = !$("soAtras").checked; mostrar = PAGINA; render(); };
     $("rf").onclick = () => carregar();
