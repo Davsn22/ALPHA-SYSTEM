@@ -1005,9 +1005,15 @@
         pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297); pdf.rect(10, 20, 125, 240); pdf.addImage(await qrCanvas(urlQR), "PNG", 147, 180, 31, 31);
         pdf.setFontSize(10); pdf.text("Pedido pronto", 150, 279); pdf.setFontSize(14); pdf.text(o.cliente || "", 166, 55, { angle: 270 }); pdf.text(o.contato || "", 155, 42, { angle: 270 }); pdf.text(String(o.os), 188, 24, { angle: 270 }); pdf.text(dataBR(o.data), 188, 127, { angle: 270 });
         if (o.img) {
-          let img = await carregarImgPDF(o.img);
-          if (img.width >= img.height) { const c = document.createElement("canvas"), ctx = c.getContext("2d"); c.width = img.height; c.height = img.width; ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(img, 0, 0); img = await carregarImgPDF(c.toDataURL("image/png")); }
-          const escala = Math.min(100 / img.width, 220 / img.height), w = img.width * escala, h = img.height * escala; pdf.addImage(img, "PNG", 10 + (100 - w) / 2, 15 + (220 - h) / 2, w, h);
+          const img = await carregarImgPDF(o.img);
+          if (img.width >= img.height) {
+            // Rotaciona no PDF: converter a imagem remota por canvas causa bloqueio de CORS.
+            const escala = Math.min(220 / img.width, 100 / img.height), w = img.width * escala, h = img.height * escala;
+            pdf.addImage(img, "PNG", 60 - w / 2, 125 - h / 2, w, h, undefined, "FAST", 90);
+          } else {
+            const escala = Math.min(100 / img.width, 220 / img.height), w = img.width * escala, h = img.height * escala;
+            pdf.addImage(img, "PNG", 10 + (100 - w) / 2, 15 + (220 - h) / 2, w, h);
+          }
         }
         const blob = pdf.output("blob"), nome = (o.cliente || "cliente").replace(/[\\/:*?"<>|]+/g, "").trim(); pdf.save(`ORDEM_DE_SERVICO_${o.os}_${nome}.pdf`);
         const fd = new FormData(); fd.append("file", blob, `OS_${o.os}.pdf`); fd.append("printer", "FRENTE"); fd.append("copies", 1);
