@@ -1016,7 +1016,7 @@
             if (img.width >= img.height) {
               // A rotação ocorre no PDF; estas coordenadas centralizam a caixa já rotacionada.
               const escala = Math.min(220 / img.width, 100 / img.height), w = img.width * escala, h = img.height * escala;
-              pdf.addImage(img, "PNG", 60 + h / 2, 125 - w / 2, w, h, `layout-os-${o.os}`, "FAST", 90);
+              pdf.addImage(img, "PNG", 60 + h / 2, 125 - w / 2, w, h, `layout-os-${o.os}`, "FAST", 270);
             } else {
               const escala = Math.min(100 / img.width, 220 / img.height), w = img.width * escala, h = img.height * escala;
               pdf.addImage(img, "PNG", 10 + (100 - w) / 2, 15 + (220 - h) / 2, w, h, `layout-os-${o.os}`, "FAST");
