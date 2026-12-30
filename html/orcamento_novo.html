@@ -636,7 +636,7 @@ function coletar() {
     quantidade: r.querySelector(".qtd").value || 0,
     valor: r.querySelector(".valor").value || ""
   })).filter(i => i.material);
-  return { client: $("client").value.trim(), contact: $("contact").value.trim(), itens };
+  return { client: $("client").value.trim(), contact: $("contact").value.trim(), validade: $("validade").value, itens };
 }
 
 /* Formato exigido pelo salvarOrcamento do Apps Script:
@@ -724,29 +724,42 @@ async function paginaReferencia(pdf, d) {
   pdf.addImage(dataUrl, "JPEG", aX + (aW - w) / 2, aY + (aH - h) / 2, w, h);
 }
 
+function dataPDF(valor) {
+  if (!valor) return "";
+  const data = new Date(`${valor}T12:00:00`);
+  return isNaN(data) ? "" : data.toLocaleDateString("pt-BR");
+}
+
 async function gerarPDF(d) {
   const { jsPDF } = window.jspdf, pdf = new jsPDF({ compress: true });
   let comFundo = true, comReferencia = true;
-  try { pdf.addImage(await carregarFundo(), "JPEG", 0, 0, 215, 270); }
+  try { pdf.addImage(await carregarFundo(), "JPEG", 0, 0, 215, 297); }
   catch (e) { console.error("Fundo do PDF não carregou:", e); comFundo = false; }
 
-  pdf.setFontSize(11);
-  pdf.text(d.client, 40, 80);
-  pdf.text(d.contact, 33, 86);
-  let y = 133;
+  // Same font family, weight, color, and sizes as the O.S. PDF.
+  pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(12);
+  pdf.text(d.client, 45, 88);
+  pdf.text(d.contact, 35, 95);
+  pdf.setFontSize(14);
+  pdf.text(String(numeroOrcamento), 23, 75);
+  pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75);
+  pdf.text(dataPDF(d.validade), 176, 75);
+  pdf.setFontSize(12);
+  let y = 119;
   d.itens.forEach(i => {
-    const t = pdf.splitTextToSize(`${i.material} ${i.largura}x${i.altura}`.trim(), 145)[0];
-    pdf.text(t, 10, y);
-    if (i.quantidade) pdf.text(String(i.quantidade), 185, y);
-    if (i.valor) pdf.text(String(i.valor), 160, y);
-    y += 6;
+    if (y > 175) return;
+    const t = pdf.splitTextToSize(`${i.material} ${i.largura}x${i.altura}`.trim(), 132)[0];
+    const area = (Number(i.largura) / 100) * (Number(i.altura) / 100);
+    const totalItem = (Number(i.valor) || 0) * area * (Number(i.quantidade) || 0);
+    pdf.text(t, 13, y);
+    if (totalItem) pdf.text(brl(totalItem), 183, y, { align: "right" });
+    if (i.quantidade) pdf.text(String(i.quantidade), 210, y, { align: "right" });
+    y += 7;
   });
-  pdf.text(T.fin.toFixed(2), 162, 172);
-  pdf.text(String(numeroOrcamento), 25, 67);
-  pdf.text(new Date().toLocaleDateString("pt-BR"), 96, 67);
+  pdf.setFontSize(12);
+  pdf.text(brl(T.fin), 210, 190, { align: "right" });
   pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 285);
-  pdf.setFont("helvetica", "bold"); pdf.setFontSize(16); pdf.setTextColor(0, 102, 204);
-  pdf.text(localStorage.getItem("name") || "", 40, 256);
+  pdf.setFontSize(16); pdf.text(localStorage.getItem("name") || "", 40, 282);
 
   if (refImg && refFile) {
     try { await paginaReferencia(pdf, d); }
