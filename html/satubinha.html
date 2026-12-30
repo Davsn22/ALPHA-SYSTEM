@@ -19,9 +19,11 @@
     .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.inp{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);min-width:0}.tools .inp{width:auto;flex:1;min-width:200px}.muted{color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:95;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);box-shadow:var(--sh)}
     .table-card{padding:6px 10px;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th[role=button]{cursor:pointer}th[role=button]:hover{color:var(--brand)}td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:hover td{background:var(--brand-soft)}
     .status{padding:6px 9px;border:0;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;background:var(--line);color:var(--ink)}.status.pendente{background:#b86e0022;color:var(--warn)}.status.em-progresso{background:#4855e622;color:#4855e6}.status.concluido{background:#1f8a5b22;color:var(--ok)}.status.entregue{background:#1f8a5b22;color:var(--ok)}.status.cancelado{background:#c0262d22;color:var(--bad)}
+
     .thumb{display:block;width:48px;height:56px;object-fit:cover;border-radius:7px;cursor:zoom-in;background:var(--line)}.empty{text-align:center;padding:32px;color:var(--muted)}.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px;background:#000b;cursor:zoom-out}.modal.on{display:flex}.modal img{max-width:min(100%,1000px);max-height:90vh;object-fit:contain;border-radius:10px}
-    @media(max-width:650px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:12px}.kpi b{font-size:24px}.tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.tools #q,.tools #markDelivered{grid-column:1/-1;width:100%;min-height:44px}.tools #refresh{min-height:42px}.tools #info{grid-column:1/-1}.table-card{padding:4px;margin:0 -4px}.table-card table{min-width:650px}}
+    @media(max-width:650px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:12px}.kpi b{font-size:24px}.tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.tools #q,.tools #markDelivered,.tools #printPending{grid-column:1/-1;width:100%;min-height:44px}.tools #refresh{min-height:42px}.tools #info{grid-column:1/-1}.table-card{padding:4px;margin:0 -4px}.table-card table{min-width:650px}}
     @media(max-width:480px){.top{display:grid;grid-template-columns:42px minmax(0,1fr) 42px 42px;gap:7px;padding:max(8px,env(safe-area-inset-top)) 12px 9px}.top h1{font-size:17px}.top #user{display:none}.top .btn{min-width:40px;min-height:40px;padding:7px}.main{padding:14px 12px calc(24px + env(safe-area-inset-bottom))}.table-card{overflow-x:auto}.table-card table{min-width:610px}th,td{padding:8px 7px;font-size:11px}}
+    @media(max-width:650px){.table-card{overflow:visible;padding:8px}.table-card table{display:block;width:100%;min-width:0}.table-card thead{display:none}.table-card tbody{display:grid;gap:10px}.table-card tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;padding:6px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card);box-shadow:var(--sh)}.table-card tbody td{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 2px;border:0;font-size:12px;overflow-wrap:anywhere}.table-card tbody td::before{content:attr(data-label);color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.table-card tbody td[colspan]::before{display:none}.table-card tbody td:nth-child(4),.table-card tbody td:nth-child(5){grid-column:1/-1}.table-card tbody td:nth-child(7){justify-content:center}.table-card .status{max-width:100%;min-height:36px}.thumb{width:54px;height:60px}}
   </style>
 </head>
 <body>
@@ -41,8 +43,9 @@
     </section>
     <nav class="tabs" id="tabs" aria-label="Filtrar ordens por cliente"></nav>
     <section class="tools">
-      <input class="inp" id="q" type="search" placeholder="Buscar OS, cliente, responsável ou material…" aria-label="Buscar ordens">
+      <input class="inp" id="q" type="search" placeholder="Buscar OS, secretaria ou responsável (ex.: SEMUS - Maria)…" aria-label="Buscar ordens por OS, secretaria ou responsável">
       <button class="btn" id="markDelivered" type="button">✓ Marcar resultados como entregues</button>
+      <button class="btn" id="printPending" type="button">▣ Imprimir pendentes</button>
       <button class="btn" id="refresh" type="button">↻ Atualizar</button>
       <span class="muted" id="info" aria-live="polite"></span>
     </section>
@@ -65,21 +68,128 @@
     let listaCompleta = [], clienteAtual = "TODOS", ordemAtual = {Date:"desc"};
     const abas = [["ENTREGA","Pendente entrega"],["TODOS","Todos"],["SATUBINHA","Satubinha"],["SEMAD","SEMAD"],["SEMUS","SEMUS"],["SEMED","SEMED"],["SEMAS","SEMAS"]];
     const statusOptions = ["PENDENTE","EM PROGRESSO","CONCLUIDO","ENTREGUE","CANCELADO"];
+    const secretarias = ["SATUBINHA","SEMAD","SEMUS","SEMED","SEMAS"];
+    const normalizarBusca = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+    function clienteContemSecretaria(cliente, secretaria) {
+      const nome = ` ${normalizarBusca(cliente)} `;
+      return nome.includes(` ${normalizarBusca(secretaria)} `);
+    }
+    function clientePermitido(cliente) {
+      return secretarias.some(secretaria => clienteContemSecretaria(cliente, secretaria));
+    }
     const statusClass = status => String(status || "PENDENTE").trim().toLowerCase().replace(/\s+/g,"-").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const toDate = value => { const d = new Date(value); return Number.isNaN(d.getTime()) ? null : d; };
     function toast(text){document.querySelector(".toast")?.remove();const node=document.createElement("div");node.className="toast";node.textContent=text;document.body.append(node);setTimeout(()=>node.remove(),3200)}
     function converterLink(url){const match=String(url||"").match(/\/d\/([^/]+)/);return match?`https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`:url}
-    function desenharAbas(){ $("tabs").innerHTML=abas.map(([key,label])=>`<button class="tab ${key===clienteAtual?"on":""}" type="button" data-cliente="${key}">${label}</button>`).join("");$("tabs").querySelectorAll("button").forEach(button=>button.onclick=()=>{clienteAtual=button.dataset.cliente;desenharAbas();render()}) }
-    function filtrar(){const terms=$("q").value.trim().toLocaleLowerCase("pt-BR").split(/\s+/).filter(Boolean);let items=listaCompleta.filter(item=>{const status=String(item.status||item.Status||"").trim().toUpperCase();const cliente=String(item.Cliente||"").trim().toUpperCase();const matchTab=clienteAtual==="TODOS"||(clienteAtual==="ENTREGA"?status==="CONCLUIDO":cliente===clienteAtual);const responsavel=[item.Name,item.Responsavel,item.Responsável,item.Recebedor,item["A receber"],item["Responsável a receber"]].filter(Boolean).join(" ");const searchable=[item.OS,responsavel,item.Cliente,item.Material,item.status,item.Status].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");return matchTab&&terms.every(term=>searchable.includes(term.normalize("NFD").replace(/[\u0300-\u036f]/g,"")))});const sort=Object.keys(ordemAtual)[0],direction=ordemAtual[sort]==="asc"?1:-1;items.sort((a,b)=>{let x=a[sort]??"",y=b[sort]??"";if(sort==="Date"){return ((toDate(x)?.getTime()||0)-(toDate(y)?.getTime()||0))*direction}return String(x).localeCompare(String(y),"pt-BR",{numeric:true,sensitivity:"base"})*direction});return items}
-    function render(){const items=filtrar();const counts={pending:0,progress:0,done:0};listaCompleta.forEach(item=>{const s=String(item.status||item.Status||"").trim().toUpperCase();if(s==="PENDENTE")counts.pending++;if(s==="EM PROGRESSO")counts.progress++;if(s==="CONCLUIDO"||s==="ENTREGUE")counts.done++});$("kTotal").textContent=items.length;$("kPending").textContent=counts.pending;$("kProgress").textContent=counts.progress;$("kDone").textContent=counts.done;$("info").textContent=`${items.length} ${items.length===1?"ordem encontrada":"ordens encontradas"}`;
-      if(!items.length){$("osTable").innerHTML='<tr><td colspan="7" class="empty">Nenhuma ordem encontrada.</td></tr>';return}
-      $("osTable").innerHTML=items.map(item=>{const status=String(item.status||item.Status||"PENDENTE").trim().toUpperCase();const date=toDate(item.Date);const image=item["Imagem/Arquivo"]?converterLink(item["Imagem/Arquivo"]):"";return `<tr><td>${date?date.toLocaleDateString("pt-BR"):"—"}</td><td><strong>${esc(item.OS||"—")}</strong></td><td>${esc(item.Name||"—")}</td><td>${esc(item.Cliente||"—")}</td><td>${esc(item.Material||"—")}</td><td>${image?`<img class="thumb" src="${esc(image)}" alt="Imagem da OS ${esc(item.OS)}" loading="lazy" data-image="${esc(image)}">`:"—"}</td><td><select class="status ${statusClass(status)}" aria-label="Status da OS ${esc(item.OS)}" data-os="${esc(item.OS)}">${statusOptions.map(option=>`<option value="${option}" ${option===status?"selected":""}>${option}</option>`).join("")}</select></td></tr>`}).join("");
-      $("osTable").querySelectorAll(".thumb").forEach(image=>image.onclick=()=>{$("imgPreview").src=image.dataset.image;$("modalImg").classList.add("on")});$("osTable").querySelectorAll(".status").forEach(select=>select.onchange=()=>mudarStatus(select));
+    function imprimirPendentes() {
+      const pendentes = listaCompleta.filter(item => {
+        const status = normalizarBusca(item.status || item.Status || "");
+        return !["ENTREGUE", "CANCELADO"].includes(status);
+      });
+      if (!pendentes.length) return toast("Não há ordens pendentes para imprimir.");
+      const janela = window.open("", "_blank", "width=900,height=900");
+      if (!janela) return toast("Permita a abertura da janela para imprimir os pendentes.");
+      let prioridades = [];
+      try { prioridades = JSON.parse(localStorage.getItem("alpha_prio") || "[]").map(String); } catch (_) { prioridades = []; }
+      const cards = pendentes.map(item => {
+        const imagem = converterLink(item["Imagem/Arquivo"] || item.Imagem || item.Layout || "");
+        const data = toDate(item.Date);
+        const prioridade = prioridades.includes(String(item.OS));
+        const status = item.status || item.Status || "PENDENTE";
+        const campos = [
+          ["Data", data ? data.toLocaleDateString("pt-BR") : "—"],
+          ["Cliente / Secretaria", item.Cliente || "—"],
+          ["Responsável", item.Name || item.Responsavel || item.Responsável || "—"],
+          ["Material e medida", item.Material || "—"],
+          ["Status", `${status}${prioridade ? " · PRIORIDADE" : ""}`],
+          ["Prazo", item.PRAZO || item.Prazo || item["Data Prazo"] || "Sem prazo informado"]
+        ];
+        return `<article class="order">
+          <h2>O.S. ${esc(item.OS || "—")}</h2>
+          <div class="order-content"><div class="fields">${campos.map(([label, value]) => `<div class="field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("")}</div>
+          <div class="photo">${imagem ? `<img src="${esc(imagem)}" alt="Miniatura da OS ${esc(item.OS)}">` : "Imagem não anexada"}</div></div>
+        </article>`;
+      }).join("");
+      const documento = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pendentes-Satubinha</title><style>
+        @page{size:A4;margin:13mm}*{box-sizing:border-box}body{margin:0;color:#16181d;font:12px/1.4 Arial,sans-serif}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;border-bottom:3px solid #b3201f;padding-bottom:11px;margin-bottom:16px}.brand{font-size:17px;font-weight:800;color:#b3201f}.subtitle{font-size:11px;color:#626773;text-align:right}.order{padding:11px 0;border-bottom:1px solid #d9dce2;break-inside:avoid;page-break-inside:avoid}.order h2{font-size:16px;margin:0 0 8px;color:#b3201f}.order-content{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:14px;align-items:start}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.field{min-width:0;padding:6px 8px;border:1px solid #d9dce2;border-radius:5px;overflow-wrap:anywhere}.field span{display:block;margin-bottom:2px;color:#626773;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.field strong{display:block;font-size:11px;font-weight:600}.photo{width:145px;height:112px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #d9dce2;border-radius:7px;background:#f5f5f5;color:#777;text-align:center;padding:6px}.photo img{width:100%;height:100%;object-fit:contain}.foot{margin-top:12px;color:#737782;font-size:9px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+      </style></head><body><div class="head"><div class="brand">ALPHA 360 · SATUBINHA</div><div class="subtitle">PENDENTES DE ENTREGA<br>${pendentes.length} ${pendentes.length === 1 ? "ordem" : "ordens"} · ${new Date().toLocaleString("pt-BR")}</div></div>${cards}<div class="foot">Relatório de ordens pendentes de entrega · ALPHA 360</div></body></html>`;
+      janela.document.open();
+      janela.document.write(documento);
+      janela.document.close();
+      let iniciado = false;
+      const imprimir = () => {
+        if (iniciado) return;
+        iniciado = true;
+        janela.focus();
+        janela.print();
+      };
+      const fotos = [...janela.document.images];
+      if (!fotos.length) { setTimeout(imprimir, 250); return; }
+      Promise.all(fotos.map(foto => foto.complete ? Promise.resolve() : new Promise(resolve => {
+        foto.onload = resolve;
+        foto.onerror = resolve;
+        setTimeout(resolve, 2500);
+      }))).then(() => setTimeout(imprimir, 250));
     }
-    async function carregarOS(){$("osTable").innerHTML='<tr><td colspan="7" class="empty">Carregando ordens…</td></tr>';try{const response=await fetch(API_URL);if(!response.ok)throw new Error("Falha na consulta");const json=await response.json();const rows=Array.isArray(json)?json:Object.values(json||{});const permitidos=new Set(abas.map(([key])=>key).filter(key=>!["ENTREGA","TODOS"].includes(key)));listaCompleta=rows.filter(item=>permitidos.has(String(item.Cliente||"").trim().toUpperCase())&&item.Date);render()}catch(error){console.error(error);$("osTable").innerHTML='<tr><td colspan="7" class="empty">Não foi possível carregar as ordens. Tente atualizar.</td></tr>';$("info").textContent="Falha na consulta"}}
+    function desenharAbas(){ $("tabs").innerHTML=abas.map(([key,label])=>`<button class="tab ${key===clienteAtual?"on":""}" type="button" data-cliente="${key}">${label}</button>`).join("");$("tabs").querySelectorAll("button").forEach(button=>button.onclick=()=>{clienteAtual=button.dataset.cliente;desenharAbas();render()}) }
+    function filtrar() {
+      const terms = normalizarBusca($("q").value).toLowerCase().split(/\s+/).filter(Boolean);
+      let items = listaCompleta.filter(item => {
+        const status = normalizarBusca(item.status || item.Status || "");
+        const cliente = String(item.Cliente || "").trim();
+        const matchTab = clienteAtual === "TODOS" ||
+          (clienteAtual === "ENTREGA" ? !["ENTREGUE", "CANCELADO"].includes(status) : clienteContemSecretaria(cliente, clienteAtual));
+        const responsavel = [item.Name, item.Responsavel, item.Responsável, item.Recebedor, item["A receber"], item["Responsável a receber"]].filter(Boolean).join(" ");
+        const searchable = normalizarBusca([item.OS, responsavel, item.Cliente, item.Material, item.status, item.Status].join(" ")).toLowerCase();
+        return matchTab && terms.every(term => searchable.includes(term));
+      });
+      const sort = Object.keys(ordemAtual)[0], direction = ordemAtual[sort] === "asc" ? 1 : -1;
+      items.sort((a, b) => {
+        const x = a[sort] ?? "", y = b[sort] ?? "";
+        if (sort === "Date") return ((toDate(x)?.getTime() || 0) - (toDate(y)?.getTime() || 0)) * direction;
+        return String(x).localeCompare(String(y), "pt-BR", { numeric: true, sensitivity: "base" }) * direction;
+      });
+      return items;
+    }
+    function render() {
+      const items = filtrar();
+      const counts = { pending: 0, progress: 0, done: 0 };
+      listaCompleta.forEach(item => {
+        const status = String(item.status || item.Status || "").trim().toUpperCase();
+        if (status === "PENDENTE") counts.pending++;
+        if (status === "EM PROGRESSO") counts.progress++;
+        if (status === "CONCLUIDO" || status === "ENTREGUE") counts.done++;
+      });
+      $("kTotal").textContent = items.length;
+      $("kPending").textContent = counts.pending;
+      $("kProgress").textContent = counts.progress;
+      $("kDone").textContent = counts.done;
+      $("info").textContent = `${items.length} ${items.length === 1 ? "ordem encontrada" : "ordens encontradas"}`;
+      if (!items.length) {
+        $("osTable").innerHTML = '<tr><td colspan="7" class="empty">Nenhuma ordem encontrada.</td></tr>';
+        return;
+      }
+      $("osTable").innerHTML = items.map(item => {
+        const status = String(item.status || item.Status || "PENDENTE").trim().toUpperCase();
+        const data = toDate(item.Date);
+        const imagem = item["Imagem/Arquivo"] ? converterLink(item["Imagem/Arquivo"]) : "";
+        return `<tr>
+          <td data-label="Data">${data ? data.toLocaleDateString("pt-BR") : "—"}</td>
+          <td data-label="OS"><strong>${esc(item.OS || "—")}</strong></td>
+          <td data-label="Responsável">${esc(item.Name || "—")}</td>
+          <td data-label="Secretaria / Cliente">${esc(item.Cliente || "—")}</td>
+          <td data-label="Material">${esc(item.Material || "—")}</td>
+          <td data-label="Imagem">${imagem ? `<img class="thumb" src="${esc(imagem)}" alt="Imagem da OS ${esc(item.OS)}" loading="lazy" data-image="${esc(imagem)}">` : "—"}</td>
+          <td data-label="Status"><select class="status ${statusClass(status)}" aria-label="Status da OS ${esc(item.OS)}" data-os="${esc(item.OS)}">${statusOptions.map(option => `<option value="${option}" ${option === status ? "selected" : ""}>${option}</option>`).join("")}</select></td>
+        </tr>`;
+      }).join("");
+      $("osTable").querySelectorAll(".thumb").forEach(image => image.onclick = () => { $("imgPreview").src = image.dataset.image; $("modalImg").classList.add("on"); });
+      $("osTable").querySelectorAll(".status").forEach(select => select.onchange = () => mudarStatus(select));
+    }
+    async function carregarOS(){$("osTable").innerHTML='<tr><td colspan="7" class="empty">Carregando ordens…</td></tr>';try{const response=await fetch(API_URL);if(!response.ok)throw new Error("Falha na consulta");const json=await response.json();const rows=Array.isArray(json)?json:Object.values(json||{});listaCompleta=rows.filter(item=>clientePermitido(item.Cliente)&&item.Date);render()}catch(error){console.error(error);$("osTable").innerHTML='<tr><td colspan="7" class="empty">Não foi possível carregar as ordens. Tente atualizar.</td></tr>';$("info").textContent="Falha na consulta"}}
     async function mudarStatus(select){const oldStatus=select.dataset.old||select.querySelector("option[selected]")?.value||"PENDENTE";const status=select.value;select.className=`status ${statusClass(status)}`;try{const response=await fetch(`${UPDATE_URL}&os=${encodeURIComponent(select.dataset.os)}&status=${encodeURIComponent(status)}`);const result=await response.json();if(!response.ok||result.success===false)throw new Error("Não foi possível atualizar o status.");const item=listaCompleta.find(row=>String(row.OS)===select.dataset.os);if(item){item.status=status;item.Status=status}select.dataset.old=status;render();toast(`OS ${select.dataset.os}: ${status}`)}catch(error){select.value=oldStatus;select.className=`status ${statusClass(oldStatus)}`;toast(error.message||"Erro ao atualizar status")}}
     async function marcarResultadosComoEntregues(){const items=filtrar().filter(item=>String(item.status||item.Status||"").trim().toUpperCase()!=="ENTREGUE");if(!items.length){toast("Não há resultados pendentes de entrega.");return}if(!confirm(`Marcar ${items.length} OS exibidas como ENTREGUE?`))return;const button=$("markDelivered");button.disabled=true;let atualizadas=0, falhas=0;try{for(const item of items){try{const response=await fetch(`${UPDATE_URL}&os=${encodeURIComponent(item.OS)}&status=ENTREGUE`);const result=await response.json();if(!response.ok||result.success===false)throw new Error("Falha");item.status="ENTREGUE";item.Status="ENTREGUE";atualizadas++}catch{falhas++}}render();toast(falhas?`${atualizadas} atualizadas; ${falhas} falharam.`:`${atualizadas} OS marcadas como entregues.`)}finally{button.disabled=false}}
-    desenharAbas();$("user").textContent=localStorage.getItem("name")||"Usuário";const theme=localStorage.getItem("alpha_theme");if(theme)document.documentElement.dataset.theme=theme;$("th").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("alpha_theme",root.dataset.theme)};$("lo").onclick=()=>{localStorage.clear();location.href="/html/login.html"};$("q").oninput=render;$("refresh").onclick=carregarOS;$("markDelivered").onclick=marcarResultadosComoEntregues;$("modalImg").onclick=()=>{$("modalImg").classList.remove("on");$("imgPreview").src=""};document.addEventListener("keydown",event=>{if(event.key==="Escape")$("modalImg").classList.remove("on")});document.querySelectorAll("th[data-sort]").forEach(header=>{const sort=()=>{const key=header.dataset.sort;ordemAtual={[key]:ordemAtual[key]==="asc"?"desc":"asc"};render()};header.onclick=sort;header.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();sort()}}});carregarOS();
+    desenharAbas();$("user").textContent=localStorage.getItem("name")||"Usuário";const theme=localStorage.getItem("alpha_theme");if(theme)document.documentElement.dataset.theme=theme;$("th").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("alpha_theme",root.dataset.theme)};$("lo").onclick=()=>{localStorage.clear();location.href="/html/login.html"};$("q").oninput=render;$("refresh").onclick=carregarOS;$("printPending").onclick=imprimirPendentes;$("markDelivered").onclick=marcarResultadosComoEntregues;$("modalImg").onclick=()=>{$("modalImg").classList.remove("on");$("imgPreview").src=""};document.addEventListener("keydown",event=>{if(event.key==="Escape")$("modalImg").classList.remove("on")});document.querySelectorAll("th[data-sort]").forEach(header=>{const sort=()=>{const key=header.dataset.sort;ordemAtual={[key]:ordemAtual[key]==="asc"?"desc":"asc"};render()};header.onclick=sort;header.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();sort()}}});carregarOS();
   </script>
   <script src="/components/sidebar.js"></script>
 </body>
