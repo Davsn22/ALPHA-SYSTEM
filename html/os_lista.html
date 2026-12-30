@@ -1008,15 +1008,15 @@
         pdf.setFontSize(14); pdf.text(String(o.os), 23, 75); pdf.text(dataBR(o.data), 91, 75); pdf.setFontSize(10); pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289); pdf.setFontSize(16); pdf.text(o.resp || "", 40, 282);
         if (o.img) { try { const img = await carregarImgPDF(o.img); let w = 70 * img.width / img.height, h = 70; if (w > 170) { h *= 170 / w; w = 170; } if (w < 20) { w = 20; h = w * img.height / img.width; } pdf.addImage(img, "PNG", (210 - w) / 2, 196, w, h); } catch (e) { console.warn("Imagem não incluída no PDF", e); } }
         const urlQR = `${URL_QR_BASE}/html/impressor.html?os=${encodeURIComponent(o.os)}`;
-        pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297); pdf.rect(10, 20, 125, 240); pdf.addImage(await qrCanvas(urlQR), "PNG", 147, 180, 31, 31);
+        pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297); pdf.addImage(await qrCanvas(urlQR), "PNG", 147, 180, 31, 31);
         pdf.setFontSize(10); pdf.text("Pedido pronto", 150, 279); pdf.setFontSize(14); pdf.text(o.cliente || "", 166, 55, { angle: 270 }); pdf.text(o.contato || "", 155, 42, { angle: 270 }); pdf.text(String(o.os), 188, 24, { angle: 270 }); pdf.text(dataBR(o.data), 188, 127, { angle: 270 });
         if (o.img) {
           try {
             const img = await carregarImgPDF(o.img);
             if (img.width >= img.height) {
-              // A rotação ocorre no PDF; estas coordenadas centralizam a caixa já rotacionada.
+              // jsPDF ancora a rotação em (x, y + h); ajustar a origem para centralizar a caixa final.
               const escala = Math.min(220 / img.width, 100 / img.height), w = img.width * escala, h = img.height * escala;
-              pdf.addImage(img, "PNG", 60 + h / 2, 125 - w / 2, w, h, `layout-os-${o.os}`, "FAST", 270);
+              pdf.addImage(img, "PNG", 60 - h / 2, 125 - w / 2 - h, w, h, `layout-os-${o.os}`, "FAST", 270);
             } else {
               const escala = Math.min(100 / img.width, 220 / img.height), w = img.width * escala, h = img.height * escala;
               pdf.addImage(img, "PNG", 10 + (100 - w) / 2, 15 + (220 - h) / 2, w, h, `layout-os-${o.os}`, "FAST");
