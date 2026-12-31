@@ -23,6 +23,13 @@ const CONFIG = {
 
 };
 
+function abrirWhatsApp(url) {
+    const janela = window.open("", "alpha-whatsapp");
+    if (!janela) return;
+    try { janela.opener = null; } catch (e) {}
+    janela.location.href = url;
+}
+
 
 /* ============================================================
    VARIÁVEIS
@@ -2898,10 +2905,7 @@ async function confirmarPagamento() {
      * WHATSAPP
      */
 
-    window.open(
-        `https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`,
-        "_blank"
-    );
+    abrirWhatsApp(`https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`);
 
 }
 
@@ -2963,10 +2967,7 @@ function solicitarOrcamento() {
     }
 
 
-    window.open(
-        `https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`,
-        "_blank"
-    );
+    abrirWhatsApp(`https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`);
 
 }
 

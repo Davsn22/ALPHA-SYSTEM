@@ -135,6 +135,12 @@ textarea.inp{resize:vertical}
 if (!localStorage.getItem("token")) location.href = "/html/login.html";
 const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
 const $ = id => document.getElementById(id);
+function abrirWhatsApp(url) {
+  const janela = window.open("", "alpha-whatsapp");
+  if (!janela) return;
+  try { janela.opener = null; } catch (e) {}
+  janela.location.href = url;
+}
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 
@@ -202,7 +208,7 @@ function render() {
       <td><span class="chip ${c.tipo === "Final" ? "ok" : "warn"}">${esc(c.tipo)}</span></td>
       <td class="muted">${ult}</td>
       <td style="text-align:right;white-space:nowrap">
-        ${wa ? `<a class="btn sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        ${wa ? `<a class="btn sm" href="${wa}" onclick="abrirWhatsApp(this.href); return false;">WhatsApp</a>` : ""}
         <a class="btn sm" href="/html/orcamento_novo.html">Orçamento</a>
       </td></tr>`;
   }).join("");

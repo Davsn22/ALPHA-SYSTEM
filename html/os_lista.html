@@ -783,6 +783,12 @@
     if (!localStorage.getItem("token")) location.href = "/html/login.html";
     const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
     const $ = id => document.getElementById(id);
+    function abrirWhatsApp(url) {
+      const janela = window.open("", "alpha-whatsapp");
+      if (!janela) return;
+      try { janela.opener = null; } catch (e) {}
+      janela.location.href = url;
+    }
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     function toast(m, undo) {
@@ -997,32 +1003,34 @@
       const botao = $("imprimirOS"); if (!botao) return; botao.disabled = true; botao.textContent = "Gerando PDF…";
       try {
         const { jsPDF } = window.jspdf; if (!jsPDF || !window.QRCode) throw new Error("Bibliotecas de PDF não carregaram.");
-        const pdf = new jsPDF({ compress: true }), [modelo1, modelo2] = await Promise.all([carregarImgPDF("/Doc/MODELO02.jpg"), carregarImgPDF("/Doc/LAYOUT02.jpg")]);
+        const pdf = new jsPDF({ compress: true, unit: "mm", format: "a5", orientation: "portrait" }), [modelo1, modelo2] = await Promise.all([carregarImgPDF("/Doc/MODELO02.jpg"), carregarImgPDF("/Doc/LAYOUT02.jpg")]);
+        const m = v => v * .705;
         const itens = itensDoMaterial(o.material, o.total);
-        pdf.addImage(modelo1, "JPEG", 0, 0, 215, 297); pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(12);
-        pdf.text(o.cliente || "", 45, 88); pdf.text(o.contato || "", 35, 95); let y = 119;
-        itens.forEach(i => { if (y > 165) return; pdf.text(`${i.nome} ${i.largura}x${i.altura}`, 13, y); pdf.text(String(i.quantidade).padStart(2, "0"), 163, y); pdf.text("R$ " + i.valor.toFixed(2), 134, y); pdf.text("R$ " + i.total.toFixed(2), 181, y); y += 7; });
-        pdf.setFontSize(12); pdf.text((Number(o.total) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 179, 174);
-        pdf.setFontSize(14); pdf.text(String(o.os), 23, 75); pdf.text(dataBR(o.data), 91, 75); pdf.setFontSize(10); pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289); pdf.setFontSize(16); pdf.text(o.resp || "", 40, 282);
-        if (o.img) { try { const img = await carregarImgPDF(o.img); let w = 70 * img.width / img.height, h = 70; if (w > 170) { h *= 170 / w; w = 170; } if (w < 20) { w = 20; h = w * img.height / img.width; } pdf.addImage(img, "PNG", (210 - w) / 2, 196, w, h); } catch (e) { console.warn("Imagem não incluída no PDF", e); } }
+        pdf.addImage(modelo1, "JPEG", 0, 0, 148, 210); pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(8.5);
+        pdf.text(o.cliente || "", m(45), m(88)); pdf.text(o.contato || "", m(35), m(95)); let y = m(119);
+        itens.forEach(i => { if (y > m(165)) return; pdf.text(`${i.nome} ${i.largura}x${i.altura}`, m(13), y); pdf.text(String(i.quantidade).padStart(2, "0"), m(163), y); pdf.text("R$ " + i.valor.toFixed(2), m(134), y); pdf.text("R$ " + i.total.toFixed(2), m(181), y); y += m(7); });
+        pdf.setFontSize(8.5); pdf.text((Number(o.total) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), m(179), m(174));
+        pdf.setFontSize(10); pdf.text(String(o.os), m(23), m(75)); pdf.text(dataBR(o.data), m(91), m(75)); pdf.setFontSize(7); pdf.text(new Date().toLocaleTimeString("pt-BR"), m(96), m(289)); pdf.setFontSize(11); pdf.text(o.resp || "", m(40), m(282));
+        if (o.img) { try { const img = await carregarImgPDF(o.img); let w = 49.35 * img.width / img.height, h = 49.35; if (w > 119.85) { h *= 119.85 / w; w = 119.85; } if (w < 14.1) { w = 14.1; h = w * img.height / img.width; } pdf.addImage(img, "PNG", (148 - w) / 2, 138.18, w, h); } catch (e) { console.warn("Imagem não incluída no PDF", e); } }
         const urlQR = `${URL_QR_BASE}/html/impressor.html?os=${encodeURIComponent(o.os)}`;
-        pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297); pdf.addImage(await qrCanvas(urlQR), "PNG", 147, 180, 31, 31);
-        pdf.setFontSize(10); pdf.text("Pedido pronto", 150, 279); pdf.setFontSize(14); pdf.text(o.cliente || "", 166, 55, { angle: 270 }); pdf.text(o.contato || "", 155, 42, { angle: 270 }); pdf.text(String(o.os), 188, 24, { angle: 270 }); pdf.text(dataBR(o.data), 188, 127, { angle: 270 });
+        pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 148, 210); pdf.addImage(await qrCanvas(urlQR), "PNG", m(147), m(180), m(31), m(31));
+        pdf.setFontSize(7); pdf.text("Pedido pronto", m(150), m(279)); pdf.setFontSize(10); pdf.text(o.cliente || "", m(166), m(55), { angle: 270 }); pdf.text(o.contato || "", m(155), m(42), { angle: 270 }); pdf.text(String(o.os), m(188), m(24), { angle: 270 }); pdf.text(dataBR(o.data), m(188), m(127), { angle: 270 });
         if (o.img) {
           try {
             const img = await carregarImgPDF(o.img);
             if (img.width >= img.height) {
               // jsPDF ancora a rotação em (x, y + h); ajustar a origem para centralizar a caixa final.
-              const escala = Math.min(220 / img.width, 100 / img.height), w = img.width * escala, h = img.height * escala;
-              pdf.addImage(img, "PNG", 60 - h / 2, 125 - w / 2 - h, w, h, `layout-os-${o.os}`, "FAST", 270);
+              const escala = Math.min(155.1 / img.width, 70.5 / img.height), w = img.width * escala, h = img.height * escala;
+              pdf.addImage(img, "PNG", 42.3 - h / 2, 88.125 - w / 2 - h, w, h, `layout-os-${o.os}`, "FAST", 270);
             } else {
-              const escala = Math.min(100 / img.width, 220 / img.height), w = img.width * escala, h = img.height * escala;
-              pdf.addImage(img, "PNG", 10 + (100 - w) / 2, 15 + (220 - h) / 2, w, h, `layout-os-${o.os}`, "FAST");
+              const escala = Math.min(70.5 / img.width, 155.1 / img.height), w = img.width * escala, h = img.height * escala;
+              pdf.addImage(img, "PNG", 7.05 + (70.5 - w) / 2, 10.575 + (155.1 - h) / 2, w, h, `layout-os-${o.os}`, "FAST");
             }
           } catch (e) { console.warn("Arte remota ignorada no PDF", e); throw new Error("Não foi possível desenhar a arte da O.S. no layout. Verifique o acesso da imagem no Drive."); }
         }
         const blob = pdf.output("blob"), nome = (o.cliente || "cliente").replace(/[\\/:*?"<>|]+/g, "").trim(); pdf.save(`ORDEM_DE_SERVICO_${o.os}_${nome}.pdf`);
         const fd = new FormData(); fd.append("file", blob, `OS_${o.os}.pdf`); fd.append("printer", "FRENTE"); fd.append("copies", 1);
+        fd.append("pageSize", "A5"); fd.append("media", "A5"); fd.append("paperSize", "A5");
         try { const r = await fetch(URL_IMPRESSORA, { method: "POST", body: fd }); if (!r.ok) throw new Error(); toast(`O.S. #${o.os} enviada para impressão.`); } catch { toast(`PDF da O.S. #${o.os} baixado. A impressora não respondeu.`); }
       } catch (e) { console.error(e); toast("Não foi possível gerar o PDF da O.S.: " + (e.message || "erro desconhecido")); }
       finally { if ($("imprimirOS")) { $("imprimirOS").disabled = false; $("imprimirOS").textContent = "Imprimir O.S."; } }
@@ -1065,7 +1073,7 @@
       $("imprimirOS").onclick = () => imprimirOS(o);
       $("dst").onchange = e => mudarStatus(o.os, e.target.value);
       if ($("bigimg")) $("bigimg").onclick = () => verImagem(o.img);
-      if (fone) $("wa").onclick = () => window.open(`https://wa.me/${fone.length <= 11 ? "55" + fone : fone}?text=${encodeURIComponent(`Olá, ${o.cliente}! Sobre a sua ordem de serviço nº ${o.os}: `)}`, "_blank", "noopener");
+      if (fone) $("wa").onclick = () => abrirWhatsApp(`https://wa.me/${fone.length <= 11 ? "55" + fone : fone}?text=${encodeURIComponent(`Olá, ${o.cliente}! Sobre a sua ordem de serviço nº ${o.os}: `)}`);
     }
     function fechar() { $("modal").classList.remove("on"); }
     $("modal").onclick = e => { if (e.target.id === "modal") fechar(); };
