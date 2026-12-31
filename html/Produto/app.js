@@ -24,11 +24,15 @@ const CONFIG = {
 };
 
 function abrirWhatsApp(url) {
-    const janela = window.open("", "alpha-whatsapp");
-    if (!janela) return;
-    try { janela.opener = null; } catch (e) {}
-    janela.location.href = url;
+    window.postMessage({ source: "ALPHA-SYSTEM", type: "OPEN_WHATSAPP", url }, "*");
 }
+window.addEventListener("message", event => {
+    if (event.source !== window || event.data?.source !== "ALPHA-WHATSAPP-EXTENSION") return;
+    if (event.data?.type !== "WHATSAPP_RESULT" || event.data?.ok) return;
+    alert(event.data.reason === "NO_WHATSAPP_TAB"
+        ? "Abra o WhatsApp Web em uma aba antes de usar este botão."
+        : "Extensão ALPHA WhatsApp não encontrada.");
+});
 
 
 /* ============================================================

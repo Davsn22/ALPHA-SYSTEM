@@ -136,11 +136,15 @@ if (!localStorage.getItem("token")) location.href = "/html/login.html";
 const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
 const $ = id => document.getElementById(id);
 function abrirWhatsApp(url) {
-  const janela = window.open("", "alpha-whatsapp");
-  if (!janela) return;
-  try { janela.opener = null; } catch (e) {}
-  janela.location.href = url;
+  window.postMessage({ source: "ALPHA-SYSTEM", type: "OPEN_WHATSAPP", url }, "*");
 }
+window.addEventListener("message", event => {
+  if (event.source !== window || event.data?.source !== "ALPHA-WHATSAPP-EXTENSION") return;
+  if (event.data?.type !== "WHATSAPP_RESULT" || event.data?.ok) return;
+  alert(event.data.reason === "NO_WHATSAPP_TAB"
+    ? "Abra o WhatsApp Web em uma aba antes de usar este botão."
+    : "Extensão ALPHA WhatsApp não encontrada.");
+});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 
