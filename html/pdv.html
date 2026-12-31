@@ -127,11 +127,13 @@
         .pdv {
             margin-left: 240px;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 370px;
-            gap: 16px;
-            padding: 16px 20px;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 12px;
+            padding: 12px 16px;
             align-items: start
         }
+
+        .right-col { min-width:0; display:flex; flex-direction:column; gap:10px; }
 
         .tools {
             display: flex;
@@ -139,6 +141,57 @@
             flex-wrap: wrap;
             margin-bottom: 12px
         }
+
+        .cash-card {
+            background: #343840;
+            color: #f4f5f7;
+            border: 1px solid var(--brand);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.2);
+            padding: 15px;
+            margin: 0;
+        }
+
+        .cash-head, .cash-status, .cash-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+        .cash-head h2 { font-size:16px }
+        .cash-status { margin:8px 0 12px; padding:10px; background:rgba(255,255,255,.1); border-radius:9px; }
+        .cash-open { color:#70e0a5; font-weight:800 }
+        .cash-closed { color:#c4c7ce; font-weight:800 }
+        .cash-form { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center; }
+        .cash-form .inp { width:100%; min-width:0 }
+        .cash-card .inp { background:#454b55; color:#f4f5f7; border-color:#626975 }
+        .cash-card .inp::placeholder { color:#c1c5cc }
+        .cash-card select.inp option { background:#454b55; color:#f4f5f7 }
+        .cash-card .chip { background:#454b55; color:#f4f5f7; border-color:#626975 }
+        .cash-card .chip.on { background:#626975; color:#fff; border-color:#838a95 }
+        .cash-card .btn { background:#454b55; color:#fff; border-color:#626975 }
+        .cash-card .btn.on { background:#626975; color:#fff; border-color:#838a95 }
+        .cash-card #cashIn { background:#198754; color:#fff; border-color:#198754; }
+        .cash-card #cashIn::before { content:"↓"; margin-right:5px; font-size:16px; font-weight:900; }
+        .cash-card #cashOut { background:#c7353d; color:#fff; border-color:#c7353d; }
+        .cash-card #cashOut::before { content:"↑"; margin-right:5px; font-size:16px; font-weight:900; }
+        .cash-card #cashIn:not(.on) { background:#343840; color:#91d6b0; border-color:#198754; }
+        .cash-card #cashOut:not(.on) { background:#343840; color:#f0a0a4; border-color:#c7353d; }
+        .cash-card #cashIn.on, .cash-card #cashOut.on { box-shadow:0 0 0 2px rgba(255,255,255,.28); transform:translateY(-1px); }
+        .cash-card #cashLaunch { background:#2878d0; color:#fff; border-color:#2878d0; }
+        .cash-card #cashIn:hover { background:#157347; }
+        .cash-card #cashOut:hover { background:#a92d34; }
+        .cash-card #cashLaunch:hover { background:#1f63ad; }
+        .cash-proof { display:none; grid-column:1/-1; color:var(--muted); font-size:12px }
+        .cash-proof.show { display:block }
+        .cash-proof { color:#c4c7ce }
+        .cash-form { grid-template-columns:1fr 1fr; }
+        .cash-form > .row, .cash-form #cashLaunch, .cash-form #cashProof { grid-column:1/-1; }
+        .cash-form > .row { justify-content:center; }
+        .cash-form > .row .chip { flex:0 1 120px; }
+        .cash-form #cashValue, .cash-form #cashType, .cash-form #cashDescription, .cash-form #cashOs { grid-column:auto; width:100%; }
+        .cash-denoms { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:14px 0; }
+        .cash-denom { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; padding:7px 3px; border:1px solid var(--line); border-radius:9px; }
+        .cash-denom strong { font-size:11px; white-space:nowrap; }
+        .cash-denom button { width:100%; min-height:32px; border:1px solid #626975; border-radius:7px; background:#454b55; color:#fff; font-weight:800; font-size:17px; line-height:1; }
+        .cash-denom output { min-height:24px; display:grid; place-items:center; font-weight:800; font-size:14px; }
+        .cash-opening-total { padding:10px; border-radius:8px; background:var(--bg); font-weight:800; }
+        @media(max-width:700px) { .cash-form { grid-template-columns:1fr 1fr } .cash-form #cashLaunch { grid-column:1/-1 } }
 
         .tools .inp {
             flex: 1;
@@ -169,8 +222,8 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 12px
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 9px
         }
 
         .p {
@@ -197,11 +250,11 @@
         }
 
         .ph {
-            aspect-ratio: 1;
+            aspect-ratio: 4 / 3;
             background: var(--bg);
             display: grid;
             place-items: center;
-            font-size: 34px;
+            font-size: 27px;
             color: var(--muted);
             overflow: hidden
         }
@@ -213,7 +266,7 @@
         }
 
         .pb {
-            padding: 9px;
+            padding: 7px;
             display: flex;
             flex-direction: column;
             gap: 3px;
@@ -295,7 +348,7 @@
             box-shadow: var(--sh);
             display: flex;
             flex-direction: column;
-            max-height: calc(100vh - 84px);
+            max-height: calc(100vh - 100px);
             overflow: hidden
         }
 
@@ -306,6 +359,18 @@
             align-items: center;
             gap: 11px
         }
+
+        .catalog-brand { background:#20242b; color:#f4f5f7; border:1px solid #454b55; border-radius:14px; box-shadow:var(--sh); margin:0; min-height:96px; }
+        .catalog-brand img { width:58px; height:58px; }
+        .catalog-brand strong { display:block; font-size:16px; }
+        .catalog-brand small { color:#c1c5cc; line-height:1.4; }
+        .cart-heading { padding:10px 12px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; }
+        .cart-heading h2 { flex:1; padding:0; border:0; }
+        .cart-min-toggle { width:32px; height:32px; flex:0 0 32px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-weight:800; }
+        .cart-mini-summary { display:none; color:var(--muted); font-size:11px; margin-top:3px; }
+        .cart.minimized { max-height:none; }
+        .cart.minimized .cart-heading h2, .cart.minimized .lines, .cart.minimized .pay { display:none; }
+        .cart.minimized .cart-mini-summary { display:block; }
 
         .brand-cart img {
             width: 52px;
@@ -340,12 +405,17 @@
 
         .ln {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 4px 8px;
-            padding: 8px 0;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 6px 8px;
+            padding: 7px 0;
             border-bottom: 1px solid var(--line);
             font-size: 12.5px
         }
+
+        .ln-thumb { width:42px; height:42px; object-fit:contain; background:var(--bg); border-radius:6px; grid-row:1/3; }
+        .ln-details { min-width:0; display:flex; flex-direction:column; gap:5px; }
+        .ln-title { display:flex; justify-content:space-between; gap:6px; }
+        .ln-title b:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
         .q {
             display: flex;
@@ -500,6 +570,18 @@
                 width: 72mm
             }
 
+            #recibo.cash-report { page:cashA5; width:100%; font:9px Arial,sans-serif; }
+            #recibo.cash-report h1 { font-size:17px; margin-bottom:12px; }
+            #recibo.cash-report .cash-report-dates { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+            #recibo.cash-report .cash-report-dates > div:last-child { text-align:right; }
+            #recibo.cash-report .cash-report-dates p { margin-top:5px; }
+            #recibo.cash-report .cash-report-count { margin:8px 0 12px; }
+            #recibo.cash-report table { width:100%; border-collapse:collapse; table-layout:fixed; }
+            #recibo.cash-report th, #recibo.cash-report td { padding:4px 3px; border-bottom:1px solid #bbb; text-align:left; overflow-wrap:anywhere; }
+            #recibo.cash-report th { font-size:8px; }
+            #recibo.cash-report .cash-report-total { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:14px; padding-top:8px; border-top:2px solid #333; font-weight:bold; }
+            @page cashA5 { size:A5 portrait; margin:10mm; }
+
             @page {
                 size: 80mm auto;
                 margin: 4mm
@@ -516,6 +598,8 @@
                 grid-template-columns: 1fr;
                 padding: 12px
             }
+
+            .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 
             .cart {
                 position: fixed;
@@ -549,6 +633,8 @@
                 justify-content: space-between
             }
         }
+
+        @media(max-width:560px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pdv { padding:8px; } }
     </style>
   <link rel="stylesheet" href="/components/sidebar.css">
 </head>
@@ -581,12 +667,29 @@
             </div>
         </section>
 
-        <aside class="cart" id="cart">
-            <div class="brand-cart">
-                <img src="../img/ALPHA LOGO2.png" alt="ALPHA 360">
-                <div><strong>ALPHA 360</strong><small>VOCÊ CRIA. A ALPHA PRODUZ.</small></div>
+        <div class="right-col">
+        <div class="brand-cart catalog-brand">
+            <img src="../img/ALPHA LOGO2.png" alt="ALPHA 360">
+            <div><strong>ALPHA 360</strong><small>VOCÊ CRIA. A ALPHA PRODUZ.</small></div>
+        </div>
+        <section class="cash-card" aria-labelledby="cashTitle">
+            <div class="cash-head"><h2 id="cashTitle">CAIXA</h2><span id="cashTotal" style="font-weight:800">Saldo: R$ 0,00</span></div>
+            <button class="btn on" id="cashToggle" type="button" style="width:100%">Abrir caixa</button>
+            <div class="cash-status"><span id="cashStatus" class="cash-closed">Caixa fechado</span><span id="cashSince"></span></div>
+            <div class="cash-form">
+                <div class="row"><button class="chip on" id="cashIn" type="button" aria-pressed="true">Entrada</button><button class="chip" id="cashOut" type="button" aria-pressed="false">Saída</button></div>
+                <input class="inp" id="cashValue" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" aria-label="Valor do lançamento">
+                <select class="inp" id="cashType" aria-label="Tipo de pagamento">
+                    <option value="PIX">PIX</option><option value="DINHEIRO">DINHEIRO</option><option value="CARTAO">CARTÃO</option>
+                </select>
+                <input class="inp" id="cashDescription" maxlength="160" placeholder="Descrição do lançamento" aria-label="Descrição do lançamento">
+                <input class="inp" id="cashOs" inputmode="numeric" autocomplete="off" placeholder="O.S. (opcional)" aria-label="Número da ordem de serviço">
+                <button class="btn on" id="cashLaunch" type="button" disabled>Lançar</button>
+                <label id="cashProof" class="cash-proof">Comprovante PIX (opcional)<br><input id="cashFile" type="file" accept="image/*,.pdf,application/pdf"></label>
             </div>
-            <h2>🛒 Venda atual <span id="nq" style="color:var(--muted);font-weight:500"></span></h2>
+        </section>
+        <aside class="cart" id="cart">
+            <div class="cart-heading"><h2>🛒 Venda atual <span id="nq" style="color:var(--muted);font-weight:500"></span></h2><span class="cart-mini-summary" id="cartMiniSummary">0 itens · R$ 0,00</span><button class="cart-min-toggle" id="cartMinToggle" type="button" aria-label="Minimizar carrinho" aria-controls="lines" aria-expanded="true" title="Minimizar carrinho">−</button></div>
             <div class="lines" id="lines"></div>
             <div class="pay">
                 <div class="row">
@@ -611,6 +714,7 @@
                 <button class="btn" id="lp">Limpar</button>
             </div>
         </aside>
+        </div>
     </main>
 
     <button class="fab" id="fab"><span id="fq">🛒 Carrinho</span><span id="ft">R$ 0,00</span></button>
@@ -641,6 +745,120 @@
         const qtdTxt = n => String(Math.round(n * 100) / 100).replace(".", ",");
 
         let produtos = [], cart = {}, forma = "PIX", cat = "TODAS", gerir = false, busy = false;
+
+        const CASH_KEY = "alpha_pdv_cash_v1";
+        const CASH_DENOMS = [100, 50, 20, 10, 5, 2, 1];
+        let cash = (() => { try { return JSON.parse(localStorage.getItem(CASH_KEY)) || { aberto:false, saldo:0, lancamentos:[] } } catch { return { aberto:false, saldo:0, lancamentos:[] } } })();
+        let cashDirection = "entrada";
+const CASH_PEND_KEY = "alpha_pdv_cash_pend";
+let enviandoCaixa = false;
+
+const lerPendentes = () => {
+    try { return JSON.parse(localStorage.getItem(CASH_PEND_KEY)) || {}; }
+    catch { return {}; }
+};
+const gravarPendentes = p => localStorage.setItem(CASH_PEND_KEY, JSON.stringify(p));
+const novoId = () => Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+
+function saveCash() {
+    if (cash.abertoEm) {
+        cash.id ||= novoId();
+        (cash.lancamentos || []).forEach(l => l.id ||= novoId());
+        // Fila: se a internet cair, o caixa continua guardado até ser enviado
+        const pend = lerPendentes();
+        pend[cash.id] = cash;
+        gravarPendentes(pend);
+    }
+    localStorage.setItem(CASH_KEY, JSON.stringify(cash));
+    enviarCaixa();
+}
+
+async function enviarCaixa() {
+    if (enviandoCaixa) return;
+    enviandoCaixa = true;
+    try {
+        let item;
+        while ((item = Object.values(lerPendentes())[0])) {
+            const enviado = JSON.stringify(item);
+            await post({ action: "salvarCaixa", caixa: item });
+            const pend = lerPendentes();
+            // Só remove se nada mudou durante o envio
+            if (JSON.stringify(pend[item.id]) === enviado) {
+                delete pend[item.id];
+                gravarPendentes(pend);
+            }
+        }
+    } catch (e) {
+        toast("Caixa salvo no aparelho, ainda não enviado: " + e.message);
+    } finally {
+        enviandoCaixa = false;
+    }
+}
+
+        function renderCash() {
+            $("cashStatus").textContent = cash.aberto ? "Caixa aberto" : "Caixa fechado";
+            $("cashStatus").className = cash.aberto ? "cash-open" : "cash-closed";
+            $("cashSince").textContent = cash.aberto ? "Aberto em " + new Date(cash.abertoEm).toLocaleString("pt-BR") : "";
+            $("cashTotal").textContent = "Saldo: " + brl(cents(cash.saldo || 0));
+            $("cashToggle").textContent = cash.aberto ? "Fechar caixa" : "Abrir caixa";
+            $("cashLaunch").disabled = !cash.aberto;
+        }
+
+        function abrirModalAbertura() {
+            $("dc").innerHTML = `<h2>Contagem de abertura</h2><p style="margin:8px 0;color:var(--muted)">Informe quantas cédulas de cada valor estão na gaveta.</p>
+                <div class="cash-denoms">${CASH_DENOMS.map(v => `<div class="cash-denom"><strong>${brl(cents(v))}</strong><button type="button" data-denom-up="${v}" aria-label="Adicionar uma cédula de ${v} ${v === 1 ? "real" : "reais"}">↑</button><output id="denomCount${v}">0</output><button type="button" data-denom-down="${v}" aria-label="Retirar uma cédula de ${v} ${v === 1 ? "real" : "reais"}">↓</button></div>`).join("")}</div>
+                <div class="cash-opening-total" id="cashOpeningTotal">Total na gaveta: R$ 0,00</div>
+                <div class="row" style="margin-top:14px"><button class="btn" id="cancelarAbertura" type="button" style="flex:1">Cancelar</button><button class="btn on" id="confirmarAbertura" type="button" style="flex:1">Abrir caixa</button></div>`;
+            const contagem = Object.fromEntries(CASH_DENOMS.map(v => [v, 0]));
+            const atualizarTotal = () => {
+                const total = CASH_DENOMS.reduce((s, v) => s + v * contagem[v], 0);
+                $("cashOpeningTotal").textContent = "Total na gaveta: " + brl(cents(total));
+                return total;
+            };
+            document.querySelectorAll("[data-denom-up], [data-denom-down]").forEach(button => button.addEventListener("click", () => {
+                const valor = Number(button.dataset.denomUp || button.dataset.denomDown);
+                contagem[valor] = Math.max(0, contagem[valor] + (button.hasAttribute("data-denom-up") ? 1 : -1));
+                $("denomCount" + valor).textContent = contagem[valor];
+                atualizarTotal();
+            }));
+            $("cancelarAbertura").onclick = () => $("dlg").close();
+            $("confirmarAbertura").onclick = () => {
+                const total = atualizarTotal();
+                cash = { aberto:true, abertoEm:new Date().toISOString(), saldo:total, abertura:{ cedulas:{...contagem}, total }, lancamentos:[] };
+                saveCash(); renderCash(); $("dlg").close(); toast("Caixa aberto.");
+            };
+            $("dlg").showModal();
+        }
+        function gerarRelatorioCaixa() {
+            const entradas = (cash.lancamentos || []).filter(x => x.direcao === "entrada").reduce((s, x) => s + x.valor, 0);
+            const saidas = (cash.lancamentos || []).filter(x => x.direcao === "saida").reduce((s, x) => s + x.valor, 0);
+            const data = iso => iso ? new Date(iso).toLocaleString("pt-BR") : "—";
+            const cedulasResumo = CASH_DENOMS.filter(v => cash.abertura?.cedulas?.[v]).map(v => `${brl(cents(v))} × ${cash.abertura.cedulas[v]}`).join(" · ") || "Sem cédulas contadas";
+            $("recibo").className = "cash-report";
+            $("recibo").innerHTML = `<h1>Relatório de fechamento de caixa</h1>
+                <div class="cash-report-dates"><div><b>Abertura</b><br>${esc(data(cash.abertoEm))}<p><b>Saldo inicial:</b> ${brl(cents(cash.abertura?.total || 0))}</p></div><div><b>Fechamento</b><br>${esc(data(cash.fechadoEm))}</div></div>
+                <p class="cash-report-count"><b>Cédulas:</b> ${esc(cedulasResumo)}</p>
+                <table><thead><tr><th>Tipo</th><th>Descrição / O.S.</th><th>Pagamento</th><th>Data e hora</th><th>Valor</th></tr></thead><tbody>
+                ${(cash.lancamentos || []).map(x => `<tr><td>${esc(x.direcao === "entrada" ? "Entrada" : "Saída")}</td><td>${esc(x.descricao || "")}${x.os ? `<br><b>O.S. ${esc(x.os)}</b>` : ""}</td><td>${esc(x.tipo)}</td><td>${esc(data(x.data))}</td><td>${x.direcao === "entrada" ? "+" : "−"}${brl(cents(x.valor))}</td></tr>`).join("") || `<tr><td colspan="5">Nenhum lançamento</td></tr>`}
+                </tbody></table><div class="cash-report-total"><span>Entradas<br>${brl(cents(entradas))}</span><span>Saídas<br>${brl(cents(saidas))}</span><span>Saldo final<br>${brl(cents(cash.saldo || 0))}</span></div>`;
+            window.print();
+        }
+        function setCashDirection(d) {
+            cashDirection = d;
+            $("cashIn").classList.toggle("on", d === "entrada"); $("cashOut").classList.toggle("on", d === "saida");
+            $("cashIn").setAttribute("aria-pressed", d === "entrada"); $("cashOut").setAttribute("aria-pressed", d === "saida");
+        }
+        function registrarVendaNoCaixa(venda, formaVenda, totalVenda) {
+            const valor = Number(venda.total);
+            const valorFinal = Number.isFinite(valor) && valor >= 0 ? valor : totalVenda / 100;
+            if (!cash.aberto) {
+                cash = { aberto:true, abertoEm:new Date().toISOString(), saldo:0, abertura:{ cedulas:Object.fromEntries(CASH_DENOMS.map(v => [v, 0])), total:0, automatico:true }, lancamentos:[] };
+            }
+            cash.lancamentos ||= [];
+            cash.lancamentos.push({ direcao:"entrada", valor:valorFinal, tipo:venda.forma || formaVenda, descricao:`Venda ${venda.venda || "PDV"}`, data:new Date().toISOString(), venda:venda.venda || "" });
+            cash.saldo = (Number(cash.saldo) || 0) + valorFinal;
+            saveCash(); renderCash();
+        }
 
         function toast(m) {
             document.querySelector(".toast")?.remove();
@@ -680,6 +898,10 @@
                 $("grid").innerHTML = `<div class="vazio">Não foi possível carregar a vitrine.<br>${esc(e.message)}</div>`;
             }
         }
+
+ if (cash.abertoEm) saveCash();   // envia o caixa que já existe no aparelho
+ window.addEventListener("online", enviarCaixa);
+ setInterval(enviarCaixa, 60000);
 
         function render() {
             const cats = ["TODAS", ...new Set(produtos.map(p => p.categoria).filter(Boolean))];
@@ -737,15 +959,17 @@
             $("lines").innerHTML = ids.map(id => {
                 const p = achar(id);
                 if (!p) return "";
-                return `<div class="ln"><b>${esc(p.desc)}</b><b>${brl(cents(p.preco) * cart[id])}</b>
-   <div class="q"><button data-m="${esc(id)}">−</button><span>${qtdTxt(cart[id])}</span><button data-a="${esc(id)}">+</button><button data-x="${esc(id)}">✕</button></div>
-   <span style="color:var(--muted);text-align:right">${brl(cents(p.preco))} un</span></div>`;
+                const img = imgUrl(p.imagem);
+                const thumb = img ? `<img class="ln-thumb" src="${esc(img)}" alt="" onerror="this.style.display='none'">` : `<span class="ln-thumb" aria-hidden="true" style="display:grid;place-items:center">▧</span>`;
+                return `<div class="ln">${thumb}<div class="ln-details"><div class="ln-title"><b title="${esc(p.desc)}">${esc(p.desc)}</b><b>${brl(cents(p.preco) * cart[id])}</b></div>
+   <div class="q"><button data-m="${esc(id)}" aria-label="Diminuir quantidade">−</button><span>${qtdTxt(cart[id])}</span><button data-a="${esc(id)}" aria-label="Aumentar quantidade">+</button><button data-x="${esc(id)}" aria-label="Remover produto">✕</button><span style="margin-left:auto;color:var(--muted)">${brl(cents(p.preco))} un</span></div></div></div>`;
             }).join("") || `<div class="vazio">Toque num produto para adicionar.</div>`;
 
             const t = totais(), itens = ids.reduce((s, i) => s + cart[i], 0);
             $("tt").textContent = brl(t.total); $("ft").textContent = brl(t.total);
             $("nq").textContent = itens ? `(${qtdTxt(itens)} itens)` : "";
             $("fq").textContent = `🛒 ${qtdTxt(itens)} itens`;
+            $("cartMiniSummary").textContent = `${qtdTxt(itens)} itens · ${brl(t.total)}`;
             $("formas").innerHTML = FORMAS.map(f => `<button class="chip ${f === forma ? "on" : ""}" data-f="${f}">${f}</button>`).join("");
             $("cx").style.display = forma === "DINHEIRO" ? "block" : "none";
             const rec = cents(parseFloat($("rc").value) || 0);
@@ -766,6 +990,8 @@
                     recebido: parseFloat($("rc").value) || 0,
                     cliente: $("cn").value.trim(), contato: $("ct").value.trim()
                 });
+                try { registrarVendaNoCaixa(j, forma, totais().total); }
+                catch (e) { toast("Venda concluída, mas não foi possível atualizar o caixa: " + e.message); }
                 cart = {};
                 ["dv", "rc", "cn", "ct"].forEach(i => $(i).value = "");
                 $("cart").classList.remove("open");
@@ -775,6 +1001,7 @@
         }
 
         function reciboPronto(j) {
+            $("recibo").className = "";
             $("recibo").innerHTML = `<div style="text-align:center"><b>ALPHA 360</b><br>Venda nº ${j.venda}<br>${new Date().toLocaleString("pt-BR")}</div><hr>
  <table style="width:100%">${j.itens.map(i => `<tr><td colspan="2">${esc(i.desc)}</td></tr><tr><td>${qtdTxt(i.qtd)} x ${brl(cents(i.preco))}</td><td style="text-align:right">${brl(cents(i.total))}</td></tr>`).join("")}</table><hr>
  <table style="width:100%"><tr><td>Subtotal</td><td style="text-align:right">${brl(cents(j.subtotal))}</td></tr>
@@ -939,12 +1166,57 @@
             $("gr").textContent = gerir ? "✓ Concluir gerenciamento" : "⚙ Gerenciar";
         };
         $("fab").onclick = () => $("cart").classList.toggle("open");
+        $("cartMinToggle").onclick = () => {
+            const minimized = $("cart").classList.toggle("minimized");
+            $("cartMinToggle").textContent = minimized ? "+" : "−";
+            $("cartMinToggle").title = minimized ? "Expandir carrinho" : "Minimizar carrinho";
+            $("cartMinToggle").setAttribute("aria-label", $("cartMinToggle").title);
+            $("cartMinToggle").setAttribute("aria-expanded", String(!minimized));
+        };
+
+        $("cashType").onchange = () => $("cashProof").classList.toggle("show", $("cashType").value === "PIX");
+        $("cashIn").onclick = () => setCashDirection("entrada");
+        $("cashOut").onclick = () => setCashDirection("saida");
+        $("cashToggle").onclick = () => {
+            if (!cash.aberto) return abrirModalAbertura();
+            const resumo = `Fechar caixa com saldo de ${brl(cents(cash.saldo || 0))}?`;
+            if (!confirm(resumo)) return;
+            cash.aberto = false; cash.fechadoEm = new Date().toISOString();
+            saveCash(); renderCash(); gerarRelatorioCaixa();
+        };
+        $("cashLaunch").onclick = async () => {
+            if (!cash.aberto) return toast("Abra o caixa antes de lançar.");
+            const valor = Number(String($("cashValue").value).replace(",", "."));
+            if (!Number.isFinite(valor) || valor <= 0) return toast("Informe um valor válido.");
+            const descricao = $("cashDescription").value.trim();
+            if (!descricao) return toast("Informe a descrição do lançamento.");
+            const os = $("cashOs").value.trim();
+            const arquivo = $("cashFile").files[0];
+            cash.lancamentos ||= [];
+            cash.lancamentos.push({ direcao:cashDirection, valor, tipo:$("cashType").value, descricao, os, comprovante:$("cashType").value === "PIX" && arquivo ? arquivo.name : "", data:new Date().toISOString() });
+            cash.saldo += cashDirection === "entrada" ? valor : -valor;
+            saveCash(); $("cashValue").value = ""; $("cashDescription").value = ""; $("cashOs").value = ""; $("cashFile").value = "";
+            renderCash();
+            if (!os) return toast("Lançamento registrado.");
+            try {
+                const resposta = await fetch(`${API}?action=updateStatus&os=${encodeURIComponent(os)}&status=ENTREGUE`);
+                const resultado = await resposta.json();
+                if (!resultado.success) throw new Error(resultado.message || "Não foi possível atualizar o status.");
+                toast(`Lançamento registrado. O.S. ${os} marcada como ENTREGUE.`);
+            } catch (e) {
+                toast(`Lançamento registrado, mas não foi possível marcar a O.S. ${os} como ENTREGUE: ${e.message}`);
+            }
+        };
+        renderCash();
 
         setInterval(() => {
             if (!document.hidden && !busy && !$("dlg").open) carregar();
         }, 60000);
 
         carregar();
+        if (cash.abertoEm) saveCash();
+        window.addEventListener("online", enviarCaixa);
+        setInterval(enviarCaixa, 60000);
     </script>
   <!-- MENU LATERAL ALPHA -->
   <script src="/components/sidebar.js"></script>
