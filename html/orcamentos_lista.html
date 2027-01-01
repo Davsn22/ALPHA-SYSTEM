@@ -148,6 +148,16 @@ label.st select{text-transform:none;letter-spacing:0;font-weight:600;color:var(-
 if (!localStorage.getItem("token")) location.href = "/html/login.html";
 const API = "https://script.google.com/macros/s/AKfycbx66pVInkA-smLtXVBgI7OdDxPdz9U8tjLNDi509qvGU5j6wTMR5hvAmWU8SNFLMyDw2Q/exec";
 const $ = id => document.getElementById(id);
+function abrirWhatsApp(url) {
+  window.postMessage({ source: "ALPHA-SYSTEM", type: "OPEN_WHATSAPP", url }, "*");
+}
+window.addEventListener("message", event => {
+  if (event.source !== window || event.data?.source !== "ALPHA-WHATSAPP-EXTENSION") return;
+  if (event.data?.type !== "WHATSAPP_RESULT" || event.data?.ok) return;
+  toast(event.data.reason === "NO_WHATSAPP_TAB"
+    ? "Abra o WhatsApp Web em uma aba antes de usar este botão."
+    : "Extensão ALPHA WhatsApp não encontrada.");
+});
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 function toast(m) { document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 4000); }
@@ -272,7 +282,7 @@ function abrir(id) {
   $("fx").onclick = fechar;
   $("st").onchange = e => mudarStatus(o, e.target.value);
   $("cp").onclick = () => copiar(resumo(o, it));
-  if (fone) $("wa").onclick = () => window.open(`https://wa.me/${fone.length <= 11 ? "55" + fone : fone}?text=${encodeURIComponent(resumo(o, it))}`, "_blank", "noopener");
+  if (fone) $("wa").onclick = () => abrirWhatsApp(`https://wa.me/${fone.length <= 11 ? "55" + fone : fone}?text=${encodeURIComponent(resumo(o, it))}`);
 }
 function fechar() { $("modal").classList.remove("on"); }
 $("modal").onclick = e => { if (e.target.id === "modal") fechar(); };

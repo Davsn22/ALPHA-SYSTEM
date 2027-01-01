@@ -1108,6 +1108,16 @@
             if (d.length === 10 || d.length === 11) d = "55" + d;               // DDD + número
             return (d.length >= 12 && d.length <= 13 && d.startsWith("55")) ? d : "";
         }
+        function abrirWhatsApp(url) {
+            window.postMessage({ source: "ALPHA-SYSTEM", type: "OPEN_WHATSAPP", url }, "*");
+        }
+        window.addEventListener("message", event => {
+            if (event.source !== window || event.data?.source !== "ALPHA-WHATSAPP-EXTENSION") return;
+            if (event.data?.type !== "WHATSAPP_RESULT" || event.data?.ok) return;
+            toast(event.data.reason === "NO_WHATSAPP_TAB"
+                ? "Abra o WhatsApp Web em uma aba antes de usar este botão."
+                : "Extensão ALPHA WhatsApp não encontrada.");
+        });
         function msgPronto(o) {
             const nome = String(o.cliente || "").trim().split(/\s+/)[0];
             return `Olá${nome ? ", " + nome : ""}! Seu pedido (OS ${o.os}) já está pronto pra retirada. *ALPHA*`;
@@ -1326,7 +1336,7 @@
             const jaAvisou = avisados.includes(o.os);
             const href = `https://wa.me/${fone}?text=${encodeURIComponent(msgPronto(o))}`;
             const titulo = jaAvisou ? "Cliente já avisado — clique para avisar de novo" : "Avisar o cliente no WhatsApp que o pedido está pronto";
-            return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}" target="_blank" rel="noopener" data-avisar="${esc(o.os)}" title="${titulo}" aria-label="Avisar o cliente da OS ${esc(o.os)} pelo WhatsApp" draggable="false">${ICONE_WHATS}</a>`;
+            return `<a class="icon-action whats ${jaAvisou ? "ok" : ""}" href="${esc(href)}" onclick="abrirWhatsApp(this.href); return false;" data-avisar="${esc(o.os)}" title="${titulo}" aria-label="Avisar o cliente da OS ${esc(o.os)} pelo WhatsApp" draggable="false">${ICONE_WHATS}</a>`;
         }
 
         function card(o) {

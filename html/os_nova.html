@@ -894,13 +894,13 @@ function rotacionarImagem(img0) {
   });
 }
 function desenharImagem01(pdf) {
-  let w = 70 * (layoutImg.width / layoutImg.height), h = 70;
-  if (w > 170) { h *= 170 / w; w = 170; }
-  if (w < 20) { w = 20; h = w * (layoutImg.height / layoutImg.width); }
-  pdf.addImage(layoutImg, "PNG", (210 - w) / 2, 196, w, h);
+  let w = 49.35 * (layoutImg.width / layoutImg.height), h = 49.35;
+  if (w > 119.85) { h *= 119.85 / w; w = 119.85; }
+  if (w < 14.1) { w = 14.1; h = w * (layoutImg.height / layoutImg.width); }
+  pdf.addImage(layoutImg, "PNG", (148 - w) / 2, 138.18, w, h);
 }
 async function desenharImagem02(pdf) {
-  const aX = 10, aY = 15, aW = 100, aH = 220;
+  const aX = 7.05, aY = 10.575, aW = 70.5, aH = 155.1;
   let img = layoutImg;
   if (img.width >= img.height) img = await rotacionarImagem(img);
   const e = Math.min(aW / img.width, aH / img.height), w = img.width * e, h = img.height * e;
@@ -910,6 +910,7 @@ async function desenharImagem02(pdf) {
 async function enviarParaImpressao(blob) {
   const fd = new FormData();
   fd.append("file", blob, `OS_${numeroOS}.pdf`); fd.append("printer", NOME_IMPRESSORA); fd.append("copies", 1);
+  fd.append("pageSize", "A5"); fd.append("media", "A5"); fd.append("paperSize", "A5");
   const r = await fetch(URL_IMPRESSORA, { method: "POST", body: fd });
   if (!r.ok) throw new Error("O servidor de impressão retornou erro.");
 }
@@ -918,40 +919,42 @@ async function enviarParaImpressao(blob) {
 async function gerarPDF(itens) {
   const { jsPDF } = window.jspdf;
   if (!jsPDF) throw new Error("Biblioteca jsPDF não carregada.");
-  const pdf = new jsPDF({ compress: true });
+  const pdf = new jsPDF({ compress: true, unit: "mm", format: "a5", orientation: "portrait" });
+  const s = 0.705;
+  const mm = v => v * s;
   const [modelo1, modelo2] = await Promise.all([carregarImagem("/Doc/MODELO02.jpg"), carregarImagem("/Doc/LAYOUT02.jpg")]);
 
   /* PÁGINA 1 */
-  pdf.addImage(modelo1, "JPEG", 0, 0, 215, 297);
-  pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(12);
-  pdf.text($("client").value, 45, 88);
-  pdf.text($("contact").value, 35, 95);
-  let y = 119;
+  pdf.addImage(modelo1, "JPEG", 0, 0, 148, 210);
+  pdf.setFont("helvetica", "bold"); pdf.setTextColor(0, 0, 150); pdf.setFontSize(8.5);
+  pdf.text($("client").value, mm(45), mm(88));
+  pdf.text($("contact").value, mm(35), mm(95));
+  let y = mm(119);
   itens.forEach(i => {
-    if (y > 165) return;
-    pdf.text(`${i.materialNome} ${i.largura}x${i.altura}`, 13, y);
-    pdf.text(String(i.quantidade).padStart(2, "0"), 163, y);
-    pdf.text("R$ " + i.valor.toFixed(2), 134, y);
-    pdf.text("R$ " + i.total.toFixed(2), 181, y);
-    y += 7;
+    if (y > mm(165)) return;
+    pdf.text(`${i.materialNome} ${i.largura}x${i.altura}`, mm(13), y);
+    pdf.text(String(i.quantidade).padStart(2, "0"), mm(163), y);
+    pdf.text("R$ " + i.valor.toFixed(2), mm(134), y);
+    pdf.text("R$ " + i.total.toFixed(2), mm(181), y);
+    y += mm(7);
   });
-  pdf.setFontSize(12); pdf.text(semNbsp($("totalVisual").textContent), 179, 174);
-  pdf.setFontSize(14); pdf.text(String(numeroOS), 23, 75); pdf.text(new Date().toLocaleDateString("pt-BR"), 91, 75);
-  pdf.setFontSize(10); pdf.text(new Date().toLocaleTimeString("pt-BR"), 96, 289);
-  pdf.setFontSize(16); pdf.text(localStorage.getItem("name") || "", 40, 282);
+  pdf.setFontSize(8.5); pdf.text(semNbsp($("totalVisual").textContent), mm(179), mm(174));
+  pdf.setFontSize(10); pdf.text(String(numeroOS), mm(23), mm(75)); pdf.text(new Date().toLocaleDateString("pt-BR"), mm(91), mm(75));
+  pdf.setFontSize(7); pdf.text(new Date().toLocaleTimeString("pt-BR"), mm(96), mm(289));
+  pdf.setFontSize(11); pdf.text(localStorage.getItem("name") || "", mm(40), mm(282));
   desenharImagem01(pdf);
 
   /* PÁGINA 2 */
   const urlQR = `${URL_QR_BASE}/html/impressor.html?os=${numeroOS}`;
-  pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 215, 297);
-  pdf.rect(10, 20, 125, 240);
-  pdf.addImage(await gerarQRCodeCanvas(urlQR, 120), "PNG", 147, 180, 31, 31);
-  pdf.setFontSize(10); pdf.text("Pedido pronto", 150, 279);
-  pdf.setFontSize(14);
-  pdf.text($("client").value, 166, 55, { angle: 270 });
-  pdf.text($("contact").value, 155, 42, { angle: 270 });
-  pdf.text(String(numeroOS), 188, 24, { angle: 270 });
-  pdf.text(new Date().toLocaleDateString("pt-BR"), 188, 127, { angle: 270 });
+  pdf.addPage(); pdf.addImage(modelo2, "JPEG", 0, 0, 148, 210);
+  pdf.rect(mm(10), mm(20), mm(125), mm(240));
+  pdf.addImage(await gerarQRCodeCanvas(urlQR, 120), "PNG", mm(147), mm(180), mm(31), mm(31));
+  pdf.setFontSize(7); pdf.text("Pedido pronto", mm(150), mm(279));
+  pdf.setFontSize(10);
+  pdf.text($("client").value, mm(166), mm(55), { angle: 270 });
+  pdf.text($("contact").value, mm(155), mm(42), { angle: 270 });
+  pdf.text(String(numeroOS), mm(188), mm(24), { angle: 270 });
+  pdf.text(new Date().toLocaleDateString("pt-BR"), mm(188), mm(127), { angle: 270 });
   await desenharImagem02(pdf);
 
   const limpo = $("client").value.replace(/[\\/:*?"<>|]+/g, "").trim();

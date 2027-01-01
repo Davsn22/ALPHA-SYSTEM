@@ -23,6 +23,17 @@ const CONFIG = {
 
 };
 
+function abrirWhatsApp(url) {
+    window.postMessage({ source: "ALPHA-SYSTEM", type: "OPEN_WHATSAPP", url }, "*");
+}
+window.addEventListener("message", event => {
+    if (event.source !== window || event.data?.source !== "ALPHA-WHATSAPP-EXTENSION") return;
+    if (event.data?.type !== "WHATSAPP_RESULT" || event.data?.ok) return;
+    alert(event.data.reason === "NO_WHATSAPP_TAB"
+        ? "Abra o WhatsApp Web em uma aba antes de usar este botão."
+        : "Extensão ALPHA WhatsApp não encontrada.");
+});
+
 
 /* ============================================================
    VARIÁVEIS
@@ -2898,10 +2909,7 @@ async function confirmarPagamento() {
      * WHATSAPP
      */
 
-    window.open(
-        `https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`,
-        "_blank"
-    );
+    abrirWhatsApp(`https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`);
 
 }
 
@@ -2963,10 +2971,7 @@ function solicitarOrcamento() {
     }
 
 
-    window.open(
-        `https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`,
-        "_blank"
-    );
+    abrirWhatsApp(`https://wa.me/${CONFIG.whatsapp}?text=${mensagem}`);
 
 }
 

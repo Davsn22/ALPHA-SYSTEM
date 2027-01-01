@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ALPHA WhatsApp Tab",
+  "version": "1.0.0",
+  "description": "Ativa a aba WhatsApp Web já aberta e envia telefone/texto do ALPHA.",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://wa.me/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sistema.alphastore360.com.br/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
