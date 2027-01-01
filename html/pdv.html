@@ -250,7 +250,7 @@
         }
 
         .ph {
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 1 / 1;
             background: var(--bg);
             display: grid;
             place-items: center;
@@ -743,6 +743,15 @@
         const brl = c => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
         const cents = n => Math.round(n * 100);
         const qtdTxt = n => String(Math.round(n * 100) / 100).replace(".", ",");
+        const estoqueNum = p => {
+            if (typeof p?.estoque === "number") return Number.isFinite(p.estoque) ? p.estoque : 0;
+            let valor = String(p?.estoque ?? "").trim().replace(/[^\d,.-]/g, "");
+            if (valor.includes(",")) valor = valor.replace(/\./g, "").replace(",", ".");
+            const numero = Number(valor);
+            return Number.isFinite(numero) ? numero : 0;
+        };
+        // Itens da marca ALPHA são produzidos sob encomenda e não dependem do saldo físico.
+        const sobEncomenda = p => SEM(p?.marca).includes("ALPHA");
 
         let produtos = [], cart = {}, forma = "PIX", cat = "TODAS", gerir = false, busy = false;
 
@@ -888,8 +897,8 @@ async function enviarCaixa() {
                 produtos = j.produtos || [];
                 for (const id in cart) {
                     const p = achar(id);
-                    if (!p || p.estoque <= 0) delete cart[id];
-                    else cart[id] = Math.min(cart[id], p.estoque);
+                    if (!p || (!sobEncomenda(p) && estoqueNum(p) <= 0)) delete cart[id];
+                    else if (!sobEncomenda(p)) cart[id] = Math.min(cart[id], estoqueNum(p));
                 }
                 $("upd").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
                 render();
@@ -910,14 +919,16 @@ async function enviarCaixa() {
             $("chips").innerHTML = cats.map(c => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 
             const q = SEM($("q").value), so = $("so").checked;
-            const lista = produtos.filter(p => (cat === "TODAS" || p.categoria === cat) && (!so || p.estoque > 0) && (!q || SEM([p.id, p.desc, p.marca, p.categoria].join(" ")).includes(q)));
+            const lista = produtos.filter(p => (cat === "TODAS" || p.categoria === cat) && (!so || estoqueNum(p) > 0) && (!q || SEM([p.id, p.desc, p.marca, p.categoria].join(" ")).includes(q)));
             $("produtoCount").textContent = lista.length === produtos.length
                 ? `${lista.length} ${lista.length === 1 ? "produto" : "produtos"}`
                 : `${lista.length} de ${produtos.length} produtos`;
 
             $("grid").innerHTML = lista.map(p => {
-                const off = Number(p.estoque) <= 0;
-                const low = !off && Number(p.minimo) > 0 && Number(p.estoque) <= Number(p.minimo);
+                const encomenda = sobEncomenda(p);
+                const saldo = estoqueNum(p);
+                const off = saldo <= 0 && !encomenda;
+                const low = !off && !encomenda && Number(p.minimo) > 0 && saldo <= Number(p.minimo);
                 const img = imgUrl(p.imagem);
                 return `<div class="p ${off ? "off" : ""}" data-id="${esc(p.id)}">
    <div class="admin-actions">
@@ -929,7 +940,7 @@ async function enviarCaixa() {
     <span class="cat">${esc(p.categoria)}${p.marca ? " · " + esc(p.marca) : ""}</span>
     <span class="nm">${esc(p.desc)}</span>
     <span class="pr">${brl(cents(p.preco))}</span>
-    <span class="st ${off ? "zero" : low ? "low" : ""}">${off ? "Sem estoque" : (low ? "Baixo: " : "") + qtdTxt(p.estoque) + " " + esc(p.unidade || "")}</span>
+    <span class="st ${off ? "zero" : low ? "low" : ""}">${encomenda ? "Sob encomenda" : off ? "Sem estoque" : (low ? "Baixo: " : "") + qtdTxt(saldo) + " " + esc(p.unidade || "")}</span>
    </div>
   </div>`;
             }).join("") || `<div class="vazio" style="grid-column:1/-1">Nenhum produto encontrado.</div>`;
@@ -940,7 +951,7 @@ async function enviarCaixa() {
             const p = achar(id); if (!p) return;
             const nova = (cart[id] || 0) + n;
             if (nova <= 0) delete cart[id];
-            else if (nova > Number(p.estoque)) { toast(`Só há ${qtdTxt(p.estoque)} em estoque de ${p.desc}`); return }
+            else if (!sobEncomenda(p) && nova > estoqueNum(p)) { toast(`Só há ${qtdTxt(estoqueNum(p))} em estoque de ${p.desc}`); return }
             else cart[id] = nova;
             renderCart();
         }
@@ -984,7 +995,10 @@ async function enviarCaixa() {
             try {
                 const j = await post({
                     action: "registrarVenda",
-                    itens: Object.keys(cart).map(id => ({ id, qtd: cart[id] })),
+                    itens: Object.keys(cart).map(id => {
+                        const produto = achar(id);
+                        return { id, qtd: cart[id], sobEncomenda: sobEncomenda(produto) };
+                    }),
                     forma, descontoTipo: $("dt").value,
                     descontoValor: parseFloat($("dv").value) || 0,
                     recebido: parseFloat($("rc").value) || 0,
@@ -1148,7 +1162,7 @@ async function enviarCaixa() {
             if (e.key !== "Enter") return;
             const q = SEM($("q").value); if (!q) return;
             const exato = produtos.find(p => SEM(p.id) === q);
-            const achados = produtos.filter(p => p.estoque > 0 && SEM([p.id, p.desc, p.marca].join(" ")).includes(q));
+            const achados = produtos.filter(p => (estoqueNum(p) > 0 || sobEncomenda(p)) && SEM([p.id, p.desc, p.marca].join(" ")).includes(q));
             const alvo = exato || (achados.length === 1 ? achados[0] : null);
             if (alvo) { add(alvo.id); $("q").value = ""; render() }
             else toast("Refine a busca para adicionar");

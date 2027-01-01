@@ -1,219 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📆Relatórios</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-        
-        .relatorios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-        
-        .relatorio-card {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
-        
-        .relatorio-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        
-        .relatorio-card h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-        
-        .relatorio-card p {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: #667eea;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-size: 0.9em;
-            transition: background-color 0.3s;
-        }
-        
-        .btn:hover {
-            background-color: #764ba2;
-        }
-        
-        .icon {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        
-        .filtros {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        
-        .filtros h4 {
-            margin-bottom: 15px;
-            color: #333;
-        }
-        
-        .filtros-wrapper {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .filtros-wrapper input,
-        .filtros-wrapper select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
-        
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 50px;
-        }
-    </style>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios | ALPHA 360</title>
+  <link rel="stylesheet" href="/components/sidebar.css">
+  <style>
+    :root{--brand:#b32025;--ink:#191b20;--muted:#727782;--line:#e8e9ed;--page:#f5f6f8}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px Arial,sans-serif}
+    .topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+    .topbar-in{max-width:1440px;margin:auto;padding:12px 28px;min-height:68px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;letter-spacing:.3px}.brand-mark{width:35px;height:35px;border-radius:10px;background:#b32025;color:#fff;display:grid;place-items:center}.brand-mark svg{width:20px;height:20px}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.1px;margin-top:3px}.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px}
+    main{max-width:1440px;margin:auto;padding:30px 28px 48px}.hero{position:relative;overflow:hidden;min-height:190px;padding:29px 32px;border-radius:17px;background:linear-gradient(112deg,#97191e 0%,#b32025 54%,#d34a4e 100%);color:white;display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;box-shadow:0 12px 30px #9b1c2522}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff25;border-radius:50%;right:8%;top:-145px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff06}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:10px;font-weight:bold;letter-spacing:1.7px;text-transform:uppercase;opacity:.75;margin-bottom:9px}h1{font-size:32px;letter-spacing:-.6px;margin:0}.hero p{font-size:13px;color:#ffffffd6;margin:9px 0 0;max-width:550px;line-height:1.5}.hero-date{z-index:1;border:1px solid #ffffff45;background:#ffffff14;border-radius:10px;padding:10px 13px;font-size:11px;white-space:nowrap}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 2px 13px}.section-head h2{font-size:16px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{--accent:#b32025;--tint:#fff0f0;position:relative;min-height:190px;padding:19px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 5px 18px #14182308;transition:transform .18s,box-shadow .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#e2b3b5;box-shadow:0 12px 26px #14182310}.card-head{display:flex;align-items:center;justify-content:space-between}.icon{width:43px;height:43px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center}.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.arrow{width:29px;height:29px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#858a94}.arrow svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.card h3{font-size:15px;margin:15px 0 6px}.card p{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 0 16px;max-width:340px}.card a{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:11px;font-weight:bold;text-decoration:none}.card a svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card a:hover{text-decoration:underline}.c-green{--accent:#168653;--tint:#eaf7ef}.c-blue{--accent:#326ac0;--tint:#edf3ff}.c-amber{--accent:#a96908;--tint:#fff5e5}.c-violet{--accent:#7452aa;--tint:#f3effb}.c-teal{--accent:#13817a;--tint:#e8f7f5}
+    .foot{margin:18px 2px 0;color:var(--muted);font-size:10px;display:flex;align-items:center;gap:7px}.foot svg{height:14px;width:14px;stroke:#168653;fill:none;stroke-width:1.8}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-toggle{display:block}}
+    @media(max-width:600px){main{padding:20px 14px 35px}.topbar-in{padding:10px 14px}.hero{min-height:0;padding:24px 20px;align-items:flex-start;gap:16px;flex-direction:column}.hero-date{font-size:10px}h1{font-size:27px}.grid{grid-template-columns:1fr}.card{min-height:165px}.section-head{align-items:flex-start;gap:6px;flex-direction:column}}
+  </style>
 </head>
 <body>
-    <header>
-        <h1>📊 Relatórios</h1>
-        <p>Sistema de Geração e Análise de Relatórios</p>
-    </header>
-    <div class="container">
-    <a href="../index.html">
-        <img src="../img/HEAD.png" style="cursor:pointer; display: block; margin: 0 auto; max-width: 100%; height: auto;">
-    </a>
-        <div class="filtros">
-            <h4>🔍 Filtros de Busca</h4>
-            <div class="filtros-wrapper">
-                <input type="date" placeholder="Data Início">
-                <input type="date" placeholder="Data Fim">
-                <select>
-                    <option>Todos os Departamentos</option>
-                    <option>Impressão</option>
-                    <option>Design</option>
-                    <option>Acabamento</option>
-                </select>
-                <button class="btn" style="padding: 8px 20px;">Filtrar</button>
-            </div>
-        </div>
-        
-        <div class="relatorios-grid">
-            <div class="relatorio-card">
-                <div class="icon">📈</div>
-                <h3>Relatório de Vendas</h3>
-                <p>Análise detalhada de vendas por período, produtos e clientes. Inclui gráficos de faturamento e tendências de mercado.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">🖨️</div>
-                <h3>Relatório de Produção</h3>
-                <p>Acompanhamento de projetos em produção, prazos, volumes impressos e eficiência dos equipamentos.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">💰</div>
-                <h3>Relatório Financeiro</h3>
-                <p>Fluxo de caixa, custos de produção, margens de lucro e análise de despesas operacionais.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">👥</div>
-                <h3>Relatório de Clientes</h3>
-                <p>Base de clientes ativos, histórico de pedidos, satisfação e padrões de consumo.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">⚙️</div>
-                <h3>Relatório de Equipamentos</h3>
-                <p>Manutenção, disponibilidade, horas de operação e histórico de defeitos dos equipamentos.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">📦</div>
-                <h3>Relatório de Estoque</h3>
-                <p>Inventário de matérias-primas, produtos finalizados e movimentação de materiais.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">📋</div>
-                <h3>Relatório de Qualidade</h3>
-                <p>Controle de qualidade, defeitos identificados, retrabalhos e conformidade com padrões.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">⏱️</div>
-                <h3>Relatório de Prazos</h3>
-                <p>Cumprimento de prazos, atrasos, causas de desvios e índices de pontualidade.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-            
-            <div class="relatorio-card">
-                <div class="icon">👨‍💼</div>
-                <h3>Relatório de RH</h3>
-                <p>Produtividade dos colaboradores, presença, treinamentos e avaliações de desempenho.</p>
-                <a href="#" class="btn">Gerar Relatório</a>
-            </div>
-        </div>
-    </div>
-    
-    <footer>
-        <p>&copy; 2024 Gráfica de Comunicação Visual. Todos os direitos reservados.</p>
-    </footer>
+  <header class="topbar"><div class="topbar-in"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5h4l6 14M7 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ALPHA 360<small>GESTÃO DA OPERAÇÃO</small></span></div><button class="menu-toggle" id="bg" aria-label="Abrir menu">☰ Menu</button></div></header>
+  <main class="main">
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">Visão por área</div><h1>Relatórios</h1><p>Acompanhe os dados e indicadores da operação em um só lugar. Selecione um setor para abrir seu relatório.</p></div><div class="hero-date" id="today"></div></section>
+    <div class="section-head"><div><h2>Setores</h2><p>Relatórios conectados aos dados atuais do sistema</p></div></div>
+    <section class="grid" aria-label="Relatórios por setor">
+      <article class="card"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.3 11h10.9L21 8H6M9 20h.01M17 20h.01M8 15h10"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Comercial</h3><p>Ordens de serviço, orçamentos e acompanhamento dos registros de venda.</p><a href="/html/relatorio-comercial.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+      <article class="card c-violet"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20ZM13 7l4 4"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Design</h3><p>Fila de trabalhos e demandas organizadas pelas etapas do quadro.</p><a href="/html/relatorio-design.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+      <article class="card c-blue"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6M16 7h3v3"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Produção</h3><p>Ordens de serviço, status e informações do fluxo produtivo.</p><a href="/html/relatorio-producao.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+      <article class="card c-amber"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9ZM4.5 7.8 12 12l7.5-4.2M12 12v8.5M8 5.2l8 4.5"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Estoque</h3><p>Materiais cadastrados e saldos informados nas abas de controle.</p><a href="/html/relatorio-estoque.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+      <article class="card c-green"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Financeiro</h3><p>Contas a pagar e receber, valores e situação dos lançamentos.</p><a href="/html/relatorio-financeiro.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+      <article class="card c-teal"><div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 5"/></svg></span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div><h3>Clientes</h3><p>Consulta e busca na base de clientes cadastrados no sistema.</p><a href="/html/relatorio-clientes.html">Abrir relatório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+    </section>
+    <p class="foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Dados carregados da planilha conectada à API ALPHA.</p>
+  </main>
+  <script src="/components/sidebar.js"></script><script>document.getElementById('today').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long'}).format(new Date());</script>
 </body>
 </html>
